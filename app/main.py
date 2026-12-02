@@ -46,3 +46,31 @@ app.include_router(pages.router, tags=["pages"])
 app.include_router(chat.router, tags=["chat"])
 app.include_router(leads.router, tags=["leads"])
 app.include_router(health.router, tags=["health"])
+from fastapi.responses import Response
+import os
+
+# ... (tus imports existentes) ...
+
+@app.get("/sitemap.xml")
+async def get_sitemap():
+    """
+    Sirve el archivo sitemap.xml para SEO.
+    """
+    # Ruta al archivo sitemap.xml dentro de la carpeta static
+    sitemap_path = os.path.join(os.path.dirname(__file__), "..", "static", "sitemap.xml")
+    
+    try:
+        with open(sitemap_path, "r", encoding="utf-8") as f:
+            content = f.read()
+        
+        return Response(
+            content=content,
+            media_type="application/xml",
+            headers={"Content-Disposition": "inline; filename=sitemap.xml"}
+        )
+    except FileNotFoundError:
+        return Response(
+            content="<?xml version='1.0' encoding='UTF-8'?><error>Sitemap no encontrado</error>",
+            status_code=404,
+            media_type="application/xml"
+        )
