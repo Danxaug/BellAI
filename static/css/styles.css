@@ -2238,30 +2238,55 @@ body {
     -webkit-animation: marquee-slow 60s linear infinite;
 }
 /* ============================================
-   🚑 PARCHE DE SEGURIDAD RESPONSIVE (NO TOCAR LO ANTERIOR)
-   Soluciona cortes de botones en iPad/iPhone vertical
+    FIX ÚNICO BELLAI: Limpieza Hero + Responsive
+   Autor: Daniel | Fecha: 26/11/2026
+   Objetivo: Eliminar recuadro cian y asegurar responsive sin duplicados.
    ============================================ */
 
-/* 1. Forzar adaptación de TODOS los botones y enlaces tipo botón */
-button, 
-.btn, 
-.btn-primary, 
-.btn-secondary, 
-.btn-agendar-shimmer, 
-a.button, 
-[class*="Solicitar"], 
-[class*="Agendar"], 
-[class*="Request"], 
-[class*="Book"] {
-    /* Permite que el texto baje de línea si no cabe */
+/* 1. ELIMINAR RECUADRO CIAN DEL BULLDOG (Ataque directo) */
+.md\\:grid-cols-2.gap-12.items-center,
+.hero-content,
+.flex.justify-center.items-center,
+.bulldog-img,
+img[alt*="bulldog"],
+img[src*="bulldog"],
+.neural-network-svg,
+.hero-neural-bg {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    outline: none !important;
+    backdrop-filter: none !important;
+    mix-blend-mode: normal !important;
+}
+
+/* Eliminar pseudo-elementos (::before/::after) que crean el cuadro */
+.md\\:grid-cols-2.gap-12.items-center::before,
+.md\\:grid-cols-2.gap-12.items-center::after,
+.hero-content::before,
+.hero-content::after,
+.bulldog-img::before,
+.bulldog-img::after,
+img[alt*="bulldog"]::before,
+img[alt*="bulldog"]::after,
+.neural-network-svg::before,
+.neural-network-svg::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+/* 2. PARCHE DE SEGURIDAD RESPONSIVE (Única versión) */
+button, .btn, .btn-primary, .btn-secondary, .btn-agendar-shimmer, a.button, 
+[class*="Solicitar"], [class*="Agendar"], [class*="Request"], [class*="Book"] {
     white-space: normal !important; 
     word-wrap: break-word !important;
-    
-    /* Asegura que no se salgan del contenedor */
     max-width: 100% !important;
     box-sizing: border-box !important;
-    
-    /* Mejora el toque en móviles */
     min-height: 44px; 
     display: inline-flex;
     align-items: center;
@@ -2269,114 +2294,44 @@ a.button,
     text-align: center;
 }
 
-/* 2. Ajuste específico para Tablets (iPad) y Móviles en VERTICAL (< 1024px) */
+/* Ajuste Tablets/Móviles Verticales */
 @media (max-width: 1024px) and (orientation: portrait) {
-    button, 
-    .btn, 
-    .btn-primary, 
-    .btn-secondary, 
-    .btn-agendar-shimmer, 
-    a.button {
-        /* Ocupan el 90% del ancho disponible para no tocar los bordes */
+    button, .btn, .btn-primary, .btn-secondary, .btn-agendar-shimmer, a.button {
         width: 90% !important; 
-        margin-left: auto !important; /* Centrado automático */
+        margin-left: auto !important; 
         margin-right: auto !important;
-        
-        /* Se vuelven bloques para centrarse mejor */
         display: flex !important; 
-        
-        /* Texto un poco más grande para leer bien */
         font-size: 16px !important; 
-        
-        /* Más espacio interno para tocar fácil con el dedo */
         padding: 15px 20px !important; 
     }
-    
-    /* Si el botón tiene texto muy largo,允许 que crezca en altura */
-    .btn-agendar-shimmer {
-        height: auto !important;
-        line-height: 1.4 !important;
-    }
+    .btn-agendar-shimmer { height: auto !important; line-height: 1.4 !important; }
 }
 
-/* 3. Ajuste extra para iPhones pequeños (< 480px) */
+/* Ajuste iPhones Pequeños */
 @media (max-width: 480px) {
-    button, 
-    .btn, 
-    .btn-primary, 
-    .btn-secondary, 
-    .btn-agendar-shimmer {
-        width: 100% !important; /* Ocupa todo el ancho */
-        font-size: 14px !important; /* Un poco más pequeño si es necesario */
+    button, .btn, .btn-primary, .btn-secondary, .btn-agendar-shimmer {
+        width: 100% !important; 
+        font-size: 14px !important; 
         padding: 12px 15px !important;
     }
 }
 
-/* 4. Corrección específica para el contenedor del Hero si empuja el botón */
+/* Evitar scroll horizontal en contenedores principales */
 .hero-content, .container, section {
-    overflow-x: hidden !important; /* Evita scroll horizontal indeseado */
+    overflow-x: hidden !important; 
     width: 100%;
     max-width: 100%;
 }
-/* ============================================
-   FIN DEL PARCHE DE SEGURIDAD
-   ============================================ */
 
-  /* ============================================
-    PARCHE CORREGIDO: Eliminar recuadro feo del Bulldog
-   Autor: Daniel | Fecha: 26 11 26
-   Objetivo: Quitar sombras/fondos cuadrados que dañan la estética.
-   TODO: Revisar y eliminar cuando se limpie el CSS base oficialmente.
-   ============================================ */
-
-/* Aplica a cualquier imagen o contenedor del Bulldog */
-.bulldog-img, 
-img[alt*="bulldog"], 
-img[src*="bulldog"],
-.neural-network-svg,
-.hero-neural-bg,
-div[class*="dog"],
-div[class*="bulldog"] {
-    /* Elimina fondos cuadrados feos */
-    background: transparent !important;
-    background-image: none !important;
-    
-    /* Elimina sombras duras o brillos cuadrados */
-    box-shadow: none !important;
-    
-    /* Elimina bordes extraños */
-    border: none !important;
-    outline: none !important;
+/* 3. ANIMACIÓN CARRUSEL TESTIMONIOS */
+@keyframes marquee-slow {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
 }
-
-/* Elimina elementos falsos (::before/::after) que crean el cuadro */
-.bulldog-img::before,
-.bulldog-img::after,
-img[alt*="bulldog"]::before,
-img[alt*="bulldog"]::after,
-img[src*="bulldog"]::before,
-img[src*="bulldog"]::after,
-.neural-network-svg::before,
-.neural-network-svg::after,
-.hero-neural-bg::before,
-.hero-neural-bg::after,
-div[class*="dog"]::before,
-div[class*="dog"]::after,
-div[class*="bulldog"]::before,
-div[class*="bulldog"]::after {
-    content: none !important;
-    display: none !important;
-    background: none !important;
-    box-shadow: none !important;
-}
-
-/* Si el recuadro viene de un contenedor padre específico */
-.hero-section, 
-main > div:first-child, 
-.container > div:first-child {
-    background: transparent !important;
-    box-shadow: none !important;
+.animate-marquee-slow {
+    animation: marquee-slow 60s linear infinite;
+    -webkit-animation: marquee-slow 60s linear infinite;
 }
 /* ============================================
-   FIN DEL PARCHE CORREGIDO
+   FIN DEL FIX ÚNICO
    ============================================ */
