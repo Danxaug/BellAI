@@ -2332,6 +2332,38 @@ button, .btn, .btn-primary, .btn-secondary, .btn-agendar-shimmer, a.button,
     animation: marquee-slow 60s linear infinite;
     -webkit-animation: marquee-slow 60s linear infinite;
 }
-/* ============================================
-   FIN DEL FIX ÚNICO
+/* /* ============================================
+   🚫 SCROLLBAR OCULTA — Estética BellAI
+   Sin barras visibles en ninguna página.
+   El scroll sigue funcionando (rueda/táctil/teclado).
    ============================================ */
+
+/* Firefox */
+html, body {
+    scrollbar-width: none;
+}
+
+/* Chrome, Edge, Safari, Opera */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    width: 0 !important;
+    height: 0 !important;
+    display: none !important;
+}
+
+/* Cualquier elemento con scroll interno (carruseles, chat, etc.) */
+*::-webkit-scrollbar {
+    width: 0 !important;
+    height: 0 !important;
+    display: none !important;
+}
+
+* {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+/* Scroll suave (lo mantenemos) */
+html {
+    scroll-behavior: smooth;
+}

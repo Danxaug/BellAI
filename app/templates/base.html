@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- FIX: Lógica de rutas dinámicas ES/EN -->
+    {% if lang == 'es' %}
+        {% set es_href = request.path %}
+        {% set en_href = '/en' if request.path == '/' else '/en' + request.path %}
+        {% set blog_href = '/blog' %}
+        {% set home_href = '/' %}
+    {% else %}
+        {% set en_href = request.path %}
+        {% if request.path == '/en' %}
+            {% set es_href = '/' %}
+        {% elif request.path.startswith('/en/') %}
+            {% set es_href = request.path[3:] %}
+        {% else %}
+            {% set es_href = '/' %}
+        {% endif %}
+        {% set blog_href = '/en/blog' %}
+        {% set home_href = '/en' %}
+    {% endif %}
+
+    <!-- Bloque dinámico para Títulos y Meta Tags (SEO) -->
+    <title>{% block title %}BellAI | Diseño Web Profesional, IA Empresarial y Automatización en Colombia{% endblock %}</title>
+    <meta name="description" content="{% block meta_desc %}Expertos en diseño de páginas web profesionales, inteligencia artificial para empresas y automatización de procesos en Colombia. Diagnóstico gratuito en Cali.{% endblock %}">
+
+    <meta name="theme-color" content="#00E5FF">
+    <!-- FIX: Canonical dinámico -->
+    <link rel="canonical" href="{% block canonical %}https://bellaico.com{{ request.path }}{% endblock %}">
+
+    <!-- FIX: Hreflang dinámico (ya no duplica /en) -->
+    <link rel="alternate" hreflang="es" href="https://bellaico.com{{ es_href }}" />
+    <link rel="alternate" hreflang="en" href="https://bellaico.com{{ en_href }}" />
+    <link rel="alternate" hreflang="x-default" href="https://bellaico.com/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+    <!-- FIX: OG URL dinámico -->
+    <meta property="og:url" content="{% block og_url %}https://bellaico.com{{ request.path }}{% endblock %}">
+    <meta property="og:site_name" content="BellAI">
+    <meta property="og:title" content="{% block og_title %}BellAI | Diseño Web, IA Empresarial y Automatización en Colombia{% endblock %}">
+    <meta property="og:description" content="{% block og_desc %}Expertos en diseño web profesional, inteligencia artificial empresarial y automatización de procesos. Soluciones RAG y chatbots WhatsApp.{% endblock %}">
+    <meta property="og:image" content="{% block og_image %}https://bellaico.com/static/img/og-image.webp{% endblock %}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="{% if lang == 'en' %}en_US{% else %}es_CO{% endif %}">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{% block twitter_title %}BellAI | Diseño Web, IA Empresarial y Automatización{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_desc %}Expertos en diseño web profesional, IA empresarial y automatización de procesos en Colombia.{% endblock %}">
+    <meta name="twitter:image" content="{% block twitter_image %}https://bellaico.com/static/img/og-image.webp{% endblock %}">
+
+    <link rel="icon" type="image/png" href="/static/favicon/favicon.ico.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="/static/manifest.json">
+
+    <!-- FIX: Cache busting actualizado -->
+    <link rel="stylesheet" href="/static/css/styles.css?v=17">
+    <link rel="stylesheet" href="/static/css/aos.css">
+    
+    {% block extra_css %}{% endblock %}
+
+    <!-- Schema.org JSON-LD: Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "BellAI",
+      "url": "https://bellaico.com",
+      "logo": "https://bellaico.com/static/img/carabellai.png",
+      "description": "Expertos en diseño de páginas web profesionales, inteligencia artificial para empresas y automatización de procesos en Colombia. Implementamos soluciones RAG, chatbots WhatsApp y sistemas de análisis de datos.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Cali",
+        "addressRegion": "Valle del Cauca",
+        "addressCountry": "CO"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+57-317-482-7958",
+        "contactType": "customer service",
+        "areaServed": "CO",
+        "availableLanguage": ["Spanish", "English"]
+      },
+      "sameAs": [
+        "https://api.whatsapp.com/send?phone=573174827958"
+      ]
+    }
+    </script>
+
+    <!-- Schema.org JSON-LD: LocalBusiness (SEO Local Cali) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "BellAI",
+      "image": "https://bellaico.com/static/img/carabellai.png",
+      "url": "https://bellaico.com",
+      "telephone": "+57-317-482-7958",
+      "email": "contacto@bellaico.com",
+      "description": "Consultoría e implementación de Inteligencia Artificial empresarial, automatización de procesos, diseño web de alta conversión y sistemas RAG en Cali, Colombia.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Cali",
+        "addressLocality": "Cali",
+        "addressRegion": "Valle del Cauca",
+        "postalCode": "760001",
+        "addressCountry": "CO"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 3.4516,
+        "longitude": -76.5320
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "08:00",
+        "closes": "18:00"
+      },
+      "priceRange": "$$",
+      "areaServed": [
+        { "@type": "City", "name": "Cali" },
+        { "@type": "City", "name": "Bogotá" },
+        { "@type": "City", "name": "Medellín" },
+        { "@type": "City", "name": "Barranquilla" }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Servicios BellAI",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "BellAI Flow - Diseño Web de Alta Conversión" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "BellAI Core - Automatización Comercial con IA" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "BellAI Guard - Sistemas RAG y Auditoría Documental" } }
+        ]
+      }
+    }
+    </script>
+
+    {% block extra_schema %}{% endblock %}
+</head>
+<body class="bg-[#05070B] text-slate-100 font-sans overflow-x-hidden">
+
+    <!-- Nav -->
+    <nav class="sticky top-0 z-40 bg-[#0D111A]/90 backdrop-blur border-b border-slate-800" aria-label="Navegación principal">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center gap-3">
+            <!-- FIX: Logo dinámico -->
+            <a href="{{ home_href }}" class="flex items-center space-x-3 shrink-0" aria-label="BellAI Home">
+                <img src="/static/img/carabellai.png" alt="Logo BellAI" class="h-10 w-10 rounded-full border border-cyan-400 object-cover" fetchpriority="high">
+                <div class="flex items-baseline text-2xl md:text-3xl font-extrabold tracking-tight">
+                    <span class="text-white">bell</span><span class="text-cyan-400">AI</span>
+                </div>
+            </a>
+            
+            <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-300 mx-auto">
+                <!-- FIX: Enlaces del nav dinámicos -->
+                <a href="{{ home_href }}#servicios" class="hover:text-cyan-400 transition-colors duration-300">{{ t.nav_services }}</a>
+                <a href="{{ home_href }}#casos" class="hover:text-cyan-400 transition-colors duration-300">{{ t.nav_cases }}</a>
+                <a href="{{ home_href }}#calculadora" class="hover:text-cyan-400 transition-colors duration-300">{{ t.nav_calc }}</a>
+                <a href="{{ home_href }}#faq" class="hover:text-cyan-400 transition-colors duration-300">{{ t.nav_faq }}</a>
+                <a href="{{ blog_href }}" class="hover:text-cyan-400 transition-colors duration-300">Blog</a>
+            </div>
+            
+            <div class="flex items-center gap-3 shrink-0">
+                <!-- FIX: Botones ES/EN dinámicos -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="{{ es_href }}" title="Español" class="flag-btn {% if lang == 'es' %}active{% endif %}">ES</a>
+                    <a href="{{ en_href }}" title="English" class="flag-btn {% if lang == 'en' %}active{% endif %}">EN</a>
+                </div>
+                <a href="https://api.whatsapp.com/send?phone=573174827958&text=Hola%20BellAI"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn-agendar-shimmer">
+                    <span class="md:hidden">{{ t.nav_cta_mobile }}</span>
+                    <span class="hidden md:inline">{{ t.nav_cta }}</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- BLOQUE PRINCIPAL DE CONTENIDO -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 py-10 px-4 text-xs text-slate-400">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
+            <div>
+                <p class="font-bold text-white mb-2">BELLAI</p>
+                <p>{{ t.footer_desc }}</p>
+            </div>
+            <div>
+                <p class="font-bold text-white mb-2">{{ t.footer_legal }}</p>
+                <a href="/privacidad" class="block hover:text-cyan-400">{{ t.footer_privacy }}</a>
+                <a href="/terminos" class="block hover:text-cyan-400">{{ t.footer_terms }}</a>
+            </div>
+            <div>
+                <p class="font-bold text-white mb-2">{{ t.footer_contact }}</p>
+                <a href="https://api.whatsapp.com/send?phone=573174827958" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400">WhatsApp</a>
+            </div>
+        </div>
+        <p class="text-center mt-8">{{ t.footer_rights }}</p>
+    </footer>
+
+    <!-- WIDGET FLOTANTE DE ASESOR VIRTUAL IA -->
+    <div id="ai-widget-root">
+        <div id="ai-chat-window">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <span class="chat-status-dot"></span>
+                    <div>
+                        <p class="chat-title">{{ t.chat_title }}</p>
+                        <p class="chat-subtitle">{{ t.chat_subtitle }}</p>
+                    </div>
+                </div>
+                <button id="close-chat-btn" type="button" class="chat-close-btn" aria-label="Cerrar chat">&#10005;</button>
+            </div>
+            <div id="chat-messages">
+                <!-- FIX: Mensaje del chat bilingüe -->
+                {% if lang == 'en' %}
+                <div class="msg-bot">Hello! I'm the intelligent virtual advisor from <strong>BELLAI</strong>. How can I help you today?</div>
+                {% else %}
+                <div class="msg-bot">¡Hola! Soy el asesor virtual inteligente de <strong>BELLAI</strong>. ¿En qué te ayudo hoy?</div>
+                {% endif %}
+            </div>
+            <form id="chat-form">
+                <input type="text" id="chat-input" placeholder="{{ t.chat_placeholder }}" autocomplete="off">
+                <button type="submit" id="chat-submit-btn">{{ t.chat_send }}</button>
+            </form>
+        </div>
+        <button id="toggle-chat-btn" type="button">
+            <span class="pulse-dot"></span>
+            <span>{{ t.chat_button }}</span>
+        </button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/js/aos.js" defer></script>
+    <script src="/static/js/main.js" defer></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

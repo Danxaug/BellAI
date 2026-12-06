@@ -1,41 +1,173 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-   
-   <!-- Página Principal - Palabras clave principales -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+   <!-- HOME ESPAÑOL -->
    <url>
       <loc>https://bellaico.com/</loc>
-      <lastmod>2026-12-03</lastmod>
+      <lastmod>2026-12-07</lastmod>
       <changefreq>weekly</changefreq>
       <priority>1.0</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://bellaico.com/en" />
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://bellaico.com/" />
    </url>
 
-   <!-- Secciones específicas optimizadas -->
+   <!-- HOME INGLÉS -->
    <url>
-      <loc>https://bellaico.com/#servicios</loc>
-      <lastmod>2026-12-03</lastmod>
+      <loc>https://bellaico.com/en</loc>
+      <lastmod>2026-12-07</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>1.0</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://bellaico.com/en" />
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://bellaico.com/" />
+   </url>
+
+   <!-- BLOG INDEX ESPAÑOL -->
+   <url>
+      <loc>https://bellaico.com/blog</loc>
+      <lastmod>2026-12-07</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.9</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/blog" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://bellaico.com/en/blog" />
    </url>
-   
+
+   <!-- BLOG INDEX INGLÉS -->
    <url>
-      <loc>https://bellaico.com/#casos</loc>
-      <lastmod>2026-12-03</lastmod>
+      <loc>https://bellaico.com/en/blog</loc>
+      <lastmod>2026-12-07</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.9</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/blog" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://bellaico.com/en/blog" />
+   </url>
+
+   <!-- ARTÍCULO 1: SEO Técnico + GEO -->
+   <url>
+      <loc>https://bellaico.com/blog/seo-tecnico-geo-empresa</loc>
+      <lastmod>2026-12-06</lastmod>
       <changefreq>monthly</changefreq>
       <priority>0.8</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/blog/seo-tecnico-geo-empresa" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://bellaico.com/en/blog/seo-tecnico-geo-empresa" />
    </url>
-
    <url>
-      <loc>https://bellaico.com/#testimonios</loc>
-      <lastmod>2026-12-03</lastmod>
+      <loc>https://bellaico.com/en/blog/seo-tecnico-geo-empresa</loc>
+      <lastmod>2026-12-06</lastmod>
       <changefreq>monthly</changefreq>
-      <priority>0.7</priority>
+      <priority>0.8</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/blog/seo-tecnico-geo-empresa" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://bellaico.com/en/blog/seo-tecnico-geo-empresa" />
    </url>
 
+   <!-- ARTÍCULO 2: Sistema RAG -->
    <url>
-      <loc>https://bellaico.com/#contacto</loc>
-      <lastmod>2026-12-03</lastmod>
-      <changefreq>weekly</changefreq>
-      <priority>0.9</priority>
+      <loc>https://bellaico.com/blog/que-es-sistema-rag-inteligencia-artificial</loc>
+      <lastmod>2026-12-07</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/blog/que-es-sistema-rag-inteligencia-artificial" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://bellaico.com/en/blog/que-es-sistema-rag-inteligencia-artificial" />
+   </url>
+   <url>
+      <loc>https://bellaico.com/en/blog/que-es-sistema-rag-inteligencia-artificial</loc>
+      <lastmod>2026-12-07</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/blog/que-es-sistema-rag-inteligencia-artificial" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://bellaico.com/en/blog/que-es-sistema-rag-inteligencia-artificial" />
+   </url>
+
+   <!-- ARTÍCULO 3: IA + Ley 1581 -->
+   <url>
+      <loc>https://bellaico.com/blog/inteligencia-artificial-habeas-data-ley-1581-colombia</loc>
+      <lastmod>2026-12-07</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/blog/inteligencia-artificial-habeas-data-ley-1581-colombia" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://bellaico.com/en/blog/inteligencia-artificial-habeas-data-ley-1581-colombia" />
+   </url>
+   <url>
+      <loc>https://bellaico.com/en/blog/inteligencia-artificial-habeas-data-ley-1581-colombia</loc>
+      <lastmod>2026-12-07</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/blog/inteligencia-artificial-habeas-data-ley-1581-colombia" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://bellaico.com/en/blog/inteligencia-artificial-habeas-data-ley-1581-colombia" />
+   </url>
+
+   <!-- ARTÍCULO 4: Automatización Empresarial -->
+   <url>
+      <loc>https://bellaico.com/blog/automatizacion-empresarial-inteligencia-artificial-colombia</loc>
+      <lastmod>2026-12-07</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/blog/automatizacion-empresarial-inteligencia-artificial-colombia" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://bellaico.com/en/blog/automatizacion-empresarial-inteligencia-artificial-colombia" />
+   </url>
+   <url>
+      <loc>https://bellaico.com/en/blog/automatizacion-empresarial-inteligencia-artificial-colombia</loc>
+      <lastmod>2026-12-07</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/blog/automatizacion-empresarial-inteligencia-artificial-colombia" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://bellaico.com/en/blog/automatizacion-empresarial-inteligencia-artificial-colombia" />
+   </url>
+
+   <!-- ARTÍCULO 5: Diseño Web + SEO/GEO + WhatsApp -->
+   <url>
+      <loc>https://bellaico.com/blog/diseno-web-seo-geo-chatbots-whatsapp-colombia</loc>
+      <lastmod>2026-12-07</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/blog/diseno-web-seo-geo-chatbots-whatsapp-colombia" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://bellaico.com/en/blog/diseno-web-seo-geo-chatbots-whatsapp-colombia" />
+   </url>
+   <url>
+      <loc>https://bellaico.com/en/blog/diseno-web-seo-geo-chatbots-whatsapp-colombia</loc>
+      <lastmod>2026-12-07</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/blog/diseno-web-seo-geo-chatbots-whatsapp-colombia" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://bellaico.com/en/blog/diseno-web-seo-geo-chatbots-whatsapp-colombia" />
+   </url>
+
+   <!-- PÁGINAS LEGALES ESPAÑOL -->
+   <url>
+      <loc>https://bellaico.com/privacidad</loc>
+      <lastmod>2026-12-07</lastmod>
+      <changefreq>yearly</changefreq>
+      <priority>0.3</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/privacidad" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://bellaico.com/en/privacidad" />
+   </url>
+   <url>
+      <loc>https://bellaico.com/terminos</loc>
+      <lastmod>2026-12-07</lastmod>
+      <changefreq>yearly</changefreq>
+      <priority>0.3</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/terminos" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://bellaico.com/en/terminos" />
+   </url>
+
+   <!-- PÁGINAS LEGALES INGLÉS -->
+   <url>
+      <loc>https://bellaico.com/en/privacidad</loc>
+      <lastmod>2026-12-07</lastmod>
+      <changefreq>yearly</changefreq>
+      <priority>0.3</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/privacidad" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://bellaico.com/en/privacidad" />
+   </url>
+   <url>
+      <loc>https://bellaico.com/en/terminos</loc>
+      <lastmod>2026-12-07</lastmod>
+      <changefreq>yearly</changefreq>
+      <priority>0.3</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/terminos" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://bellaico.com/en/terminos" />
    </url>
 
 </urlset>

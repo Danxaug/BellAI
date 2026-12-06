@@ -1,1005 +1,800 @@
-<!DOCTYPE html>
-<html lang="{{ lang }}" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- TÍTULO OPTIMIZADO CON PALABRAS CLAVE ESTRATÉGICAS -->
-    <title>BellAI | Diseño Web Profesional, IA Empresarial y Automatización en Colombia</title>
-    
-    <!-- DESCRIPCIÓN OPTIMIZADA CON PALABRAS CLAVE COMERCIALES -->
-    <meta name="description" content="Expertos en diseño de páginas web profesionales, inteligencia artificial para empresas y automatización de procesos en Colombia. Implementamos soluciones RAG, chatbots WhatsApp y sistemas de análisis de datos. Diagnóstico gratuito en Cali.">
+{% extends "base.html" %}
 
-    <meta name="theme-color" content="#00E5FF">
-    <link rel="canonical" href="https://bellaico.com/">
+{% block content %}
 
-    <!-- Open Graph (WhatsApp / Facebook / LinkedIn) - Optimizado -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://bellaico.com/">
-    <meta property="og:site_name" content="BellAI">
-    <meta property="og:title" content="BellAI | Diseño Web, IA Empresarial y Automatización en Colombia">
-    <meta property="og:description" content="Expertos en diseño web profesional, inteligencia artificial empresarial y automatización de procesos. Soluciones RAG y chatbots WhatsApp. Diagnóstico gratuito.">
-    <meta property="og:image" content="https://bellaico.com/static/img/og-image.webp">
-    <meta property="og:image:secure_url" content="https://bellaico.com/static/img/og-image.webp">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:type" content="image/webp">
-    <meta property="og:locale" content="es_CO">
-
-    <!-- Twitter / X Card - Optimizado -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="BellAI | Diseño Web, IA Empresarial y Automatización">
-    <meta name="twitter:description" content="Expertos en diseño web profesional, IA empresarial y automatización de procesos en Colombia. Soluciones RAG y chatbots WhatsApp.">
-    <meta name="twitter:image" content="https://bellaico.com/static/img/og-image.webp">
-
-    <link rel="icon" type="image/png" href="/static/favicon/favicon.ico.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/static/favicon/apple-touch-icon.png">
-    <link rel="manifest" href="/static/manifest.json">
-
-    <!-- CSS local -->
-    <link rel="stylesheet" href="/static/css/styles.css?v=15">
-    <link rel="stylesheet" href="/static/css/aos.css">
-
-    <!-- Schema.org JSON-LD - Ampliado con más detalles -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "BellAI",
-      "url": "https://bellaico.com",
-      "logo": "https://bellaico.com/static/img/carabellai.png",
-      "description": "Expertos en diseño de páginas web profesionales, inteligencia artificial para empresas y automatización de procesos en Colombia. Implementamos soluciones RAG, chatbots WhatsApp y sistemas de análisis de datos.",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Cali",
-        "addressCountry": "CO"
-      },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+57-317-482-7958",
-        "contactType": "customer service",
-        "areaServed": "CO",
-        "availableLanguage": ["Spanish", "English"]
-      },
-      "sameAs": [
-        "https://api.whatsapp.com/send?phone=573174827958"
-      ]
-    }
-    </script>
-</head>
-<body class="bg-[#05070B] text-slate-100 font-sans overflow-x-hidden">
-
-    <!-- Announcement: CARRUSEL INFINITO CON BRILLO -->
-    <div class="banner-marquee">
-        <div class="banner-track">
-            <span class="banner-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path>
-                </svg>
-                {{ t.banner_text }}
-            </span>
-            <span class="banner-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path>
-                </svg>
-                {{ t.banner_text }}
-            </span>
-            <span class="banner-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path>
-                </svg>
-                {{ t.banner_text }}
-            </span>
-            <span class="banner-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path>
-                </svg>
-                {{ t.banner_text }}
-            </span>
-        </div>
-        <div class="banner-shimmer"></div>
-    </div>
-
-    <!-- Nav -->
-    <nav class="sticky top-0 z-40 bg-[#0D111A]/90 backdrop-blur border-b border-slate-800" aria-label="Navegación principal">
-        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center gap-3">
-            
-            <!-- LOGO -->
-            <a href="/" class="flex items-center space-x-3 shrink-0" aria-label="BellAI Home">
-                <img src="/static/img/carabellai.png" alt="Logo BellAI - Inteligencia Artificial y Automatización" class="h-10 w-10 rounded-full border border-cyan-400 object-cover" fetchpriority="high">
-                <div class="flex items-baseline text-2xl md:text-3xl font-extrabold tracking-tight">
-                    <span class="text-white">bell</span><span class="text-cyan-400">AI</span>
-                </div>
-            </a>
-            
-            <!-- MENÚ (solo desktop) -->
-            <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-300 mx-auto">
-                <a href="#servicios" class="hover:text-cyan-400 transition-colors duration-300">{{ t.nav_services }}</a>
-                <a href="#casos" class="hover:text-cyan-400 transition-colors duration-300">{{ t.nav_cases }}</a>
-                <a href="#calculadora" class="hover:text-cyan-400 transition-colors duration-300">{{ t.nav_calc }}</a>
-                <a href="#faq" class="hover:text-cyan-400 transition-colors duration-300">{{ t.nav_faq }}</a>
-            </div>
-            
-            <!-- DERECHA: Banderas + Botón Agendar con brillo -->
-            <div class="flex items-center gap-3 shrink-0">
-                <div class="flex items-center gap-2 shrink-0">
-                    <a href="/" title="Español" class="flag-btn {% if lang == 'es' %}active{% endif %}">ES</a>
-                    <a href="/en" title="English" class="flag-btn {% if lang == 'en' %}active{% endif %}">EN</a>
-                </div>
-                
-                <!-- BOTÓN AGENDAR CON BRILLO -->
-                <a href="https://api.whatsapp.com/send?phone=573174827958&text=Hola%20BellAI,%20quiero%20agendar%20mi%20diagn%C3%B3stico%20gratuito"
-                   target="_blank" rel="noopener noreferrer"
-                   class="btn-agendar-shimmer">
-                    <span class="md:hidden">{{ t.nav_cta_mobile }}</span>
-                    <span class="hidden md:inline">{{ t.nav_cta }}</span>
-                </a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero CON EFECTO NEURAL ANIMADO ORIGINAL -->
-    <section class="relative pt-12 pb-20 px-4 max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-        
-        <!-- FONDO NEURAL ANIMADO (solo en Hero) -->
-        <div class="hero-neural-bg" aria-hidden="true">
-            <div class="neural-glow"></div>
-            <div class="neural-particles">
-                <div class="particle p1"></div>
-                <div class="particle p2"></div>
-                <div class="particle p3"></div>
-                <div class="particle p4"></div>
-                <div class="particle p5"></div>
-                <div class="particle p6"></div>
-                <div class="particle p7"></div>
-                <div class="particle p8"></div>
-                <div class="particle p9"></div>
-                <div class="particle p10"></div>
-                <div class="particle p11"></div>
-                <div class="particle p12"></div>
-            </div>
-            <svg class="neural-network-svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
-                <g class="neural-lines">
-                    <line x1="100" y1="100" x2="300" y2="200"/>
-                    <line x1="300" y1="200" x2="500" y2="150"/>
-                    <line x1="500" y1="150" x2="700" y2="300"/>
-                    <line x1="200" y1="400" x2="400" y2="350"/>
-                    <line x1="400" y1="350" x2="600" y2="450"/>
-                    <line x1="150" y1="250" x2="350" y2="300"/>
-                    <line x1="350" y1="300" x2="550" y2="250"/>
-                    <line x1="250" y1="500" x2="450" y2="450"/>
-                    <line x1="450" y1="450" x2="650" y2="500"/>
-                    <line x1="100" y1="500" x2="300" y2="450"/>
-                    <line x1="500" y1="100" x2="700" y2="200"/>
-                    <line x1="200" y1="150" x2="400" y2="100"/>
-                    <line x1="600" y1="350" x2="750" y2="400"/>
-                    <line x1="50" y1="300" x2="200" y2="350"/>
-                    <line x1="300" y1="50" x2="500" y2="100"/>
-                    <line x1="100" y1="350" x2="250" y2="450"/>
-                    <line x1="550" y1="500" x2="700" y2="450"/>
-                    <line x1="400" y1="200" x2="550" y2="350"/>
-                </g>
-                <g class="neural-nodes">
-                    <circle cx="100" cy="100" r="4"/>
-                    <circle cx="300" cy="200" r="4"/>
-                    <circle cx="500" cy="150" r="4"/>
-                    <circle cx="700" cy="300" r="4"/>
-                    <circle cx="200" cy="400" r="4"/>
-                    <circle cx="400" cy="350" r="4"/>
-                    <circle cx="600" cy="450" r="4"/>
-                    <circle cx="150" cy="250" r="4"/>
-                    <circle cx="350" cy="300" r="4"/>
-                    <circle cx="550" cy="250" r="4"/>
-                    <circle cx="250" cy="500" r="4"/>
-                </g>
+<!-- Announcement: CARRUSEL INFINITO CON BRILLO -->
+<div class="banner-marquee">
+    <div class="banner-track">
+        <span class="banner-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path>
             </svg>
+            {{ t.banner_text }}
+        </span>
+        <span class="banner-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path>
+            </svg>
+            {{ t.banner_text }}
+        </span>
+        <span class="banner-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path>
+            </svg>
+            {{ t.banner_text }}
+        </span>
+        <span class="banner-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path>
+            </svg>
+            {{ t.banner_text }}
+        </span>
+    </div>
+    <div class="banner-shimmer"></div>
+</div>
+
+<!-- Hero CON EFECTO NEURAL ANIMADO ORIGINAL -->
+<section class="relative pt-12 pb-20 px-4 max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+    
+    <!-- FONDO NEURAL ANIMADO (solo en Hero) -->
+    <div class="hero-neural-bg" aria-hidden="true">
+        <div class="neural-glow"></div>
+        <div class="neural-particles">
+            <div class="particle p1"></div>
+            <div class="particle p2"></div>
+            <div class="particle p3"></div>
+            <div class="particle p4"></div>
+            <div class="particle p5"></div>
+            <div class="particle p6"></div>
+            <div class="particle p7"></div>
+            <div class="particle p8"></div>
+            <div class="particle p9"></div>
+            <div class="particle p10"></div>
+            <div class="particle p11"></div>
+            <div class="particle p12"></div>
         </div>
-
-        <div class="hero-content" data-aos="fade-right">
-            <!-- BADGE: CHIP SVG + TEXTO EN LA MISMA LÍNEA -->
-            <div class="badge-hero">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
-                    <rect x="9" y="9" width="6" height="6"></rect>
-                    <line x1="9" y1="1" x2="9" y2="4"></line>
-                    <line x1="15" y1="1" x2="15" y2="4"></line>
-                    <line x1="9" y1="20" x2="9" y2="23"></line>
-                    <line x1="15" y1="20" x2="15" y2="23"></line>
-                    <line x1="20" y1="9" x2="23" y2="9"></line>
-                    <line x1="20" y1="14" x2="23" y2="14"></line>
-                    <line x1="1" y1="9" x2="4" y2="9"></line>
-                    <line x1="1" y1="14" x2="4" y2="14"></line>
-                </svg>
-                <span>{{ t.hero_badge }}</span>
-            </div>
-            <h1 class="text-3xl md:text-5xl font-extrabold leading-tight text-white mb-6">
-                {{ t.hero_title_1 }} <span class="text-cyan-400">{{ t.hero_title_2 }}</span>
-            </h1>
-            <p class="text-slate-300 text-sm md:text-base mb-8 leading-relaxed">
-                {{ t.hero_desc }}
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4">
-                <a href="#contacto" class="btn-shimmer inline-flex items-center justify-center gap-2 bg-cyan-500 text-slate-950 font-bold px-6 py-3.5 rounded-xl text-sm hover:bg-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-300 transition-colors duration-300 whitespace-nowrap">
-                    {{ t.hero_cta_1 }}
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                        <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                </a>
-                <a href="#casos" class="border border-slate-700 hover:border-cyan-500 text-slate-300 font-semibold px-6 py-3.5 rounded-xl text-center text-sm transition focus-visible:ring-2 focus-visible:ring-cyan-300 whitespace-nowrap">
-                    {{ t.hero_cta_2 }}
-                </a>
-            </div>
-        </div>
-        <div class="hero-content flex justify-center" data-aos="fade-left">
-            <div class="bg-gradient-to-b from-[#0D111A] to-[#05070B] border-2 border-cyan-500/50 p-5 rounded-3xl w-full max-w-md shadow-[0_0_50px_rgba(6,182,212,0.2),inset_0_0_20px_rgba(6,182,212,0.05)] relative">
-                <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
-                <div class="w-full h-[300px] rounded-2xl overflow-hidden bg-[#05070B] mb-5 border-2 border-cyan-400/80 flex justify-center items-center relative shadow-[0_0_25px_rgba(6,182,212,0.5),inset_0_0_20px_rgba(0,0,0,0.8)]">
-                    <div class="absolute inset-0 bg-gradient-to-t from-cyan-900/20 to-transparent pointer-events-none z-10"></div>
-                    <img src="/static/img/bellailogo.webp" alt="Mascota BellAI Cyber-Bulldog - Inteligencia Artificial y Automatización" class="w-full h-full object-cover relative z-0 bulldog-img" loading="lazy" decoding="async">
-                </div>
-                <div class="bg-[#05070B]/90 p-4 rounded-xl border border-cyan-500/40 flex items-center justify-between shadow-[inset_0_0_15px_rgba(6,182,212,0.1)]">
-                    <div>
-                        <p class="text-[10px] uppercase tracking-wider text-slate-400 mb-0.5">{{ t.system_status }}</p>
-                        <p class="text-xs font-bold text-cyan-400 flex items-center gap-1.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse-cyan shadow-[0_0_8px_rgba(34,211,238,0.8)]"></span>
-                            {{ t.active_agent }}
-                        </p>
-                    </div>
-                    <span class="text-[10px] font-semibold bg-cyan-950 text-cyan-300 px-3 py-1.5 rounded-md border border-cyan-500/30 shadow-[0_0_10px_rgba(6,182,212,0.2)]">DuckDB + Groq</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Stats -->
-    <section class="border-y border-slate-800 bg-[#0D111A]/50 py-10 px-4" data-aos="fade-up">
-        <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div><p class="text-2xl md:text-3xl font-extrabold text-cyan-400">{{ t.stat_1_title }}</p><p class="text-xs text-slate-300 mt-1">{{ t.stat_1_desc }}</p></div>
-            <div><p class="text-2xl md:text-3xl font-extrabold text-white">{{ t.stat_2_title }}</p><p class="text-xs text-slate-300 mt-1">{{ t.stat_2_desc }}</p></div>
-            <div><p class="text-2xl md:text-3xl font-extrabold text-cyan-400">{{ t.stat_3_title }}</p><p class="text-xs text-slate-300 mt-1">{{ t.stat_3_desc }}</p></div>
-            <div><p class="text-2xl md:text-3xl font-extrabold text-white">{{ t.stat_4_title }}</p><p class="text-xs text-slate-300 mt-1">{{ t.stat_4_desc }}</p></div>
-        </div>
-    </section>
-
-    <!-- Casos -->
-    <section id="casos" class="py-20 px-4 max-w-6xl mx-auto">
-        <div class="text-center mb-16" data-aos="fade-up">
-            <h2 class="text-xs font-bold text-cyan-400 tracking-wider uppercase mb-2">{{ t.cases_subtitle }}</h2>
-            <h3 class="text-2xl md:text-4xl font-extrabold text-white">{{ t.cases_title }}</h3>
-        </div>
-        
-        <div class="grid md:grid-cols-3 gap-8">
-            <a href="https://habla-con-los-contratos-cali.streamlit.app/" target="_blank" rel="noopener noreferrer" 
-               data-aos="fade-up" data-aos-delay="100"
-               class="group block p-6 rounded-3xl relative overflow-hidden bg-gradient-to-b from-[#0D111A] to-[#05070B] border-2 border-cyan-500/50 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] hover:border-cyan-400 hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45),inset_0_0_20px_rgba(6,182,212,0.15)]">
-                <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
-                <div class="relative z-10">
-                    <span class="text-xs bg-blue-950 text-blue-300 px-2.5 py-1 rounded-full font-bold">{{ t.case_1_tag }}</span>
-                    <h4 class="text-xl font-bold text-white mt-4 mb-2 transition-all duration-300 group-hover:text-cyan-400 group-hover:drop-shadow-[0_0_15px_rgba(34,211,238,0.7)]">{{ t.case_1_title }}</h4>
-                    <p class="text-xs text-slate-300 leading-relaxed mb-4">{{ t.case_1_desc }}</p>
-                </div>
-                <div class="border-t border-slate-800 pt-3 text-xs text-cyan-400 font-semibold relative z-10">{{ t.case_1_tech }}</div>
-            </a>
-
-            <a href="https://tienda-inositol.onrender.com/" target="_blank" rel="noopener noreferrer" 
-               data-aos="fade-up" data-aos-delay="200"
-               class="group block p-6 rounded-3xl relative overflow-hidden bg-gradient-to-b from-[#0D111A] to-[#05070B] border-2 border-cyan-500/50 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] hover:border-cyan-400 hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45),inset_0_0_20px_rgba(6,182,212,0.15)]">
-                <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
-                <div class="relative z-10">
-                    <span class="text-xs bg-emerald-950 text-emerald-300 px-2.5 py-1 rounded-full font-bold">{{ t.case_2_tag }}</span>
-                    <h4 class="text-xl font-bold text-white mt-4 mb-2 transition-all duration-300 group-hover:text-cyan-400 group-hover:drop-shadow-[0_0_15px_rgba(34,211,238,0.7)]">{{ t.case_2_title }}</h4>
-                    <p class="text-xs text-slate-300 leading-relaxed mb-4">{{ t.case_2_desc }}</p>
-                </div>
-                <div class="border-t border-slate-800 pt-3 text-xs text-cyan-400 font-semibold relative z-10">{{ t.case_2_tech }}</div>
-            </a>
-
-            <a href="https://disenoslogo18.vercel.app/" target="_blank" rel="noopener noreferrer" 
-               data-aos="fade-up" data-aos-delay="300"
-               class="group block p-6 rounded-3xl relative overflow-hidden bg-gradient-to-b from-[#0D111A] to-[#05070B] border-2 border-cyan-500/50 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] hover:border-cyan-400 hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45),inset_0_0_20px_rgba(6,182,212,0.15)]">
-                <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
-                <div class="relative z-10">
-                    <span class="text-xs bg-amber-950 text-amber-300 px-2.5 py-1 rounded-full font-bold">{{ t.case_3_tag }}</span>
-                    <h4 class="text-xl font-bold text-white mt-4 mb-2 transition-all duration-300 group-hover:text-cyan-400 group-hover:drop-shadow-[0_0_15px_rgba(34,211,238,0.7)]">{{ t.case_3_title }}</h4>
-                    <p class="text-xs text-slate-300 leading-relaxed mb-4">{{ t.case_3_desc }}</p>
-                </div>
-                <div class="border-t border-slate-800 pt-3 text-xs text-cyan-400 font-semibold relative z-10">{{ t.case_3_tech }}</div>
-            </a>
-        </div>
-    </section>
-
-    <!-- SECCIÓN: EL DOLOR -->
-    <section class="py-20 px-4 bg-[#05070B]">
-        <div class="max-w-4xl mx-auto">
-            <div class="text-center mb-12" data-aos="fade-up">
-                <h2 class="text-xs font-bold text-cyan-400 tracking-wider uppercase mb-3">{{ t.pain_subtitle }}</h2>
-                <h3 class="text-2xl md:text-4xl font-extrabold text-white">
-                    {{ t.pain_title_start }} <span class="text-cyan-400">{{ t.pain_title_highlight }}</span> {{ t.pain_title_end }}
-                </h3>
-            </div>
-            
-            <div class="grid md:grid-cols-2 gap-6">
-                <div class="pain-item" data-aos="fade-right" data-aos-delay="100">
-                    <div class="pain-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <polyline points="12 6 12 12 16 14"></polyline>
-                        </svg>
-                    </div>
-                    <div>
-                        <h4 class="text-base font-bold text-white mb-1">{{ t.pain_1_title }}</h4>
-                        <p class="text-xs text-slate-400">{{ t.pain_1_desc }}</p>
-                    </div>
-                </div>
-                
-                <div class="pain-item" data-aos="fade-left" data-aos-delay="200">
-                    <div class="pain-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                            <line x1="16" y1="13" x2="8" y2="13"></line>
-                            <line x1="16" y1="17" x2="8" y2="17"></line>
-                            <polyline points="10 9 9 9 8 9"></polyline>
-                        </svg>
-                    </div>
-                    <div>
-                        <h4 class="text-base font-bold text-white mb-1">{{ t.pain_2_title }}</h4>
-                        <p class="text-xs text-slate-400">{{ t.pain_2_desc }}</p>
-                    </div>
-                </div>
-                
-                <div class="pain-item" data-aos="fade-right" data-aos-delay="300">
-                    <div class="pain-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="18" y1="20" x2="18" y2="10"></line>
-                            <line x1="12" y1="20" x2="12" y2="4"></line>
-                            <line x1="6" y1="20" x2="6" y2="14"></line>
-                        </svg>
-                    </div>
-                    <div>
-                        <h4 class="text-base font-bold text-white mb-1">{{ t.pain_3_title }}</h4>
-                        <p class="text-xs text-slate-400">{{ t.pain_3_desc }}</p>
-                    </div>
-                </div>
-                
-                <div class="pain-item" data-aos="fade-left" data-aos-delay="400">
-                    <div class="pain-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                            <line x1="8" y1="21" x2="16" y2="21"></line>
-                            <line x1="12" y1="17" x2="12" y2="21"></line>
-                        </svg>
-                    </div>
-                    <div>
-                        <h4 class="text-base font-bold text-white mb-1">{{ t.pain_4_title }}</h4>
-                        <p class="text-xs text-slate-400">{{ t.pain_4_desc }}</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="text-center mt-12" data-aos="fade-up">
-                <p class="text-sm text-slate-300 mb-6">{{ t.pain_cta_text }} <span class="text-cyan-400 font-bold">{{ t.pain_cta_highlight }}</span>{{ t.pain_cta_end }}</p>
-                <a href="#servicios" class="btn-solucion bg-cyan-500 text-slate-950 font-bold px-8 py-3 rounded-xl text-sm hover:bg-cyan-400 transition-all duration-300 hover:scale-105">
-                    <span>{{ t.pain_cta_btn }}</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                        <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Servicios (SIN efecto neural, fondo limpio) -->
-    <section id="servicios" class="py-20 bg-[#0D111A]/30 px-4">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-xs font-bold text-cyan-400 tracking-wider uppercase mb-2">{{ t.services_subtitle }}</h2>
-                <h3 class="text-2xl md:text-4xl font-extrabold text-white">{{ t.services_title }}</h3>
-            </div>
-            <div class="grid md:grid-cols-3 gap-8">
-                
-                <!-- Servicio 1 -->
-                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="service-icon-wrapper">
-                        <span class="service-number">01</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                            <line x1="8" y1="21" x2="16" y2="21"></line>
-                            <line x1="12" y1="17" x2="12" y2="21"></line>
-                        </svg>
-                    </div>
-                    <h4 class="text-xl font-bold text-white mb-2">{{ t.service_1_title }}</h4>
-                    <p class="text-xs text-cyan-400 font-bold mb-3">{{ t.service_1_sub }}</p>
-                    <p class="text-xs text-slate-400 mb-4 italic">{{ t.service_1_ideal }}</p>
-                    <ul class="text-xs text-slate-300 space-y-2">
-                        <li>✓ {{ t.service_1_item_1 }}</li>
-                        <li>✓ {{ t.service_1_item_2 }}</li>
-                        <li>✓ {{ t.service_1_item_3 }}</li>
-                    </ul>
-                    <div class="mt-4 pt-4 border-t border-slate-700">
-                        <p class="text-xs text-cyan-400 font-semibold">{{ t.service_1_result }}</p>
-                    </div>
-                </div>
-
-                <!-- Servicio 2 -->
-                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="service-icon-wrapper">
-                        <span class="service-number">02</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="3"></circle>
-                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                        </svg>
-                    </div>
-                    <h4 class="text-xl font-bold text-white mb-2">{{ t.service_2_title }}</h4>
-                    <p class="text-xs text-blue-400 font-bold mb-3">{{ t.service_2_sub }}</p>
-                    <p class="text-xs text-slate-400 mb-4 italic">{{ t.service_2_ideal }}</p>
-                    <ul class="text-xs text-slate-300 space-y-2">
-                        <li>✓ {{ t.service_2_item_1 }}</li>
-                        <li>✓ {{ t.service_2_item_2 }}</li>
-                        <li>✓ {{ t.service_2_item_3 }}</li>
-                    </ul>
-                    <div class="mt-4 pt-4 border-t border-slate-700">
-                        <p class="text-xs text-blue-400 font-semibold">{{ t.service_2_result }}</p>
-                    </div>
-                </div>
-
-                <!-- Servicio 3 -->
-                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
-                    <div class="service-icon-wrapper">
-                        <span class="service-number">03</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"></path>
-                            <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"></path>
-                        </svg>
-                    </div>
-                    <h4 class="text-xl font-bold text-white mb-2">{{ t.service_3_title }}</h4>
-                    <p class="text-xs text-purple-400 font-bold mb-3">{{ t.service_3_sub }}</p>
-                    <p class="text-xs text-slate-400 mb-4 italic">{{ t.service_3_ideal }}</p>
-                    <ul class="text-xs text-slate-300 space-y-2">
-                        <li>✓ {{ t.service_3_item_1 }}</li>
-                        <li>✓ {{ t.service_3_item_2 }}</li>
-                        <li>✓ {{ t.service_3_item_3 }}</li>
-                    </ul>
-                    <div class="mt-4 pt-4 border-t border-slate-700">
-                        <p class="text-xs text-purple-400 font-semibold">{{ t.service_3_result }}</p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Carrusel Tecnológico Infinito -->
-    <section id="tecnologia" class="py-16 bg-[#05070B] overflow-hidden" data-aos="fade-up">
-        <div class="max-w-6xl mx-auto px-4 text-center mb-10">
-            <h2 class="text-xs font-bold text-cyan-400 tracking-wider uppercase mb-2">{{ t.tech_subtitle }}</h2>
-            <p class="text-sm text-slate-400">{{ t.tech_desc }}</p>
-        </div>
-
-        <div class="relative w-full max-w-5xl mx-auto overflow-hidden group">
-            <div class="absolute top-0 left-0 w-24 h-full bg-gradient-to-r from-[#05070B] to-transparent z-10"></div>
-            <div class="absolute top-0 right-0 w-24 h-full bg-gradient-to-l from-[#05070B] to-transparent z-10"></div>
-
-            <div class="flex w-max animate-marquee group-hover:[animation-play-state:paused]">
-                <div class="flex items-center gap-16 px-8">
-                    <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/python.svg" alt="Python" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">Python</span></div>
-                    <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/fastapi.svg" alt="FastAPI" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">FastAPI</span></div>
-                    <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/groq.svg" alt="Groq" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">Groq AI</span></div>
-                    <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/duckdb.svg" alt="DuckDB" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">DuckDB</span></div>
-                    <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/pandas.svg" alt="Pandas" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">Pandas</span></div>
-                    <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/chromadb.svg" alt="ChromaDB" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">ChromaDB</span></div>
-                    <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/tailwind.svg" alt="Tailwind" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">Tailwind</span></div>
-                    <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/whatsapp.svg" alt="WhatsApp" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">WhatsApp API</span></div>
-                    <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/meta.svg" alt="Meta" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">Meta Business</span></div>
-                    <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/github.svg" alt="GitHub" class="h-12 w-auto filter invert"><span class="text-xs text-slate-400 font-semibold">GitHub</span></div>
-                    <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/render.svg" alt="Render" class="h-12 w-auto filter invert"><span class="text-xs text-slate-400 font-semibold">Render</span></div>
-                </div>
-                <div class="flex items-center gap-16 px-8">
-                    <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/python.svg" alt="Python" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">Python</span></div>
-                    <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/fastapi.svg" alt="FastAPI" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">FastAPI</span></div>
-                    <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/groq.svg" alt="Groq" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">Groq AI</span></div>
-                    <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/duckdb.svg" alt="DuckDB" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">DuckDB</span></div>
-                    <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/pandas.svg" alt="Pandas" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">Pandas</span></div>
-                    <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/chromadb.svg" alt="ChromaDB" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">ChromaDB</span></div>
-                    <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/tailwind.svg" alt="Tailwind" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">Tailwind</span></div>
-                    <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/whatsapp.svg" alt="WhatsApp" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">WhatsApp API</span></div>
-                    <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/meta.svg" alt="Meta" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">Meta Business</span></div>
-                    <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/github.svg" alt="GitHub" class="h-12 w-auto filter invert"><span class="text-xs text-slate-400 font-semibold">GitHub</span></div>
-                    <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/render.svg" alt="Render" class="h-12 w-auto filter invert"><span class="text-xs text-slate-400 font-semibold">Render</span></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Sección: Testimonios / Resultados Validados (Carrusel Infinito) -->
-    <style>
-        @keyframes marquee-slow {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-        .animate-marquee-slow {
-            animation: marquee-slow 60s linear infinite;
-            -webkit-animation: marquee-slow 60s linear infinite;
-        }
-    </style>
-
-    <section id="testimonios" class="py-20 bg-[#05070B] overflow-hidden border-y border-slate-800 relative">
-        <div class="absolute inset-0 bg-gradient-to-b from-cyan-500/5 to-transparent pointer-events-none"></div>
-        
-        <div class="max-w-6xl mx-auto px-4 text-center mb-12 relative z-10" data-aos="fade-up">
-            <h2 class="text-xs font-bold text-cyan-400 tracking-wider uppercase mb-2">Resultados Validados</h2>
-            <h3 class="text-2xl md:text-4xl font-extrabold text-white">Lo que logran nuestros socios</h3>
-            <p class="text-sm text-slate-400 mt-2 max-w-2xl mx-auto">Empresas que transformaron su operación con BellAI.</p>
-        </div>
-
-        <div class="relative w-full max-w-6xl mx-auto overflow-hidden z-10">
-            <div class="absolute top-0 left-0 w-24 h-full bg-gradient-to-r from-[#05070B] to-transparent z-20 pointer-events-none"></div>
-            <div class="absolute top-0 right-0 w-24 h-full bg-gradient-to-l from-[#05070B] to-transparent z-20 pointer-events-none"></div>
-
-            <div class="flex w-max animate-marquee-slow">
-                
-                <!-- TARJETA 1: HOMBRE (Carlos) -->
-                <div class="flex items-stretch gap-6 px-4">
-                    <div class="w-[320px] flex-shrink-0 bg-[#0D111A] border border-cyan-500/50 rounded-2xl p-6 relative hover:border-cyan-400 transition-colors duration-300 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45)]">
-                        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
-                        <div class="flex items-center gap-2 mb-4">
-                            <!-- IMAGEN ESTÁTICA (Igual que los avatares) -->
-                            <img src="/static/img/google-badge.webp" alt="Google Reseña" style="width: 44px; height: 44px; object-fit: contain;">
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Reseña Verificada</span>
-                        </div>
-                        <!-- Estrellas amarillas explícitas -->
-                        <div class="flex gap-1 mb-3 text-yellow-400">
-                            ★★★★★
-                        </div>
-                        <p class="text-xs text-slate-300 leading-relaxed mb-4 italic">"Implementamos BellAI Core y nuestro tiempo de respuesta bajó de 2 horas a 15 segundos. La recuperación de leads fue inmediata."</p>
-                        <div class="flex items-center gap-3 mt-auto">
-                            <img src="/static/img/avatars/avatar1.webp" alt="Carlos Méndez" class="w-10 h-10 rounded-full border-2 border-cyan-500/50 object-cover">
-                            <div>
-                                <p class="text-xs font-bold text-white">Carlos Méndez</p>
-                                <p class="text-[10px] text-slate-500">CEO, Logística Express</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TARJETA 2: MUJER (Ana) -->
-                <div class="flex items-stretch gap-6 px-4">
-                    <div class="w-[320px] flex-shrink-0 bg-[#0D111A] border border-cyan-500/50 rounded-2xl p-6 relative hover:border-cyan-400 transition-colors duration-300 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45)]">
-                        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
-                        <div class="flex items-center gap-2 mb-4">
-                            <!-- IMAGEN ESTÁTICA -->
-                            <img src="/static/img/google-badge.webp" alt="Google Reseña" class="w-8 h-8 object-contain">
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Reseña Verificada</span>
-                        </div>
-                        <div class="flex gap-1 mb-3 text-yellow-400">
-                            ★★★★★
-                        </div>
-                        <p class="text-xs text-slate-300 leading-relaxed mb-4 italic">"BellAI Guard auditó 500 contratos en minutos. Lo que nos tomaba días ahora es instantáneo. Precisión quirúrgica."</p>
-                        <div class="flex items-center gap-3 mt-auto">
-                            <img src="/static/img/avatars/avatar2.webp" alt="Ana Rodríguez" class="w-10 h-10 rounded-full border-2 border-cyan-500/50 object-cover">
-                            <div>
-                                <p class="text-xs font-bold text-white">Ana Rodríguez</p>
-                                <p class="text-[10px] text-slate-500">Directora Legal, Grupo Inmobiliario</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TARJETA 3: MUJER (Sofía) -->
-                <div class="flex items-stretch gap-6 px-4">
-                    <div class="w-[320px] flex-shrink-0 bg-[#0D111A] border border-cyan-500/50 rounded-2xl p-6 relative hover:border-cyan-400 transition-colors duration-300 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45)]">
-                        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
-                        <div class="flex items-center gap-2 mb-4">
-                            <!-- IMAGEN ESTÁTICA -->
-                            <img src="/static/img/google-badge.webp" alt="Google Reseña" class="w-8 h-8 object-contain">
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Reseña Verificada</span>
-                        </div>
-                        <div class="flex gap-1 mb-3 text-yellow-400">
-                            ★★★★★
-                        </div>
-                        <p class="text-xs text-slate-300 leading-relaxed mb-4 italic">"La web que construyeron no es bonita, es una máquina. El ROI se vio desde la primera semana con el embudo automatizado."</p>
-                        <div class="flex items-center gap-3 mt-auto">
-                            <img src="/static/img/avatars/avatar3.webp" alt="Sofía Gómez" class="w-10 h-10 rounded-full border-2 border-cyan-500/50 object-cover">
-                            <div>
-                                <p class="text-xs font-bold text-white">Sofía Gómez</p>
-                                <p class="text-[10px] text-slate-500">Gerente Ventas, E-commerce Moda</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TARJETA 4: HOMBRE (Jorge) -->
-                <div class="flex items-stretch gap-6 px-4">
-                    <div class="w-[320px] flex-shrink-0 bg-[#0D111A] border border-cyan-500/50 rounded-2xl p-6 relative hover:border-cyan-400 transition-colors duration-300 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45)]">
-                        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
-                        <div class="flex items-center gap-2 mb-4">
-                            <!-- IMAGEN ESTÁTICA -->
-                            <img src="/static/img/google-badge.webp" alt="Google Reseña" class="w-8 h-8 object-contain">
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Reseña Verificada</span>
-                        </div>
-                        <div class="flex gap-1 mb-3 text-yellow-400">
-                            ★★★★★
-                        </div>
-                        <p class="text-xs text-slate-300 leading-relaxed mb-4 italic">"El chatbot de IA cierra ventas mientras dormimos. Hemos duplicado nuestra capacidad de atención sin contratar más personal."</p>
-                        <div class="flex items-center gap-3 mt-auto">
-                            <img src="/static/img/avatars/avatar4.webp" alt="Jorge López" class="w-10 h-10 rounded-full border-2 border-cyan-500/50 object-cover">
-                            <div>
-                                <p class="text-xs font-bold text-white">Jorge López</p>
-                                <p class="text-[10px] text-slate-500">Fundador, Clínica Dental Pro</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TARJETA 5: MUJER (Laura) -->
-                <div class="flex items-stretch gap-6 px-4">
-                    <div class="w-[320px] flex-shrink-0 bg-[#0D111A] border border-cyan-500/50 rounded-2xl p-6 relative hover:border-cyan-400 transition-colors duration-300 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45)]">
-                        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
-                        <div class="flex items-center gap-2 mb-4">
-                            <!-- IMAGEN ESTÁTICA -->
-                            <img src="/static/img/google-badge.webp" alt="Google Reseña" class="w-8 h-8 object-contain">
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Reseña Verificada</span>
-                        </div>
-                        <div class="flex gap-1 mb-3 text-yellow-400">
-                            ★★★★★
-                        </div>
-                        <p class="text-xs text-slate-300 leading-relaxed mb-4 italic">"Profesionalismo técnico nivel Silicon Valley pero con trato cercano. La implementación fue rápida y sin dolores de cabeza."</p>
-                        <div class="flex items-center gap-3 mt-auto">
-                            <img src="/static/img/avatars/avatar5.webp" alt="Laura Pérez" class="w-10 h-10 rounded-full border-2 border-cyan-500/50 object-cover">
-                            <div>
-                                <p class="text-xs font-bold text-white">Laura Pérez</p>
-                                <p class="text-[10px] text-slate-500">Directora Operaciones, Constructora Andina</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TARJETA 6: HOMBRE (Miguel) -->
-                <div class="flex items-stretch gap-6 px-4">
-                    <div class="w-[320px] flex-shrink-0 bg-[#0D111A] border border-cyan-500/50 rounded-2xl p-6 relative hover:border-cyan-400 transition-colors duration-300 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45)]">
-                        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
-                        <div class="flex items-center gap-2 mb-4">
-                            <!-- IMAGEN ESTÁTICA -->
-                            <img src="/static/img/google-badge.webp" alt="Google Reseña" class="w-8 h-8 object-contain">
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Reseña Verificada</span>
-                        </div>
-                        <div class="flex gap-1 mb-3 text-yellow-400">
-                            ★★★★★
-                        </div>
-                        <p class="text-xs text-slate-300 leading-relaxed mb-4 italic">"La auditoría documental con IA nos ahorró miles de horas hombre. Ahora podemos enfocarnos en estrategia, no en buscar papeles."</p>
-                        <div class="flex items-center gap-3 mt-auto">
-                            <img src="/static/img/avatars/avatar6.webp" alt="Miguel Torres" class="w-10 h-10 rounded-full border-2 border-cyan-500/50 object-cover">
-                            <div>
-                                <p class="text-xs font-bold text-white">Miguel Torres</p>
-                                <p class="text-[10px] text-slate-500">CTO, FinTech Solutions</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- DUPLICAR PARA LOOP INFINITO (Copias exactas 1-6 con imagen estática) -->
-                
-                <!-- REPETICIÓN 1 (Carlos) -->
-                <div class="flex items-stretch gap-6 px-4">
-                    <div class="w-[320px] flex-shrink-0 bg-[#0D111A] border border-cyan-500/50 rounded-2xl p-6 relative hover:border-cyan-400 transition-colors duration-300 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45)]">
-                        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
-                        <div class="flex items-center gap-2 mb-4">
-                            <img src="/static/img/google-badge.webp" alt="Google Reseña" class="w-8 h-8 object-contain">
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Reseña Verificada</span>
-                        </div>
-                        <div class="flex gap-1 mb-3 text-yellow-400">
-                            ★★★★★
-                        </div>
-                        <p class="text-xs text-slate-300 leading-relaxed mb-4 italic">"Implementamos BellAI Core y nuestro tiempo de respuesta bajó de 2 horas a 15 segundos. La recuperación de leads fue inmediata."</p>
-                        <div class="flex items-center gap-3 mt-auto">
-                            <img src="/static/img/avatars/avatar1.webp" alt="Carlos Méndez" class="w-10 h-10 rounded-full border-2 border-cyan-500/50 object-cover">
-                            <div>
-                                <p class="text-xs font-bold text-white">Carlos Méndez</p>
-                                <p class="text-[10px] text-slate-500">CEO, Logística Express</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- REPETICIÓN 2 (Ana) -->
-                <div class="flex items-stretch gap-6 px-4">
-                    <div class="w-[320px] flex-shrink-0 bg-[#0D111A] border border-cyan-500/50 rounded-2xl p-6 relative hover:border-cyan-400 transition-colors duration-300 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45)]">
-                        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
-                        <div class="flex items-center gap-2 mb-4">
-                            <img src="/static/img/google-badge.webp" alt="Google Reseña" class="w-8 h-8 object-contain">
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Reseña Verificada</span>
-                        </div>
-                        <div class="flex gap-1 mb-3 text-yellow-400">
-                            ★★★★★
-                        </div>
-                        <p class="text-xs text-slate-300 leading-relaxed mb-4 italic">"BellAI Guard auditó 500 contratos en minutos. Lo que nos tomaba días ahora es instantáneo. Precisión quirúrgica."</p>
-                        <div class="flex items-center gap-3 mt-auto">
-                            <img src="/static/img/avatars/avatar2.webp" alt="Ana Rodríguez" class="w-10 h-10 rounded-full border-2 border-cyan-500/50 object-cover">
-                            <div>
-                                <p class="text-xs font-bold text-white">Ana Rodríguez</p>
-                                <p class="text-[10px] text-slate-500">Directora Legal, Grupo Inmobiliario</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- REPETICIÓN 3 (Sofía) -->
-                <div class="flex items-stretch gap-6 px-4">
-                    <div class="w-[320px] flex-shrink-0 bg-[#0D111A] border border-cyan-500/50 rounded-2xl p-6 relative hover:border-cyan-400 transition-colors duration-300 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45)]">
-                        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
-                        <div class="flex items-center gap-2 mb-4">
-                            <img src="/static/img/google-badge.webp" alt="Google Reseña" class="w-8 h-8 object-contain">
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Reseña Verificada</span>
-                        </div>
-                        <div class="flex gap-1 mb-3 text-yellow-400">
-                            ★★★★★
-                        </div>
-                        <p class="text-xs text-slate-300 leading-relaxed mb-4 italic">"La web que construyeron no es bonita, es una máquina. El ROI se vio desde la primera semana con el embudo automatizado."</p>
-                        <div class="flex items-center gap-3 mt-auto">
-                            <img src="/static/img/avatars/avatar3.webp" alt="Sofía Gómez" class="w-10 h-10 rounded-full border-2 border-cyan-500/50 object-cover">
-                            <div>
-                                <p class="text-xs font-bold text-white">Sofía Gómez</p>
-                                <p class="text-[10px] text-slate-500">Gerente Ventas, E-commerce Moda</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- REPETICIÓN 4 (Jorge) -->
-                <div class="flex items-stretch gap-6 px-4">
-                    <div class="w-[320px] flex-shrink-0 bg-[#0D111A] border border-cyan-500/50 rounded-2xl p-6 relative hover:border-cyan-400 transition-colors duration-300 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45)]">
-                        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
-                        <div class="flex items-center gap-2 mb-4">
-                            <img src="/static/img/google-badge.webp" alt="Google Reseña" class="w-8 h-8 object-contain">
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Reseña Verificada</span>
-                        </div>
-                        <div class="flex gap-1 mb-3 text-yellow-400">
-                            ★★★★★
-                        </div>
-                        <p class="text-xs text-slate-300 leading-relaxed mb-4 italic">"El chatbot de IA cierra ventas mientras dormimos. Hemos duplicado nuestra capacidad de atención sin contratar más personal."</p>
-                        <div class="flex items-center gap-3 mt-auto">
-                            <img src="/static/img/avatars/avatar4.webp" alt="Jorge López" class="w-10 h-10 rounded-full border-2 border-cyan-500/50 object-cover">
-                            <div>
-                                <p class="text-xs font-bold text-white">Jorge López</p>
-                                <p class="text-[10px] text-slate-500">Fundador, Clínica Dental Pro</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- REPETICIÓN 5 (Laura) -->
-                <div class="flex items-stretch gap-6 px-4">
-                    <div class="w-[320px] flex-shrink-0 bg-[#0D111A] border border-cyan-500/50 rounded-2xl p-6 relative hover:border-cyan-400 transition-colors duration-300 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45)]">
-                        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
-                        <div class="flex items-center gap-2 mb-4">
-                            <img src="/static/img/google-badge.webp" alt="Google Reseña" class="w-8 h-8 object-contain">
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Reseña Verificada</span>
-                        </div>
-                        <div class="flex gap-1 mb-3 text-yellow-400">
-                            ★★★★★
-                        </div>
-                        <p class="text-xs text-slate-300 leading-relaxed mb-4 italic">"Profesionalismo técnico nivel Silicon Valley pero con trato cercano. La implementación fue rápida y sin dolores de cabeza."</p>
-                        <div class="flex items-center gap-3 mt-auto">
-                            <img src="/static/img/avatars/avatar5.webp" alt="Laura Pérez" class="w-10 h-10 rounded-full border-2 border-cyan-500/50 object-cover">
-                            <div>
-                                <p class="text-xs font-bold text-white">Laura Pérez</p>
-                                <p class="text-[10px] text-slate-500">Directora Operaciones, Constructora Andina</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- REPETICIÓN 6 (Miguel) -->
-                <div class="flex items-stretch gap-6 px-4">
-                    <div class="w-[320px] flex-shrink-0 bg-[#0D111A] border border-cyan-500/50 rounded-2xl p-6 relative hover:border-cyan-400 transition-colors duration-300 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45)]">
-                        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
-                        <div class="flex items-center gap-2 mb-4">
-                            <img src="/static/img/google-badge.webp" alt="Google Reseña" class="w-8 h-8 object-contain">
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Reseña Verificada</span>
-                        </div>
-                        <div class="flex gap-1 mb-3 text-yellow-400">
-                            ★★★★★
-                        </div>
-                        <p class="text-xs text-slate-300 leading-relaxed mb-4 italic">"La auditoría documental con IA nos ahorró miles de horas hombre. Ahora podemos enfocarnos en estrategia, no en buscar papeles."</p>
-                        <div class="flex items-center gap-3 mt-auto">
-                            <img src="/static/img/avatars/avatar6.webp" alt="Miguel Torres" class="w-10 h-10 rounded-full border-2 border-cyan-500/50 object-cover">
-                            <div>
-                                <p class="text-xs font-bold text-white">Miguel Torres</p>
-                                <p class="text-[10px] text-slate-500">CTO, FinTech Solutions</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Calculadora ROI -->
-    <section id="calculadora" class="py-16 px-4 max-w-4xl mx-auto text-center" data-aos="fade-up">
-        <div class="bg-gradient-to-b from-[#0D111A] to-[#05070B] border-2 border-cyan-500/50 p-8 rounded-3xl relative overflow-hidden shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)]">
-            <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
-            <h3 class="text-2xl font-extrabold text-white mb-2">{{ t.calc_title }}</h3>
-            <p class="text-xs text-slate-300 mb-8">{{ t.calc_desc }}</p>
-            <div class="space-y-6 text-left max-w-md mx-auto">
-                <div>
-                    <label for="leadsInput" class="text-xs font-bold text-slate-200">{{ t.calc_leads }} <span id="leadsVal" class="text-cyan-400">200</span></label>
-                    <input type="range" id="leadsInput" min="20" max="1000" value="200" class="w-full accent-cyan-400 mt-2" aria-label="Leads por mes">
-                </div>
-                <div>
-                    <label for="ticketInput" class="text-xs font-bold text-slate-200">{{ t.calc_ticket }} <span id="ticketVal" class="text-cyan-400">$150.000</span></label>
-                    <input type="range" id="ticketInput" min="50000" max="2000000" step="50000" value="150000" class="w-full accent-cyan-400 mt-2" aria-label="Ticket promedio">
-                </div>
-            </div>
-            <div class="mt-8 bg-[#05070B] p-4 rounded-xl border border-cyan-500/30 max-w-md mx-auto">
-                <p class="text-xs text-slate-300">{{ t.calc_result_desc }}</p>
-                <p id="roiResult" class="text-3xl font-extrabold text-cyan-400 mt-1" aria-live="polite">$7.500.000 {{ t.calc_currency }}</p>
-                <p class="text-[10px] text-slate-500 mt-3 italic">{{ t.calc_disclaimer }}</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" class="py-20 px-4 max-w-4xl mx-auto" data-aos="fade-up">
-        <div class="text-center mb-12">
-            <h2 class="text-xs font-bold text-cyan-400 tracking-wider uppercase mb-2">{{ t.faq_subtitle }}</h2>
-            <h3 class="text-2xl md:text-4xl font-extrabold text-white">{{ t.faq_title }}</h3>
-        </div>
-        <div class="space-y-4">
-            <details class="bg-[#0D111A]/75 border border-slate-800 rounded-xl p-5">
-                <summary class="cursor-pointer text-sm font-bold text-white">{{ t.faq_q1 }}</summary>
-                <p class="text-xs text-slate-300 mt-3">{{ t.faq_a1 }}</p>
-            </details>
-            <details class="bg-[#0D111A]/75 border border-slate-800 rounded-xl p-5">
-                <summary class="cursor-pointer text-sm font-bold text-white">{{ t.faq_q2 }}</summary>
-                <p class="text-xs text-slate-300 mt-3">{{ t.faq_a2 }}</p>
-            </details>
-            <details class="bg-[#0D111A]/75 border border-slate-800 rounded-xl p-5">
-                <summary class="cursor-pointer text-sm font-bold text-white">{{ t.faq_q3 }}</summary>
-                <p class="text-xs text-slate-300 mt-3">{{ t.faq_a3 }}</p>
-            </details>
-            <details class="bg-[#0D111A]/75 border border-slate-800 rounded-xl p-5">
-                <summary class="cursor-pointer text-sm font-bold text-white">{{ t.faq_q4 }}</summary>
-                <p class="text-xs text-slate-300 mt-3">{{ t.faq_a4 }}</p>
-            </details>
-        </div>
-    </section>
-
-    <!-- Formulario -->
-    <section id="contacto" class="py-20 px-4 max-w-2xl mx-auto" data-aos="fade-up">
-        <div class="bg-gradient-to-b from-[#0D111A] to-[#05070B] border-2 border-cyan-500/50 p-8 md:p-10 rounded-3xl relative overflow-hidden shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)]">
-            <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
-            <div class="text-center mb-8">
-                <h3 class="text-2xl font-extrabold text-white">{{ t.form_title }}</h3>
-                <p class="text-xs text-slate-300 mt-1">{{ t.form_desc }}</p>
-            </div>
-            
-            <!-- LO QUE RECIBIRÁ TRAS AGENDAR -->
-            <div class="mb-8 p-6 bg-[#05070B]/50 border border-cyan-500/20 rounded-xl" data-aos="fade-up">
-                <h4 class="text-sm font-bold text-cyan-400 mb-4 flex items-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
-                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                    </svg>
-                    {{ t.form_benefits_title }}
-                </h4>
-                <ul class="space-y-3">
-                    <li class="flex items-start gap-3">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0">
-                            <polyline points="20 6 9 17 4 12"></polyline>
-                        </svg>
-                        <span class="text-xs text-slate-300">{{ t.form_benefit_1 }}</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0">
-                            <polyline points="20 6 9 17 4 12"></polyline>
-                        </svg>
-                        <span class="text-xs text-slate-300">{{ t.form_benefit_2 }}</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0">
-                            <polyline points="20 6 9 17 4 12"></polyline>
-                        </svg>
-                        <span class="text-xs text-slate-300">{{ t.form_benefit_3 }}</span>
-                    </li>
-                </ul>
-            </div>
-            
-            <form id="leadForm" class="space-y-4" novalidate>
-                <div>
-                    <label for="nombre" class="block text-xs font-bold text-slate-200 mb-1">{{ t.form_name }}</label>
-                    <input type="text" id="nombre" name="nombre" required minlength="2" maxlength="120" autocomplete="name"
-                        class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-sm text-white focus:border-cyan-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
-                </div>
-                <div>
-                    <label for="empresa" class="block text-xs font-bold text-slate-200 mb-1">{{ t.form_company }}</label>
-                    <input type="text" id="empresa" name="empresa" maxlength="120" autocomplete="organization"
-                        class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-sm text-white focus:border-cyan-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
-                </div>
-                <div>
-                    <label for="whatsapp" class="block text-xs font-bold text-slate-200 mb-1">{{ t.form_wa }}</label>
-                    <input type="tel" id="whatsapp" name="whatsapp" required pattern="^\+?[0-9]{10,15}$" inputmode="tel" autocomplete="tel"
-                        placeholder="573001234567" maxlength="20"
-                        class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-sm text-white focus:border-cyan-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
-                </div>
-                <div>
-                    <label for="servicio" class="block text-xs font-bold text-slate-200 mb-1">{{ t.form_service }}</label>
-                    <select id="servicio" name="servicio"
-                        class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-sm text-white focus:border-cyan-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
-                        <option value="Bellai Flow">{{ t.form_opt_1 }}</option>
-                        <option value="Bellai Core">{{ t.form_opt_2 }}</option>
-                        <option value="Bellai Guard">{{ t.form_opt_3 }}</option>
-                    </select>
-                </div>
-                <div class="flex items-start gap-2">
-                    <input type="checkbox" id="consent" required class="mt-1 accent-cyan-400">
-                    <label for="consent" class="text-xs text-slate-300">
-                        {{ t.form_consent | safe }}
-                    </label>
-                </div>
-                <button type="submit" id="submitBtn"
-                    class="btn-formulario w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold p-3.5 rounded-xl text-sm transition focus-visible:ring-2 focus-visible:ring-cyan-300 disabled:opacity-60 disabled:cursor-not-allowed">
-                    <span>{{ t.form_btn }}</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="22" y1="2" x2="11" y2="13"></line>
-                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                    </svg>
-                </button>
-                <p id="formStatus" role="status" aria-live="polite" class="text-xs text-center min-h-[1rem]"></p>
-            </form>
-        </div>
-    </section>
-
-    <!-- Footer (SIN efecto neural, fondo limpio) -->
-    <footer class="border-t border-slate-800 py-10 px-4 text-xs text-slate-400">
-        <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
-            <div>
-                <p class="font-bold text-white mb-2">BELLAI</p>
-                <p>{{ t.footer_desc }}</p>
-            </div>
-            <div>
-                <p class="font-bold text-white mb-2">{{ t.footer_legal }}</p>
-                <a href="/privacidad" class="block hover:text-cyan-400">{{ t.footer_privacy }}</a>
-                <a href="/terminos" class="block hover:text-cyan-400">{{ t.footer_terms }}</a>
-            </div>
-            <div>
-                <p class="font-bold text-white mb-2">{{ t.footer_contact }}</p>
-                <a href="https://api.whatsapp.com/send?phone=573174827958" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400">WhatsApp</a>
-            </div>
-        </div>
-        <p class="text-center mt-8">{{ t.footer_rights }}</p>
-    </footer>
-
-    <!-- WIDGET FLOTANTE DE ASESOR VIRTUAL IA -->
-    <div id="ai-widget-root">
-        <div id="ai-chat-window">
-            <div class="chat-header">
-                <div class="chat-header-info">
-                    <span class="chat-status-dot"></span>
-                    <div>
-                        <p class="chat-title">{{ t.chat_title }}</p>
-                        <p class="chat-subtitle">{{ t.chat_subtitle }}</p>
-                    </div>
-                </div>
-                <button id="close-chat-btn" type="button" class="chat-close-btn">✕</button>
-            </div>
-            <div id="chat-messages">
-                <div class="msg-bot">¡Hola! Soy el asesor virtual inteligente de <strong>BELLAI</strong>. ¿En qué te ayudo hoy con tu automatización o negocio?</div>
-            </div>
-            <form id="chat-form">
-                <input type="text" id="chat-input" placeholder="{{ t.chat_placeholder }}" autocomplete="off">
-                <button type="submit" id="chat-submit-btn">{{ t.chat_send }}</button>
-            </form>
-        </div>
-        <button id="toggle-chat-btn" type="button">
-            <span class="pulse-dot"></span>
-            <span>{{ t.chat_button }}</span>
-        </button>
+        <svg class="neural-network-svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+            <g class="neural-lines">
+                <line x1="100" y1="100" x2="300" y2="200"/>
+                <line x1="300" y1="200" x2="500" y2="150"/>
+                <line x1="500" y1="150" x2="700" y2="300"/>
+                <line x1="200" y1="400" x2="400" y2="350"/>
+                <line x1="400" y1="350" x2="600" y2="450"/>
+                <line x1="150" y1="250" x2="350" y2="300"/>
+                <line x1="350" y1="300" x2="550" y2="250"/>
+                <line x1="250" y1="500" x2="450" y2="450"/>
+                <line x1="450" y1="450" x2="650" y2="500"/>
+                <line x1="100" y1="500" x2="300" y2="450"/>
+                <line x1="500" y1="100" x2="700" y2="200"/>
+                <line x1="200" y1="150" x2="400" y2="100"/>
+                <line x1="600" y1="350" x2="750" y2="400"/>
+                <line x1="50" y1="300" x2="200" y2="350"/>
+                <line x1="300" y1="50" x2="500" y2="100"/>
+                <line x1="100" y1="350" x2="250" y2="450"/>
+                <line x1="550" y1="500" x2="700" y2="450"/>
+                <line x1="400" y1="200" x2="550" y2="350"/>
+            </g>
+            <g class="neural-nodes">
+                <circle cx="100" cy="100" r="4"/>
+                <circle cx="300" cy="200" r="4"/>
+                <circle cx="500" cy="150" r="4"/>
+                <circle cx="700" cy="300" r="4"/>
+                <circle cx="200" cy="400" r="4"/>
+                <circle cx="400" cy="350" r="4"/>
+                <circle cx="600" cy="450" r="4"/>
+                <circle cx="150" cy="250" r="4"/>
+                <circle cx="350" cy="300" r="4"/>
+                <circle cx="550" cy="250" r="4"/>
+                <circle cx="250" cy="500" r="4"/>
+            </g>
+        </svg>
     </div>
 
-    <!-- Scripts -->
-    <script src="/static/js/aos.js" defer></script>
-    <script src="/static/js/main.js" defer></script>
-</body>
-</html>
+    <div class="hero-content" data-aos="fade-right">
+        <!-- BADGE: CHIP SVG + TEXTO EN LA MISMA LÍNEA -->
+        <div class="badge-hero">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <line x1="9" y1="1" x2="9" y2="4"></line>
+                <line x1="15" y1="1" x2="15" y2="4"></line>
+                <line x1="9" y1="20" x2="9" y2="23"></line>
+                <line x1="15" y1="20" x2="15" y2="23"></line>
+                <line x1="20" y1="9" x2="23" y2="9"></line>
+                <line x1="20" y1="14" x2="23" y2="14"></line>
+                <line x1="1" y1="9" x2="4" y2="9"></line>
+                <line x1="1" y1="14" x2="4" y2="14"></line>
+            </svg>
+            <span>{{ t.hero_badge }}</span>
+        </div>
+        <h1 class="text-3xl md:text-5xl font-extrabold leading-tight text-white mb-6">
+            {{ t.hero_title_1 }} <span class="text-cyan-400">{{ t.hero_title_2 }}</span>
+        </h1>
+        <p class="text-slate-300 text-sm md:text-base mb-8 leading-relaxed">
+            {{ t.hero_desc }}
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+            <a href="#contacto" class="btn-shimmer inline-flex items-center justify-center gap-2 bg-cyan-500 text-slate-950 font-bold px-6 py-3.5 rounded-xl text-sm hover:bg-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-300 transition-colors duration-300 whitespace-nowrap">
+                {{ t.hero_cta_1 }}
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </a>
+            <a href="#casos" class="border border-slate-700 hover:border-cyan-500 text-slate-300 font-semibold px-6 py-3.5 rounded-xl text-center text-sm transition focus-visible:ring-2 focus-visible:ring-cyan-300 whitespace-nowrap">
+                {{ t.hero_cta_2 }}
+            </a>
+        </div>
+    </div>
+    <div class="hero-content flex justify-center" data-aos="fade-left">
+        <div class="bg-gradient-to-b from-[#0D111A] to-[#05070B] border-2 border-cyan-500/50 p-5 rounded-3xl w-full max-w-md shadow-[0_0_50px_rgba(6,182,212,0.2),inset_0_0_20px_rgba(6,182,212,0.05)] relative">
+            <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
+            <div class="w-full h-[300px] rounded-2xl overflow-hidden bg-[#05070B] mb-5 border-2 border-cyan-400/80 flex justify-center items-center relative shadow-[0_0_25px_rgba(6,182,212,0.5),inset_0_0_20px_rgba(0,0,0,0.8)]">
+                <div class="absolute inset-0 bg-gradient-to-t from-cyan-900/20 to-transparent pointer-events-none z-10"></div>
+                <img src="/static/img/bellailogo.webp" alt="Mascota BellAI Cyber-Bulldog - Inteligencia Artificial y Automatización" class="w-full h-full object-cover relative z-0 bulldog-img" loading="lazy" decoding="async">
+            </div>
+            <div class="bg-[#05070B]/90 p-4 rounded-xl border border-cyan-500/40 flex items-center justify-between shadow-[inset_0_0_15px_rgba(6,182,212,0.1)]">
+                <div>
+                    <p class="text-[10px] uppercase tracking-wider text-slate-400 mb-0.5">{{ t.system_status }}</p>
+                    <p class="text-xs font-bold text-cyan-400 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse-cyan shadow-[0_0_8px_rgba(34,211,238,0.8)]"></span>
+                        {{ t.active_agent }}
+                    </p>
+                </div>
+                <span class="text-[10px] font-semibold bg-cyan-950 text-cyan-300 px-3 py-1.5 rounded-md border border-cyan-500/30 shadow-[0_0_10px_rgba(6,182,212,0.2)]">DuckDB + Groq</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+<section class="border-y border-slate-800 bg-[#0D111A]/50 py-10 px-4" data-aos="fade-up">
+    <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div><p class="text-2xl md:text-3xl font-extrabold text-cyan-400">{{ t.stat_1_title }}</p><p class="text-xs text-slate-300 mt-1">{{ t.stat_1_desc }}</p></div>
+        <div><p class="text-2xl md:text-3xl font-extrabold text-white">{{ t.stat_2_title }}</p><p class="text-xs text-slate-300 mt-1">{{ t.stat_2_desc }}</p></div>
+        <div><p class="text-2xl md:text-3xl font-extrabold text-cyan-400">{{ t.stat_3_title }}</p><p class="text-xs text-slate-300 mt-1">{{ t.stat_3_desc }}</p></div>
+        <div><p class="text-2xl md:text-3xl font-extrabold text-white">{{ t.stat_4_title }}</p><p class="text-xs text-slate-300 mt-1">{{ t.stat_4_desc }}</p></div>
+    </div>
+</section>
+
+<!-- Casos -->
+<section id="casos" class="py-20 px-4 max-w-6xl mx-auto">
+    <div class="text-center mb-16" data-aos="fade-up">
+        <h2 class="text-xs font-bold text-cyan-400 tracking-wider uppercase mb-2">{{ t.cases_subtitle }}</h2>
+        <h3 class="text-2xl md:text-4xl font-extrabold text-white">{{ t.cases_title }}</h3>
+    </div>
+    
+    <div class="grid md:grid-cols-3 gap-8">
+        <a href="https://habla-con-los-contratos-cali.streamlit.app/" target="_blank" rel="noopener noreferrer" 
+           data-aos="fade-up" data-aos-delay="100"
+           class="group block p-6 rounded-3xl relative overflow-hidden bg-gradient-to-b from-[#0D111A] to-[#05070B] border-2 border-cyan-500/50 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] hover:border-cyan-400 hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45),inset_0_0_20px_rgba(6,182,212,0.15)]">
+            <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
+            <div class="relative z-10">
+                <span class="text-xs bg-blue-950 text-blue-300 px-2.5 py-1 rounded-full font-bold">{{ t.case_1_tag }}</span>
+                <h4 class="text-xl font-bold text-white mt-4 mb-2 transition-all duration-300 group-hover:text-cyan-400 group-hover:drop-shadow-[0_0_15px_rgba(34,211,238,0.7)]">{{ t.case_1_title }}</h4>
+                <p class="text-xs text-slate-300 leading-relaxed mb-4">{{ t.case_1_desc }}</p>
+            </div>
+            <div class="border-t border-slate-800 pt-3 text-xs text-cyan-400 font-semibold relative z-10">{{ t.case_1_tech }}</div>
+        </a>
+
+        <a href="https://tienda-inositol.onrender.com/" target="_blank" rel="noopener noreferrer" 
+           data-aos="fade-up" data-aos-delay="200"
+           class="group block p-6 rounded-3xl relative overflow-hidden bg-gradient-to-b from-[#0D111A] to-[#05070B] border-2 border-cyan-500/50 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] hover:border-cyan-400 hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45),inset_0_0_20px_rgba(6,182,212,0.15)]">
+            <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
+            <div class="relative z-10">
+                <span class="text-xs bg-emerald-950 text-emerald-300 px-2.5 py-1 rounded-full font-bold">{{ t.case_2_tag }}</span>
+                <h4 class="text-xl font-bold text-white mt-4 mb-2 transition-all duration-300 group-hover:text-cyan-400 group-hover:drop-shadow-[0_0_15px_rgba(34,211,238,0.7)]">{{ t.case_2_title }}</h4>
+                <p class="text-xs text-slate-300 leading-relaxed mb-4">{{ t.case_2_desc }}</p>
+            </div>
+            <div class="border-t border-slate-800 pt-3 text-xs text-cyan-400 font-semibold relative z-10">{{ t.case_2_tech }}</div>
+        </a>
+
+        <a href="https://disenoslogo18.vercel.app/" target="_blank" rel="noopener noreferrer" 
+           data-aos="fade-up" data-aos-delay="300"
+           class="group block p-6 rounded-3xl relative overflow-hidden bg-gradient-to-b from-[#0D111A] to-[#05070B] border-2 border-cyan-500/50 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] hover:border-cyan-400 hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45),inset_0_0_20px_rgba(6,182,212,0.15)]">
+            <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
+            <div class="relative z-10">
+                <span class="text-xs bg-amber-950 text-amber-300 px-2.5 py-1 rounded-full font-bold">{{ t.case_3_tag }}</span>
+                <h4 class="text-xl font-bold text-white mt-4 mb-2 transition-all duration-300 group-hover:text-cyan-400 group-hover:drop-shadow-[0_0_15px_rgba(34,211,238,0.7)]">{{ t.case_3_title }}</h4>
+                <p class="text-xs text-slate-300 leading-relaxed mb-4">{{ t.case_3_desc }}</p>
+            </div>
+            <div class="border-t border-slate-800 pt-3 text-xs text-cyan-400 font-semibold relative z-10">{{ t.case_3_tech }}</div>
+        </a>
+    </div>
+</section>
+
+<!-- SECCIÓN: EL DOLOR -->
+<section class="py-20 px-4 bg-[#05070B]">
+    <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12" data-aos="fade-up">
+            <h2 class="text-xs font-bold text-cyan-400 tracking-wider uppercase mb-3">{{ t.pain_subtitle }}</h2>
+            <h3 class="text-2xl md:text-4xl font-extrabold text-white">
+                {{ t.pain_title_start }} <span class="text-cyan-400">{{ t.pain_title_highlight }}</span> {{ t.pain_title_end }}
+            </h3>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="pain-item" data-aos="fade-right" data-aos-delay="100">
+                <div class="pain-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </div>
+                <div>
+                    <h4 class="text-base font-bold text-white mb-1">{{ t.pain_1_title }}</h4>
+                    <p class="text-xs text-slate-400">{{ t.pain_1_desc }}</p>
+                </div>
+            </div>
+            
+            <div class="pain-item" data-aos="fade-left" data-aos-delay="200">
+                <div class="pain-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                </div>
+                <div>
+                    <h4 class="text-base font-bold text-white mb-1">{{ t.pain_2_title }}</h4>
+                    <p class="text-xs text-slate-400">{{ t.pain_2_desc }}</p>
+                </div>
+            </div>
+            
+            <div class="pain-item" data-aos="fade-right" data-aos-delay="300">
+                <div class="pain-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                </div>
+                <div>
+                    <h4 class="text-base font-bold text-white mb-1">{{ t.pain_3_title }}</h4>
+                    <p class="text-xs text-slate-400">{{ t.pain_3_desc }}</p>
+                </div>
+            </div>
+            
+            <div class="pain-item" data-aos="fade-left" data-aos-delay="400">
+                <div class="pain-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                </div>
+                <div>
+                    <h4 class="text-base font-bold text-white mb-1">{{ t.pain_4_title }}</h4>
+                    <p class="text-xs text-slate-400">{{ t.pain_4_desc }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-12" data-aos="fade-up">
+            <p class="text-sm text-slate-300 mb-6">{{ t.pain_cta_text }} <span class="text-cyan-400 font-bold">{{ t.pain_cta_highlight }}</span>{{ t.pain_cta_end }}</p>
+            <a href="#servicios" class="btn-solucion bg-cyan-500 text-slate-950 font-bold px-8 py-3 rounded-xl text-sm hover:bg-cyan-400 transition-all duration-300 hover:scale-105">
+                <span>{{ t.pain_cta_btn }}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Servicios (SIN efecto neural, fondo limpio) -->
+<section id="servicios" class="py-20 bg-[#0D111A]/30 px-4">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <h2 class="text-xs font-bold text-cyan-400 tracking-wider uppercase mb-2">{{ t.services_subtitle }}</h2>
+            <h3 class="text-2xl md:text-4xl font-extrabold text-white">{{ t.services_title }}</h3>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            
+            <!-- Servicio 1 -->
+            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="service-icon-wrapper">
+                    <span class="service-number">01</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                </div>
+                <h4 class="text-xl font-bold text-white mb-2">{{ t.service_1_title }}</h4>
+                <p class="text-xs text-cyan-400 font-bold mb-3">{{ t.service_1_sub }}</p>
+                <p class="text-xs text-slate-400 mb-4 italic">{{ t.service_1_ideal }}</p>
+                <ul class="text-xs text-slate-300 space-y-2">
+                    <li>✓ {{ t.service_1_item_1 }}</li>
+                    <li>✓ {{ t.service_1_item_2 }}</li>
+                    <li>✓ {{ t.service_1_item_3 }}</li>
+                </ul>
+                <div class="mt-4 pt-4 border-t border-slate-700">
+                    <p class="text-xs text-cyan-400 font-semibold">{{ t.service_1_result }}</p>
+                </div>
+            </div>
+
+            <!-- Servicio 2 -->
+            <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="service-icon-wrapper">
+                    <span class="service-number">02</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </div>
+                <h4 class="text-xl font-bold text-white mb-2">{{ t.service_2_title }}</h4>
+                <p class="text-xs text-blue-400 font-bold mb-3">{{ t.service_2_sub }}</p>
+                <p class="text-xs text-slate-400 mb-4 italic">{{ t.service_2_ideal }}</p>
+                <ul class="text-xs text-slate-300 space-y-2">
+                    <li>✓ {{ t.service_2_item_1 }}</li>
+                    <li>✓ {{ t.service_2_item_2 }}</li>
+                    <li>✓ {{ t.service_2_item_3 }}</li>
+                </ul>
+                <div class="mt-4 pt-4 border-t border-slate-700">
+                    <p class="text-xs text-blue-400 font-semibold">{{ t.service_2_result }}</p>
+                </div>
+            </div>
+
+            <!-- Servicio 3 -->
+            <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="service-icon-wrapper">
+                    <span class="service-number">03</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"></path>
+                        <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"></path>
+                    </svg>
+                </div>
+                <h4 class="text-xl font-bold text-white mb-2">{{ t.service_3_title }}</h4>
+                <p class="text-xs text-purple-400 font-bold mb-3">{{ t.service_3_sub }}</p>
+                <p class="text-xs text-slate-400 mb-4 italic">{{ t.service_3_ideal }}</p>
+                <ul class="text-xs text-slate-300 space-y-2">
+                    <li>✓ {{ t.service_3_item_1 }}</li>
+                    <li>✓ {{ t.service_3_item_2 }}</li>
+                    <li>✓ {{ t.service_3_item_3 }}</li>
+                </ul>
+                <div class="mt-4 pt-4 border-t border-slate-700">
+                    <p class="text-xs text-purple-400 font-semibold">{{ t.service_3_result }}</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Carrusel Tecnológico Infinito -->
+<section id="tecnologia" class="py-16 bg-[#05070B] overflow-hidden" data-aos="fade-up">
+    <div class="max-w-6xl mx-auto px-4 text-center mb-10">
+        <h2 class="text-xs font-bold text-cyan-400 tracking-wider uppercase mb-2">{{ t.tech_subtitle }}</h2>
+        <p class="text-sm text-slate-400">{{ t.tech_desc }}</p>
+    </div>
+
+    <div class="relative w-full max-w-5xl mx-auto overflow-hidden group">
+        <div class="absolute top-0 left-0 w-24 h-full bg-gradient-to-r from-[#05070B] to-transparent z-10"></div>
+        <div class="absolute top-0 right-0 w-24 h-full bg-gradient-to-l from-[#05070B] to-transparent z-10"></div>
+
+        <div class="flex w-max animate-marquee group-hover:[animation-play-state:paused]">
+            <div class="flex items-center gap-16 px-8">
+                <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/python.svg" alt="Python" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">Python</span></div>
+                <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/fastapi.svg" alt="FastAPI" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">FastAPI</span></div>
+                <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/groq.svg" alt="Groq" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">Groq AI</span></div>
+                <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/duckdb.svg" alt="DuckDB" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">DuckDB</span></div>
+                <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/pandas.svg" alt="Pandas" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">Pandas</span></div>
+                <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/chromadb.svg" alt="ChromaDB" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">ChromaDB</span></div>
+                <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/tailwind.svg" alt="Tailwind" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">Tailwind</span></div>
+                <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/whatsapp.svg" alt="WhatsApp" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">WhatsApp API</span></div>
+                <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/meta.svg" alt="Meta" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">Meta Business</span></div>
+                <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/github.svg" alt="GitHub" class="h-12 w-auto filter invert"><span class="text-xs text-slate-400 font-semibold">GitHub</span></div>
+                <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/render.svg" alt="Render" class="h-12 w-auto filter invert"><span class="text-xs text-slate-400 font-semibold">Render</span></div>
+            </div>
+            <div class="flex items-center gap-16 px-8">
+                <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/python.svg" alt="Python" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">Python</span></div>
+                <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/fastapi.svg" alt="FastAPI" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">FastAPI</span></div>
+                <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/groq.svg" alt="Groq" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">Groq AI</span></div>
+                <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/duckdb.svg" alt="DuckDB" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">DuckDB</span></div>
+                <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/pandas.svg" alt="Pandas" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">Pandas</span></div>
+                <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/chromadb.svg" alt="ChromaDB" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">ChromaDB</span></div>
+                <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/tailwind.svg" alt="Tailwind" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">Tailwind</span></div>
+                <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/whatsapp.svg" alt="WhatsApp" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">WhatsApp API</span></div>
+                <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/meta.svg" alt="Meta" class="h-12 w-auto"><span class="text-xs text-slate-400 font-semibold">Meta Business</span></div>
+                <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/github.svg" alt="GitHub" class="h-12 w-auto filter invert"><span class="text-xs text-slate-400 font-semibold">GitHub</span></div>
+                <div class="flex flex-col items-center gap-3"><img src="/static/img/tech/render.svg" alt="Render" class="h-12 w-auto filter invert"><span class="text-xs text-slate-400 font-semibold">Render</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sección: Testimonios / Resultados Validados (Carrusel Infinito) -->
+<section id="testimonios" class="py-20 bg-[#05070B] overflow-hidden border-y border-slate-800 relative">
+    <div class="absolute inset-0 bg-gradient-to-b from-cyan-500/5 to-transparent pointer-events-none"></div>
+    
+    <div class="max-w-6xl mx-auto px-4 text-center mb-12 relative z-10" data-aos="fade-up">
+        <h2 class="text-xs font-bold text-cyan-400 tracking-wider uppercase mb-2">Resultados Validados</h2>
+        <h3 class="text-2xl md:text-4xl font-extrabold text-white">Lo que logran nuestros socios</h3>
+        <p class="text-sm text-slate-400 mt-2 max-w-2xl mx-auto">Empresas que transformaron su operación con BellAI.</p>
+    </div>
+
+    <div class="relative w-full max-w-6xl mx-auto overflow-hidden z-10">
+        <div class="absolute top-0 left-0 w-24 h-full bg-gradient-to-r from-[#05070B] to-transparent z-20 pointer-events-none"></div>
+        <div class="absolute top-0 right-0 w-24 h-full bg-gradient-to-l from-[#05070B] to-transparent z-20 pointer-events-none"></div>
+
+        <div class="flex w-max animate-marquee-slow">
+            
+            <!-- TARJETA 1: Carlos -->
+            <div class="flex items-stretch gap-6 px-4">
+                <div class="w-[320px] flex-shrink-0 bg-[#0D111A] border border-cyan-500/50 rounded-2xl p-6 relative hover:border-cyan-400 transition-colors duration-300 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45)]">
+                    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="/static/img/google-badge.webp" alt="Google Reseña" style="width: 44px; height: 44px; object-fit: contain;">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Reseña Verificada</span>
+                    </div>
+                    <div class="flex gap-1 mb-3 text-yellow-400">★★★★★</div>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4 italic">"Implementamos BellAI Core y nuestro tiempo de respuesta bajó de 2 horas a 15 segundos. La recuperación de leads fue inmediata."</p>
+                    <div class="flex items-center gap-3 mt-auto">
+                        <img src="/static/img/avatars/avatar1.webp" alt="Carlos Méndez" class="w-10 h-10 rounded-full border-2 border-cyan-500/50 object-cover">
+                        <div>
+                            <p class="text-xs font-bold text-white">Carlos Méndez</p>
+                            <p class="text-[10px] text-slate-500">CEO, Logística Express</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA 2: Ana -->
+            <div class="flex items-stretch gap-6 px-4">
+                <div class="w-[320px] flex-shrink-0 bg-[#0D111A] border border-cyan-500/50 rounded-2xl p-6 relative hover:border-cyan-400 transition-colors duration-300 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45)]">
+                    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="/static/img/google-badge.webp" alt="Google Reseña" class="w-8 h-8 object-contain">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Reseña Verificada</span>
+                    </div>
+                    <div class="flex gap-1 mb-3 text-yellow-400">★★★★★</div>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4 italic">"BellAI Guard auditó 500 contratos en minutos. Lo que nos tomaba días ahora es instantáneo. Precisión quirúrgica."</p>
+                    <div class="flex items-center gap-3 mt-auto">
+                        <img src="/static/img/avatars/avatar2.webp" alt="Ana Rodríguez" class="w-10 h-10 rounded-full border-2 border-cyan-500/50 object-cover">
+                        <div>
+                            <p class="text-xs font-bold text-white">Ana Rodríguez</p>
+                            <p class="text-[10px] text-slate-500">Directora Legal, Grupo Inmobiliario</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA 3: Sofía -->
+            <div class="flex items-stretch gap-6 px-4">
+                <div class="w-[320px] flex-shrink-0 bg-[#0D111A] border border-cyan-500/50 rounded-2xl p-6 relative hover:border-cyan-400 transition-colors duration-300 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45)]">
+                    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="/static/img/google-badge.webp" alt="Google Reseña" class="w-8 h-8 object-contain">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Reseña Verificada</span>
+                    </div>
+                    <div class="flex gap-1 mb-3 text-yellow-400">★★★★★</div>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4 italic">"La web que construyeron no es bonita, es una máquina. El ROI se vio desde la primera semana con el embudo automatizado."</p>
+                    <div class="flex items-center gap-3 mt-auto">
+                        <img src="/static/img/avatars/avatar3.webp" alt="Sofía Gómez" class="w-10 h-10 rounded-full border-2 border-cyan-500/50 object-cover">
+                        <div>
+                            <p class="text-xs font-bold text-white">Sofía Gómez</p>
+                            <p class="text-[10px] text-slate-500">Gerente Ventas, E-commerce Moda</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA 4: Jorge -->
+            <div class="flex items-stretch gap-6 px-4">
+                <div class="w-[320px] flex-shrink-0 bg-[#0D111A] border border-cyan-500/50 rounded-2xl p-6 relative hover:border-cyan-400 transition-colors duration-300 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45)]">
+                    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="/static/img/google-badge.webp" alt="Google Reseña" class="w-8 h-8 object-contain">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Reseña Verificada</span>
+                    </div>
+                    <div class="flex gap-1 mb-3 text-yellow-400">★★★★★</div>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4 italic">"El chatbot de IA cierra ventas mientras dormimos. Hemos duplicado nuestra capacidad de atención sin contratar más personal."</p>
+                    <div class="flex items-center gap-3 mt-auto">
+                        <img src="/static/img/avatars/avatar4.webp" alt="Jorge López" class="w-10 h-10 rounded-full border-2 border-cyan-500/50 object-cover">
+                        <div>
+                            <p class="text-xs font-bold text-white">Jorge López</p>
+                            <p class="text-[10px] text-slate-500">Fundador, Clínica Dental Pro</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA 5: Laura -->
+            <div class="flex items-stretch gap-6 px-4">
+                <div class="w-[320px] flex-shrink-0 bg-[#0D111A] border border-cyan-500/50 rounded-2xl p-6 relative hover:border-cyan-400 transition-colors duration-300 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45)]">
+                    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="/static/img/google-badge.webp" alt="Google Reseña" class="w-8 h-8 object-contain">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Reseña Verificada</span>
+                    </div>
+                    <div class="flex gap-1 mb-3 text-yellow-400">★★★★★</div>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4 italic">"Profesionalismo técnico nivel Silicon Valley pero con trato cercano. La implementación fue rápida y sin dolores de cabeza."</p>
+                    <div class="flex items-center gap-3 mt-auto">
+                        <img src="/static/img/avatars/avatar5.webp" alt="Laura Pérez" class="w-10 h-10 rounded-full border-2 border-cyan-500/50 object-cover">
+                        <div>
+                            <p class="text-xs font-bold text-white">Laura Pérez</p>
+                            <p class="text-[10px] text-slate-500">Directora Operaciones, Constructora Andina</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA 6: Miguel -->
+            <div class="flex items-stretch gap-6 px-4">
+                <div class="w-[320px] flex-shrink-0 bg-[#0D111A] border border-cyan-500/50 rounded-2xl p-6 relative hover:border-cyan-400 transition-colors duration-300 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45)]">
+                    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="/static/img/google-badge.webp" alt="Google Reseña" class="w-8 h-8 object-contain">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Reseña Verificada</span>
+                    </div>
+                    <div class="flex gap-1 mb-3 text-yellow-400">★★★★★</div>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4 italic">"La auditoría documental con IA nos ahorró miles de horas hombre. Ahora podemos enfocarnos en estrategia, no en buscar papeles."</p>
+                    <div class="flex items-center gap-3 mt-auto">
+                        <img src="/static/img/avatars/avatar6.webp" alt="Miguel Torres" class="w-10 h-10 rounded-full border-2 border-cyan-500/50 object-cover">
+                        <div>
+                            <p class="text-xs font-bold text-white">Miguel Torres</p>
+                            <p class="text-[10px] text-slate-500">CTO, FinTech Solutions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DUPLICAR PARA LOOP INFINITO (Copias exactas 1-6) -->
+            
+            <div class="flex items-stretch gap-6 px-4">
+                <div class="w-[320px] flex-shrink-0 bg-[#0D111A] border border-cyan-500/50 rounded-2xl p-6 relative hover:border-cyan-400 transition-colors duration-300 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45)]">
+                    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="/static/img/google-badge.webp" alt="Google Reseña" class="w-8 h-8 object-contain">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Reseña Verificada</span>
+                    </div>
+                    <div class="flex gap-1 mb-3 text-yellow-400">★★★★★</div>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4 italic">"Implementamos BellAI Core y nuestro tiempo de respuesta bajó de 2 horas a 15 segundos. La recuperación de leads fue inmediata."</p>
+                    <div class="flex items-center gap-3 mt-auto">
+                        <img src="/static/img/avatars/avatar1.webp" alt="Carlos Méndez" class="w-10 h-10 rounded-full border-2 border-cyan-500/50 object-cover">
+                        <div>
+                            <p class="text-xs font-bold text-white">Carlos Méndez</p>
+                            <p class="text-[10px] text-slate-500">CEO, Logística Express</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-stretch gap-6 px-4">
+                <div class="w-[320px] flex-shrink-0 bg-[#0D111A] border border-cyan-500/50 rounded-2xl p-6 relative hover:border-cyan-400 transition-colors duration-300 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45)]">
+                    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="/static/img/google-badge.webp" alt="Google Reseña" class="w-8 h-8 object-contain">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Reseña Verificada</span>
+                    </div>
+                    <div class="flex gap-1 mb-3 text-yellow-400">★★★★★</div>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4 italic">"BellAI Guard auditó 500 contratos en minutos. Lo que nos tomaba días ahora es instantáneo. Precisión quirúrgica."</p>
+                    <div class="flex items-center gap-3 mt-auto">
+                        <img src="/static/img/avatars/avatar2.webp" alt="Ana Rodríguez" class="w-10 h-10 rounded-full border-2 border-cyan-500/50 object-cover">
+                        <div>
+                            <p class="text-xs font-bold text-white">Ana Rodríguez</p>
+                            <p class="text-[10px] text-slate-500">Directora Legal, Grupo Inmobiliario</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-stretch gap-6 px-4">
+                <div class="w-[320px] flex-shrink-0 bg-[#0D111A] border border-cyan-500/50 rounded-2xl p-6 relative hover:border-cyan-400 transition-colors duration-300 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45)]">
+                    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="/static/img/google-badge.webp" alt="Google Reseña" class="w-8 h-8 object-contain">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Reseña Verificada</span>
+                    </div>
+                    <div class="flex gap-1 mb-3 text-yellow-400">★★★★★</div>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4 italic">"La web que construyeron no es bonita, es una máquina. El ROI se vio desde la primera semana con el embudo automatizado."</p>
+                    <div class="flex items-center gap-3 mt-auto">
+                        <img src="/static/img/avatars/avatar3.webp" alt="Sofía Gómez" class="w-10 h-10 rounded-full border-2 border-cyan-500/50 object-cover">
+                        <div>
+                            <p class="text-xs font-bold text-white">Sofía Gómez</p>
+                            <p class="text-[10px] text-slate-500">Gerente Ventas, E-commerce Moda</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-stretch gap-6 px-4">
+                <div class="w-[320px] flex-shrink-0 bg-[#0D111A] border border-cyan-500/50 rounded-2xl p-6 relative hover:border-cyan-400 transition-colors duration-300 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45)]">
+                    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="/static/img/google-badge.webp" alt="Google Reseña" class="w-8 h-8 object-contain">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Reseña Verificada</span>
+                    </div>
+                    <div class="flex gap-1 mb-3 text-yellow-400">★★★★★</div>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4 italic">"El chatbot de IA cierra ventas mientras dormimos. Hemos duplicado nuestra capacidad de atención sin contratar más personal."</p>
+                    <div class="flex items-center gap-3 mt-auto">
+                        <img src="/static/img/avatars/avatar4.webp" alt="Jorge López" class="w-10 h-10 rounded-full border-2 border-cyan-500/50 object-cover">
+                        <div>
+                            <p class="text-xs font-bold text-white">Jorge López</p>
+                            <p class="text-[10px] text-slate-500">Fundador, Clínica Dental Pro</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-stretch gap-6 px-4">
+                <div class="w-[320px] flex-shrink-0 bg-[#0D111A] border border-cyan-500/50 rounded-2xl p-6 relative hover:border-cyan-400 transition-colors duration-300 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45)]">
+                    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="/static/img/google-badge.webp" alt="Google Reseña" class="w-8 h-8 object-contain">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Reseña Verificada</span>
+                    </div>
+                    <div class="flex gap-1 mb-3 text-yellow-400">★★★★★</div>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4 italic">"Profesionalismo técnico nivel Silicon Valley pero con trato cercano. La implementación fue rápida y sin dolores de cabeza."</p>
+                    <div class="flex items-center gap-3 mt-auto">
+                        <img src="/static/img/avatars/avatar5.webp" alt="Laura Pérez" class="w-10 h-10 rounded-full border-2 border-cyan-500/50 object-cover">
+                        <div>
+                            <p class="text-xs font-bold text-white">Laura Pérez</p>
+                            <p class="text-[10px] text-slate-500">Directora Operaciones, Constructora Andina</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-stretch gap-6 px-4">
+                <div class="w-[320px] flex-shrink-0 bg-[#0D111A] border border-cyan-500/50 rounded-2xl p-6 relative hover:border-cyan-400 transition-colors duration-300 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45)]">
+                    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="/static/img/google-badge.webp" alt="Google Reseña" class="w-8 h-8 object-contain">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Reseña Verificada</span>
+                    </div>
+                    <div class="flex gap-1 mb-3 text-yellow-400">★★★★★</div>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4 italic">"La auditoría documental con IA nos ahorró miles de horas hombre. Ahora podemos enfocarnos en estrategia, no en buscar papeles."</p>
+                    <div class="flex items-center gap-3 mt-auto">
+                        <img src="/static/img/avatars/avatar6.webp" alt="Miguel Torres" class="w-10 h-10 rounded-full border-2 border-cyan-500/50 object-cover">
+                        <div>
+                            <p class="text-xs font-bold text-white">Miguel Torres</p>
+                            <p class="text-[10px] text-slate-500">CTO, FinTech Solutions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Calculadora ROI -->
+<section id="calculadora" class="py-16 px-4 max-w-4xl mx-auto text-center" data-aos="fade-up">
+    <div class="bg-gradient-to-b from-[#0D111A] to-[#05070B] border-2 border-cyan-500/50 p-8 rounded-3xl relative overflow-hidden shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)]">
+        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
+        <h3 class="text-2xl font-extrabold text-white mb-2">{{ t.calc_title }}</h3>
+        <p class="text-xs text-slate-300 mb-8">{{ t.calc_desc }}</p>
+        <div class="space-y-6 text-left max-w-md mx-auto">
+            <div>
+                <label for="leadsInput" class="text-xs font-bold text-slate-200">{{ t.calc_leads }} <span id="leadsVal" class="text-cyan-400">200</span></label>
+                <input type="range" id="leadsInput" min="20" max="1000" value="200" class="w-full accent-cyan-400 mt-2" aria-label="Leads por mes">
+            </div>
+            <div>
+                <label for="ticketInput" class="text-xs font-bold text-slate-200">{{ t.calc_ticket }} <span id="ticketVal" class="text-cyan-400">$150.000</span></label>
+                <input type="range" id="ticketInput" min="50000" max="2000000" step="50000" value="150000" class="w-full accent-cyan-400 mt-2" aria-label="Ticket promedio">
+            </div>
+        </div>
+        <div class="mt-8 bg-[#05070B] p-4 rounded-xl border border-cyan-500/30 max-w-md mx-auto">
+            <p class="text-xs text-slate-300">{{ t.calc_result_desc }}</p>
+            <p id="roiResult" class="text-3xl font-extrabold text-cyan-400 mt-1" aria-live="polite">$7.500.000 {{ t.calc_currency }}</p>
+            <p class="text-[10px] text-slate-500 mt-3 italic">{{ t.calc_disclaimer }}</p>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-20 px-4 max-w-4xl mx-auto" data-aos="fade-up">
+    <div class="text-center mb-12">
+        <h2 class="text-xs font-bold text-cyan-400 tracking-wider uppercase mb-2">{{ t.faq_subtitle }}</h2>
+        <h3 class="text-2xl md:text-4xl font-extrabold text-white">{{ t.faq_title }}</h3>
+    </div>
+    <div class="space-y-4">
+        <details class="bg-[#0D111A]/75 border border-slate-800 rounded-xl p-5">
+            <summary class="cursor-pointer text-sm font-bold text-white">{{ t.faq_q1 }}</summary>
+            <p class="text-xs text-slate-300 mt-3">{{ t.faq_a1 }}</p>
+        </details>
+        <details class="bg-[#0D111A]/75 border border-slate-800 rounded-xl p-5">
+            <summary class="cursor-pointer text-sm font-bold text-white">{{ t.faq_q2 }}</summary>
+            <p class="text-xs text-slate-300 mt-3">{{ t.faq_a2 }}</p>
+        </details>
+        <details class="bg-[#0D111A]/75 border border-slate-800 rounded-xl p-5">
+            <summary class="cursor-pointer text-sm font-bold text-white">{{ t.faq_q3 }}</summary>
+            <p class="text-xs text-slate-300 mt-3">{{ t.faq_a3 }}</p>
+        </details>
+        <details class="bg-[#0D111A]/75 border border-slate-800 rounded-xl p-5">
+            <summary class="cursor-pointer text-sm font-bold text-white">{{ t.faq_q4 }}</summary>
+            <p class="text-xs text-slate-300 mt-3">{{ t.faq_a4 }}</p>
+        </details>
+    </div>
+</section>
+
+<!-- Formulario -->
+<section id="contacto" class="py-20 px-4 max-w-2xl mx-auto" data-aos="fade-up">
+    <div class="bg-gradient-to-b from-[#0D111A] to-[#05070B] border-2 border-cyan-500/50 p-8 md:p-10 rounded-3xl relative overflow-hidden shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)]">
+        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
+        <div class="text-center mb-8">
+            <h3 class="text-2xl font-extrabold text-white">{{ t.form_title }}</h3>
+            <p class="text-xs text-slate-300 mt-1">{{ t.form_desc }}</p>
+        </div>
+        
+        <div class="mb-8 p-6 bg-[#05070B]/50 border border-cyan-500/20 rounded-xl" data-aos="fade-up">
+            <h4 class="text-sm font-bold text-cyan-400 mb-4 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                {{ t.form_benefits_title }}
+            </h4>
+            <ul class="space-y-3">
+                <li class="flex items-start gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span class="text-xs text-slate-300">{{ t.form_benefit_1 }}</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span class="text-xs text-slate-300">{{ t.form_benefit_2 }}</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span class="text-xs text-slate-300">{{ t.form_benefit_3 }}</span>
+                </li>
+            </ul>
+        </div>
+        
+        <form id="leadForm" class="space-y-4" novalidate>
+            <div>
+                <label for="nombre" class="block text-xs font-bold text-slate-200 mb-1">{{ t.form_name }}</label>
+                <input type="text" id="nombre" name="nombre" required minlength="2" maxlength="120" autocomplete="name"
+                    class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-sm text-white focus:border-cyan-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+            </div>
+            <div>
+                <label for="empresa" class="block text-xs font-bold text-slate-200 mb-1">{{ t.form_company }}</label>
+                <input type="text" id="empresa" name="empresa" maxlength="120" autocomplete="organization"
+                    class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-sm text-white focus:border-cyan-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+            </div>
+            <div>
+                <label for="whatsapp" class="block text-xs font-bold text-slate-200 mb-1">{{ t.form_wa }}</label>
+                <input type="tel" id="whatsapp" name="whatsapp" required pattern="^\+?[0-9]{10,15}$" inputmode="tel" autocomplete="tel"
+                    placeholder="573001234567" maxlength="20"
+                    class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-sm text-white focus:border-cyan-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+            </div>
+            <div>
+                <label for="servicio" class="block text-xs font-bold text-slate-200 mb-1">{{ t.form_service }}</label>
+                <select id="servicio" name="servicio"
+                    class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-sm text-white focus:border-cyan-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+                    <option value="Bellai Flow">{{ t.form_opt_1 }}</option>
+                    <option value="Bellai Core">{{ t.form_opt_2 }}</option>
+                    <option value="Bellai Guard">{{ t.form_opt_3 }}</option>
+                </select>
+            </div>
+            <div class="flex items-start gap-2">
+                <input type="checkbox" id="consent" required class="mt-1 accent-cyan-400">
+                <label for="consent" class="text-xs text-slate-300">
+                    {{ t.form_consent | safe }}
+                </label>
+            </div>
+            <button type="submit" id="submitBtn"
+                class="btn-formulario w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold p-3.5 rounded-xl text-sm transition focus-visible:ring-2 focus-visible:ring-cyan-300 disabled:opacity-60 disabled:cursor-not-allowed">
+                <span>{{ t.form_btn }}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+            <p id="formStatus" role="status" aria-live="polite" class="text-xs text-center min-h-[1rem]"></p>
+        </form>
+    </div>
+</section>
+
+{% endblock %}
