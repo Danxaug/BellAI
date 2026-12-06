@@ -74,3 +74,13 @@ async def get_sitemap():
             status_code=404,
             media_type="application/xml"
         )
+
+# --- RUTAS DEL BLOG (Generadas Automáticamente) ---
+@app.get("/blog", response_class=HTMLResponse)
+async def blog_index(request: Request):
+    posts = [{"slug": "seo-geo-emprendedores-2026", "title": "Por Qué Tu Empresa Necesita SEO Técnico Hoy Para Dominar el GEO Mañana", "date": "Diciembre 2026"}]
+    return templates.TemplateResponse("blog/index.html", {"request": request, "posts": posts, "slug": "seo-geo-emprendedores-2026", "title": "Por Qué Tu Empresa Necesita SEO Técnico Hoy Para Dominar el GEO Mañana"})
+
+@app.get("/blog/seo-geo-emprendedores-2026", response_class=HTMLResponse)
+async def blog_post_seo_geo(request: Request):
+    return templates.TemplateResponse("blog/post-seo-geo.html", {"request": request, "title": "Por Qué Tu Empresa Necesita SEO Técnico Hoy Para Dominar el GEO Mañana"})
