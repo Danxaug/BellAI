@@ -2,40 +2,36 @@
 
 {% block title %}Blog | BellAI - Inteligencia Artificial y Automatización en Colombia{% endblock %}
 {% block meta_desc %}Artículos sobre inteligencia artificial empresarial, automatización de procesos y diseño web profesional. Consejos prácticos para empresas en Cali y Colombia.{% endblock %}
-{% block canonical %}https://bellaico.com/blog{% endblock %}
+{% block canonical %}https://bellaico.com{% if lang == 'en' %}/en{% endif %}/blog{% endblock %}
 
 {% block og_title %}Blog BellAI | IA Empresarial y Automatización{% endblock %}
 {% block og_desc %}Artículos sobre inteligencia artificial empresarial, automatización y diseño web. Consejos para empresas en Cali y Colombia.{% endblock %}
-{% block og_url %}https://bellaico.com/blog{% endblock %}
+{% block og_url %}https://bellaico.com{% if lang == 'en' %}/en{% endif %}/blog{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="/static/css/blog.css?v=6">
+<link rel="stylesheet" href="/static/css/blog.css?v=7">
 {% endblock %}
 
 {% block content %}
-<!-- FONDO CONSTELLATION (Canvas) -->
 <canvas id="constellation-canvas" class="constellation-bg"></canvas>
 
-<!-- CONTENIDO DEL BLOG -->
 <div class="blog-content-wrapper">
-    <!-- Banner del Blog -->
     <section class="relative py-20 px-4 max-w-6xl mx-auto">
         <div class="text-center" data-aos="fade-up">
-            <p class="eyebrow">BELLAI · INSIGHTS</p>
+            <p class="eyebrow">{{ t.blog_eyebrow }}</p>
             <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-4">
                 Blog <span class="text-cyan-400">BellAI</span>
             </h1>
             <p class="text-slate-300 text-sm md:text-base max-w-2xl mx-auto">
-                Artículos sobre inteligencia artificial empresarial, automatización de procesos y diseño web profesional.
+                {{ t.blog_subtitle }}
             </p>
         </div>
     </section>
 
-    <!-- Lista de Artículos -->
     <section class="py-10 px-4 max-w-6xl mx-auto pb-20">
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {% for post in posts %}
-            <a href="/blog/{{ post.slug }}" class="group block p-6 rounded-3xl relative overflow-hidden bg-gradient-to-b from-[#0D111A] to-[#05070B] border-2 border-cyan-500/50 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] hover:border-cyan-400 hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45),inset_0_0_20px_rgba(6,182,212,0.15)]" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 100 }}">
+            <a href="{% if lang == 'en' %}/en{% endif %}/blog/{{ post.slug }}" class="group block p-6 rounded-3xl relative overflow-hidden bg-gradient-to-b from-[#0D111A] to-[#05070B] border-2 border-cyan-500/50 shadow-[0_0_35px_rgba(6,182,212,0.15),inset_0_0_15px_rgba(6,182,212,0.03)] transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] hover:border-cyan-400 hover:shadow-[0_20px_45px_-12px_rgba(6,182,212,0.45),inset_0_0_20px_rgba(6,182,212,0.15)]" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 100 }}">
                 <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90 shadow-[0_0_10px_rgba(34,211,238,1)]"></div>
                 <div class="relative z-10">
                     {% if post.tags %}
@@ -56,7 +52,7 @@
                     
                     <div class="flex items-center justify-between text-xs text-slate-400 border-t border-slate-800 pt-3">
                         <span>{{ post.date }}</span>
-                        <span>{{ post.read_time }} min lectura</span>
+                        <span>{{ post.read_time }} {{ t.blog_read_time }}</span>
                     </div>
                 </div>
             </a>
@@ -65,7 +61,7 @@
         
         {% if not posts %}
         <div class="text-center py-20">
-            <p class="text-slate-400 text-lg">Próximamente publicaremos artículos interesantes.</p>
+            <p class="text-slate-400 text-lg">{{ t.blog_no_articles }}</p>
         </div>
         {% endif %}
     </section>

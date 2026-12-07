@@ -166,3 +166,21 @@
 @media (prefers-reduced-motion: reduce) {
     .prose-bellai h2::after { animation: none !important; }
 }
+/* === Decode effect (sin inline styles, compatible con CSP) === */
+.decode-char {
+    color: #22d3ee;
+    opacity: 0.7;
+}
+
+/* === Progress bar con CSS custom property (sin inline styles) === */
+.reading-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: var(--progress, 0%);
+    background: linear-gradient(90deg, #22d3ee, #06b6d4);
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.8);
+    z-index: 100;
+    transition: width 0.1s ease;
+}

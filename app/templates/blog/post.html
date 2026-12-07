@@ -2,12 +2,12 @@
 
 {% block title %}{{ post.title }} | BellAI Blog{% endblock %}
 {% block meta_desc %}{{ post.excerpt }}{% endblock %}
-{% block canonical %}https://bellaico.com/blog/{{ post.slug }}{% endblock %}
+{% block canonical %}https://bellaico.com{% if lang == 'en' %}/en{% endif %}/blog/{{ post.slug }}{% endblock %}
 
 {% block og_type %}article{% endblock %}
 {% block og_title %}{{ post.title }} | BellAI{% endblock %}
 {% block og_desc %}{{ post.excerpt }}{% endblock %}
-{% block og_url %}https://bellaico.com/blog/{{ post.slug }}{% endblock %}
+{% block og_url %}https://bellaico.com{% if lang == 'en' %}/en{% endif %}/blog/{{ post.slug }}{% endblock %}
 {% block og_image %}https://bellaico.com/static/img/og-image.webp{% endblock %}
 
 {% block twitter_title %}{{ post.title }} | BellAI{% endblock %}
@@ -22,14 +22,14 @@
   "headline": "{{ post.title }}",
   "description": "{{ post.excerpt }}",
   "image": "https://bellaico.com/static/img/og-image.webp",
-  "author": { "@type": "Organization", "name": "Equipo BellAI", "url": "https://bellaico.com" },
+  "author": { "@type": "Organization", "name": "{{ post.author }}", "url": "https://bellaico.com" },
   "publisher": { "@type": "Organization", "name": "BellAI", "logo": "https://bellaico.com/static/img/carabellai.png" },
   "datePublished": "{{ post.date }}",
   "dateModified": "{{ post.updated }}",
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://bellaico.com/blog/{{ post.slug }}" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://bellaico.com{% if lang == 'en' %}/en{% endif %}/blog/{{ post.slug }}" },
   "keywords": "{{ post.tags | join(', ') }}",
   "articleSection": "Inteligencia Artificial Empresarial",
-  "inLanguage": "es-CO",
+  "inLanguage": "{% if lang == 'en' %}en-US{% else %}es-CO{% endif %}",
   "about": { "@type": "Place", "name": "Cali, Colombia" }
 }
 </script>
@@ -38,8 +38,8 @@
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://bellaico.com/" },
-    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://bellaico.com/blog" },
+    { "@type": "ListItem", "position": 1, "name": "{{ t.nav_home }}", "item": "https://bellaico.com{% if lang == 'en' %}/en{% endif %}/" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://bellaico.com{% if lang == 'en' %}/en{% endif %}/blog" },
     { "@type": "ListItem", "position": 3, "name": "{{ post.title }}" }
   ]
 }
@@ -47,30 +47,26 @@
 {% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="/static/css/blog.css?v=6">
+<link rel="stylesheet" href="/static/css/blog.css?v=7">
 {% endblock %}
 
 {% block content %}
-<!-- FONDO CONSTELLATION (Canvas) -->
 <canvas id="constellation-canvas" class="constellation-bg"></canvas>
 
-<!-- Progress Bar -->
 <div class="reading-progress-bar" id="readingProgress"></div>
 
-<!-- Breadcrumbs -->
 <nav class="max-w-5xl mx-auto px-4 pt-8 relative z-10" aria-label="Ruta de navegación">
     <ol class="flex items-center justify-center gap-2 text-xs text-slate-400 flex-wrap">
-        <li><a href="/" class="hover:text-cyan-400 transition-colors">Inicio</a></li>
+        <li><a href="{% if lang == 'en' %}/en{% endif %}/" class="hover:text-cyan-400 transition-colors">{{ t.nav_home }}</a></li>
         <li><span class="text-slate-600">/</span></li>
-        <li><a href="/blog" class="hover:text-cyan-400 transition-colors">Blog</a></li>
+        <li><a href="{% if lang == 'en' %}/en{% endif %}/blog" class="hover:text-cyan-400 transition-colors">Blog</a></li>
         <li><span class="text-slate-600">/</span></li>
         <li class="text-cyan-400 font-semibold">{{ post.title }}</li>
     </ol>
 </nav>
 
-<!-- Header del Artículo -->
 <header class="py-10 px-4 max-w-4xl mx-auto text-center relative z-10" data-aos="fade-up">
-    <p class="eyebrow">BELLAI · INSIGHTS</p>
+    <p class="eyebrow">{{ t.blog_eyebrow }}</p>
     <div class="flex flex-wrap justify-center gap-2 mb-6">
         {% for tag in post.tags %}
         <span class="text-xs bg-cyan-950 text-cyan-300 px-3 py-1.5 rounded-full font-bold border border-cyan-500/30">{{ tag }}</span>
@@ -88,11 +84,10 @@
         <span class="text-slate-600">/</span>
         <time datetime="{{ post.date }}">{{ post.date }}</time>
         <span class="text-slate-600">/</span>
-        <span>{{ post.read_time }} min de lectura</span>
+        <span>{{ post.read_time }} {{ t.blog_read_time }}</span>
     </div>
 </header>
 
-<!-- Cuerpo del Artículo -->
 <article class="px-4 max-w-4xl mx-auto pb-16 relative z-10" data-aos="fade-up">
     <div class="article-shell">
         <div class="prose-bellai">
@@ -101,25 +96,24 @@
     </div>
 </article>
 
-<!-- CTA final -->
 <section class="px-4 max-w-4xl mx-auto pb-16 relative z-10" data-aos="fade-up">
     <div class="bg-gradient-to-b from-[#0D111A] to-[#05070B] border-2 border-cyan-500/50 p-8 rounded-3xl text-center relative overflow-hidden shadow-[0_0_35px_rgba(6,182,212,0.15)]">
         <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90"></div>
-        <h3 class="text-xl md:text-2xl font-extrabold text-white mb-3">¿Listo para aplicar esto en tu empresa?</h3>
-        <p class="text-xs text-slate-300 mb-6 max-w-md mx-auto">Agenda un diagnóstico gratuito con BellAI en Cali y descubre cuánto puedes automatizar.</p>
+        <h3 class="text-xl md:text-2xl font-extrabold text-white mb-3">{{ t.blog_cta_title }}</h3>
+        <p class="text-xs text-slate-300 mb-6 max-w-md mx-auto">{{ t.blog_cta_desc }}</p>
         <a href="https://api.whatsapp.com/send?phone=573174827958&text=Hola%20BellAI,%20le%C3%AD%20tu%20blog%20y%20quiero%20agendar%20mi%20diagn%C3%B3stico"
            target="_blank" rel="noopener noreferrer" class="btn-agendar-shimmer">
-            Agendar Diagnóstico Gratuito
+            {{ t.blog_cta_btn }}
         </a>
     </div>
 </section>
 
 {% if related %}
 <section class="px-4 max-w-6xl mx-auto pb-20 relative z-10">
-    <h2 class="text-xs font-bold text-cyan-400 tracking-wider uppercase mb-6 text-center">Sigue leyendo</h2>
+    <h2 class="text-xs font-bold text-cyan-400 tracking-wider uppercase mb-6 text-center">{{ t.blog_related }}</h2>
     <div class="grid md:grid-cols-2 gap-6">
         {% for r in related %}
-        <a href="/blog/{{ r.slug }}" class="group block p-6 rounded-3xl relative overflow-hidden bg-gradient-to-b from-[#0D111A] to-[#05070B] border-2 border-cyan-500/50 shadow-[0_0_35px_rgba(6,182,212,0.15)] transition-all duration-300 hover:-translate-y-2 hover:border-cyan-400">
+        <a href="{% if lang == 'en' %}/en{% endif %}/blog/{{ r.slug }}" class="group block p-6 rounded-3xl relative overflow-hidden bg-gradient-to-b from-[#0D111A] to-[#05070B] border-2 border-cyan-500/50 shadow-[0_0_35px_rgba(6,182,212,0.15)] transition-all duration-300 hover:-translate-y-2 hover:border-cyan-400">
             <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90"></div>
             <span class="text-xs text-cyan-400 font-bold">{{ r.date }}</span>
             <h3 class="text-lg font-bold text-white mt-2 group-hover:text-cyan-400 transition-colors">{{ r.title }}</h3>
@@ -130,41 +124,5 @@
 {% endif %}
 
 <script src="/static/js/constellation.js?v=1" defer></script>
-<script>
-// Progress bar
-window.addEventListener('scroll', () => {
-    const s = document.body.scrollTop || document.documentElement.scrollTop;
-    const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    document.getElementById('readingProgress').style.width = (s / h) * 100 + '%';
-});
-
-// Text decode effect
-(function decodeTitle() {
-    const el = document.getElementById('articleTitle');
-    if (!el) return;
-    const final = el.getAttribute('data-text') || el.textContent;
-    const chars = '!<>-_\\/[]{}=+*^?#01';
-    let frame = 0;
-    const queue = final.split('').map((c) => ({
-        from: '', to: c,
-        start: Math.floor(Math.random() * 20),
-        end: Math.floor(Math.random() * 40) + 20,
-        char: ''
-    }));
-    function update() {
-        let out = ''; let done = 0;
-        for (const q of queue) {
-            if (frame >= q.end) { done++; out += q.to; }
-            else if (frame >= q.start) {
-                if (Math.random() < 0.28 || !q.char) q.char = chars[Math.floor(Math.random() * chars.length)];
-                out += '<span style="color:#22d3ee;opacity:0.7">' + q.char + '</span>';
-            } else { out += ''; }
-        }
-        el.innerHTML = out;
-        if (done < queue.length) { frame++; requestAnimationFrame(update); }
-        else { el.textContent = final; }
-    }
-    update();
-})();
-</script>
+<script src="/static/js/blog-post.js?v=1" defer></script>
 {% endblock %}
