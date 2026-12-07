@@ -1,39 +1,33 @@
 {% extends "base.html" %}
 
-{% block title %}Política de Privacidad | BellAI{% endblock %}
+{% block title %}PolÃ­tica de Privacidad | bellAI{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="/static/css/blog.css?v=7">
+<link rel="stylesheet" href="/static/css/blog.css?v=8">
 {% endblock %}
 
 {% block content %}
 <canvas id="constellation-canvas" class="constellation-bg"></canvas>
 
-<nav class="max-w-5xl mx-auto px-4 pt-8 relative z-10" aria-label="Ruta de navegación">
+<nav class="max-w-5xl mx-auto px-4 pt-8 relative z-10" aria-label="Ruta de navegaciÃ³n">
     <ol class="flex items-center justify-center gap-2 text-xs text-slate-400 flex-wrap">
         <li><a href="/" class="hover:text-cyan-400 transition-colors">Inicio</a></li>
         <li><span class="text-slate-600">/</span></li>
-        <li class="text-cyan-400 font-semibold">Política de Privacidad</li>
+        <li class="text-cyan-400 font-semibold">PolÃ­tica de Privacidad</li>
     </ol>
 </nav>
 
 <header class="py-10 px-4 max-w-4xl mx-auto text-center relative z-10" data-aos="fade-up">
-    <p class="eyebrow">BELLAI · LEGAL</p>
+    <p class="eyebrow">BELLAI Â· LEGAL</p>
     <div class="flex flex-wrap justify-center gap-2 mb-6">
         <span class="text-xs bg-cyan-950 text-cyan-300 px-3 py-1.5 rounded-full font-bold border border-cyan-500/30">Privacidad</span>
         <span class="text-xs bg-cyan-950 text-cyan-300 px-3 py-1.5 rounded-full font-bold border border-cyan-500/30">Ley 1581</span>
-        <span class="text-xs bg-cyan-950 text-cyan-300 px-3 py-1.5 rounded-full font-bold border border-cyan-500/30">Hábeas Data</span>
+        <span class="text-xs bg-cyan-950 text-cyan-300 px-3 py-1.5 rounded-full font-bold border border-cyan-500/30">HÃ¡beas Data</span>
     </div>
-    <h1 class="article-title" style="font-size: 2.5rem; font-weight: 800; color: white; margin-bottom: 1rem;">
-        Política de <span class="text-cyan-400">Privacidad</span>
+    <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-4">
+        PolÃ­tica de <span class="text-cyan-400">Privacidad</span>
     </h1>
     <div class="flex items-center justify-center gap-3 text-xs text-slate-400 border-t border-slate-800 pt-5 flex-wrap">
-        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-cyan-500/40 bg-cyan-950/60">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-            </svg>
-        </span>
         <span class="text-white font-semibold">bellAI Legal</span>
         <span class="text-slate-600">/</span>
         <time datetime="2026-12">Diciembre 2026</time>
@@ -44,45 +38,27 @@
     <div class="article-shell">
         <div class="prose-bellai">
             <p class="text-base text-slate-300 leading-relaxed mb-6">
-                En <strong class="text-white">BellAI</strong>, nos comprometemos a proteger la privacidad y seguridad de sus datos personales, en estricto cumplimiento con la <strong class="text-cyan-400">Ley Estatutaria 1581 de 2012</strong> y el Decreto 1377 de 2013 de Colombia.
+                En <strong class="text-white">bellAI</strong>, nos comprometemos a proteger la privacidad y seguridad de sus datos personales, en estricto cumplimiento con la <strong class="text-cyan-400">Ley Estatutaria 1581 de 2012</strong> y el Decreto 1377 de 2013 de Colombia.
             </p>
-
             <h2>01. Responsable del Tratamiento</h2>
-            <p>BellAI, con domicilio en Cali, Colombia, es responsable del tratamiento de los datos personales recolectados a través de nuestro sitio web bellaico.com.</p>
-
+            <p>bellAI, con domicilio en Cali, Colombia, es responsable del tratamiento de los datos personales recolectados a travÃ©s de bellaico.com.</p>
             <h2>02. Datos Recolectados</h2>
-            <p>Recolectamos datos de identificación y contacto (nombre, correo electrónico, número de WhatsApp, empresa) únicamente cuando usted los proporciona voluntariamente a través de nuestros formularios de contacto, diagnóstico o agendamiento.</p>
-
+            <p>Recolectamos datos de identificaciÃ³n y contacto Ãºnicamente cuando usted los proporciona voluntariamente a travÃ©s de nuestros formularios.</p>
             <h2>03. Finalidad del Tratamiento</h2>
-            <p>Los datos serán utilizados exclusivamente para:</p>
-            <ul>
-                <li>Responder a sus solicitudes y agendar diagnósticos técnicos.</li>
-                <li>Enviar información comercial relevante sobre nuestros servicios de IA y automatización (previa autorización expresa).</li>
-                <li>Cumplir con obligaciones legales y regulatorias vigentes en Colombia.</li>
-            </ul>
-
-            <h2>04. Derechos del Titular (Hábeas Data)</h2>
-            <p>Usted tiene derecho a conocer, actualizar, rectificar y suprimir sus datos personales, así como a revocar la autorización otorgada en cualquier momento. Puede ejercer estos derechos escribiendo a <a href="mailto:contacto@bellaico.com" class="text-cyan-400 underline">contacto@bellaico.com</a>.</p>
-
-            <h2>05. Seguridad de la Información</h2>
-            <p>Implementamos medidas técnicas, humanas y administrativas (incluyendo arquitecturas RAG privadas y cifrado) para proteger sus datos contra acceso no autorizado, pérdida o alteración. Sus datos nunca se utilizan para entrenar modelos de IA públicos.</p>
-
-            <h2>06. Transferencia Internacional de Datos</h2>
-            <p>En caso de que sus datos sean transferidos fuera de Colombia, garantizamos que se cumplirán los requisitos establecidos en la Ley 1581 de 2012, incluyendo la firma de contratos de transmisión de datos personales con los proveedores tecnológicos.</p>
-
+            <p>Los datos serÃ¡n utilizados exclusivamente para responder solicitudes, enviar informaciÃ³n comercial (previa autorizaciÃ³n) y cumplir obligaciones legales.</p>
+            <h2>04. Derechos del Titular (HÃ¡beas Data)</h2>
+            <p>Usted tiene derecho a conocer, actualizar, rectificar y suprimir sus datos personales. Puede ejercer estos derechos escribiendo a <a href="mailto:contacto@bellaico.com" class="text-cyan-400 underline">contacto@bellaico.com</a>.</p>
+            <h2>05. Seguridad de la InformaciÃ³n</h2>
+            <p>Implementamos medidas tÃ©cnicas y administrativas para proteger sus datos. Sus datos nunca se utilizan para entrenar modelos de IA pÃºblicos.</p>
+            <h2>06. Transferencia Internacional</h2>
+            <p>En caso de transferencia fuera de Colombia, garantizamos el cumplimiento de la Ley 1581 de 2012 con contratos de transmisiÃ³n de datos.</p>
             <div class="bg-gradient-to-b from-[#0D111A] to-[#05070B] border-2 border-cyan-500/50 p-8 rounded-3xl text-center relative overflow-hidden shadow-[0_0_35px_rgba(6,182,212,0.15)] mt-12">
                 <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90"></div>
-                <h3 class="text-xl md:text-2xl font-extrabold text-white mb-3">¿Tienes dudas sobre tu privacidad?</h3>
-                <p class="text-xs text-slate-300 mb-6 max-w-md mx-auto">Nuestro equipo está disponible para responder tus preguntas sobre el tratamiento de datos.</p>
-                <a href="https://api.whatsapp.com/send?phone=573174827958&text=Hola%20BellAI,%20tengo%20una%20consulta%20sobre%20privacidad"
-                   target="_blank" rel="noopener noreferrer" class="btn-agendar-shimmer">
-                    Contáctanos por WhatsApp
-                </a>
+                <h3 class="text-xl md:text-2xl font-extrabold text-white mb-3">Â¿Tienes dudas sobre tu privacidad?</h3>
+                <p class="text-xs text-slate-300 mb-6 max-w-md mx-auto">Nuestro equipo estÃ¡ disponible para responder tus preguntas.</p>
+                <a href="https://api.whatsapp.com/send?phone=573174827958" target="_blank" rel="noopener noreferrer" class="btn-agendar-shimmer">ContÃ¡ctanos por WhatsApp</a>
             </div>
-
-            <p class="text-xs text-slate-500 mt-12 pt-8 border-t border-slate-800">
-                Última actualización: Diciembre 2026
-            </p>
+            <p class="text-xs text-slate-500 mt-12 pt-8 border-t border-slate-800">Ãšltima actualizaciÃ³n: Diciembre 2026</p>
         </div>
     </div>
 </article>
