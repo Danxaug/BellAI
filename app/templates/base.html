@@ -69,7 +69,7 @@
     <link rel="manifest" href="/static/manifest.json">
 
     <!-- FIX: Cache busting actualizado -->
-    <link rel="stylesheet" href="/static/css/styles.css?v=17">
+    <link rel="stylesheet" href="/static/css/styles.css?v=20">
     <link rel="stylesheet" href="/static/css/aos.css">
     
     {% block extra_css %}{% endblock %}
@@ -162,7 +162,7 @@
     <!-- Nav -->
     <nav class="sticky top-0 z-40 bg-[#0D111A]/90 backdrop-blur border-b border-slate-800" aria-label="Navegación principal">
         <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center gap-3">
-            <!-- FIX: Logo dinámico -->
+            <!-- Logo -->
             <a href="{{ home_href }}" class="flex items-center space-x-3 shrink-0" aria-label="BellAI Home">
                 <img src="/static/img/carabellai.png" alt="Logo BellAI" class="h-10 w-10 rounded-full border border-cyan-400 object-cover" fetchpriority="high">
                 <div class="flex items-baseline text-2xl md:text-3xl font-extrabold tracking-tight">
@@ -170,8 +170,8 @@
                 </div>
             </a>
             
+            <!-- Nav desktop (oculto en móvil) -->
             <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-300 mx-auto">
-                <!-- FIX: Enlaces del nav dinámicos -->
                 <a href="{{ home_href }}#servicios" class="hover:text-cyan-400 transition-colors duration-300">{{ t.nav_services }}</a>
                 <a href="{{ home_href }}#casos" class="hover:text-cyan-400 transition-colors duration-300">{{ t.nav_cases }}</a>
                 <a href="{{ home_href }}#calculadora" class="hover:text-cyan-400 transition-colors duration-300">{{ t.nav_calc }}</a>
@@ -179,17 +179,22 @@
                 <a href="{{ blog_href }}" class="hover:text-cyan-400 transition-colors duration-300">Blog</a>
             </div>
             
-            <div class="flex items-center gap-3 shrink-0">
-                <!-- FIX: Botones ES/EN dinámicos -->
+            <!-- Controles derecha -->
+            <div class="flex items-center gap-2 md:gap-3 shrink-0">
+                <!-- ES/EN: siempre visible -->
                 <div class="flex items-center gap-2 shrink-0">
                     <a href="{{ es_href }}" title="Español" class="flag-btn {% if lang == 'es' %}active{% endif %}">ES</a>
                     <a href="{{ en_href }}" title="English" class="flag-btn {% if lang == 'en' %}active{% endif %}">EN</a>
                 </div>
+                
+                <!-- Blog: SOLO en móvil -->
+                <a href="{{ blog_href }}" class="md:hidden text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors duration-300">Blog</a>
+                
+                <!-- Agendar: SOLO en desktop -->
                 <a href="https://api.whatsapp.com/send?phone=573174827958&text=Hola%20BellAI"
                    target="_blank" rel="noopener noreferrer"
-                   class="btn-agendar-shimmer">
-                    <span class="md:hidden">{{ t.nav_cta_mobile }}</span>
-                    <span class="hidden md:inline">{{ t.nav_cta }}</span>
+                   class="hidden md:inline-flex btn-agendar-shimmer">
+                    <span>{{ t.nav_cta }}</span>
                 </a>
             </div>
         </div>
@@ -234,7 +239,6 @@
                 <button id="close-chat-btn" type="button" class="chat-close-btn" aria-label="Cerrar chat">&#10005;</button>
             </div>
             <div id="chat-messages">
-                <!-- FIX: Mensaje del chat bilingüe -->
                 {% if lang == 'en' %}
                 <div class="msg-bot">Hello! I'm the intelligent virtual advisor from <strong>BELLAI</strong>. How can I help you today?</div>
                 {% else %}

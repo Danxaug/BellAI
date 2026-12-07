@@ -3,6 +3,7 @@
 TRANSLATIONS = {
     "es": {
         "nav_services": "Servicios",
+        "nav_home": "Inicio",
         "nav_cases": "Casos",
         "nav_calc": "Calculadora ROI",
         "nav_faq": "FAQ",
@@ -156,6 +157,7 @@ TRANSLATIONS = {
     },
     "en": {
         "nav_services": "Services",
+        "nav_home": "Home",
         "nav_cases": "Case Studies",
         "nav_calc": "ROI Calculator",
         "nav_faq": "FAQ",

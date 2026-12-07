@@ -2237,101 +2237,7 @@ body {
     animation: marquee-slow 60s linear infinite;
     -webkit-animation: marquee-slow 60s linear infinite;
 }
-/* ============================================
-    FIX ÚNICO BELLAI: Limpieza Hero + Responsive
-   Autor: Daniel | Fecha: 26/11/2026
-   Objetivo: Eliminar recuadro cian y asegurar responsive sin duplicados.
-   ============================================ */
 
-/* 1. ELIMINAR RECUADRO CIAN DEL BULLDOG (Ataque directo) */
-.md\\:grid-cols-2.gap-12.items-center,
-.hero-content,
-.flex.justify-center.items-center,
-.bulldog-img,
-img[alt*="bulldog"],
-img[src*="bulldog"],
-.neural-network-svg,
-.hero-neural-bg {
-    background: transparent !important;
-    background-color: transparent !important;
-    background-image: none !important;
-    box-shadow: none !important;
-    border: none !important;
-    outline: none !important;
-    backdrop-filter: none !important;
-    mix-blend-mode: normal !important;
-}
-
-/* Eliminar pseudo-elementos (::before/::after) que crean el cuadro */
-.md\\:grid-cols-2.gap-12.items-center::before,
-.md\\:grid-cols-2.gap-12.items-center::after,
-.hero-content::before,
-.hero-content::after,
-.bulldog-img::before,
-.bulldog-img::after,
-img[alt*="bulldog"]::before,
-img[alt*="bulldog"]::after,
-.neural-network-svg::before,
-.neural-network-svg::after {
-    content: none !important;
-    display: none !important;
-    background: none !important;
-    box-shadow: none !important;
-    border: none !important;
-}
-
-/* 2. PARCHE DE SEGURIDAD RESPONSIVE (Única versión) */
-button, .btn, .btn-primary, .btn-secondary, .btn-agendar-shimmer, a.button, 
-[class*="Solicitar"], [class*="Agendar"], [class*="Request"], [class*="Book"] {
-    white-space: normal !important; 
-    word-wrap: break-word !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    min-height: 44px; 
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-}
-
-/* Ajuste Tablets/Móviles Verticales */
-@media (max-width: 1024px) and (orientation: portrait) {
-    button, .btn, .btn-primary, .btn-secondary, .btn-agendar-shimmer, a.button {
-        width: 90% !important; 
-        margin-left: auto !important; 
-        margin-right: auto !important;
-        display: flex !important; 
-        font-size: 16px !important; 
-        padding: 15px 20px !important; 
-    }
-    .btn-agendar-shimmer { height: auto !important; line-height: 1.4 !important; }
-}
-
-/* Ajuste iPhones Pequeños */
-@media (max-width: 480px) {
-    button, .btn, .btn-primary, .btn-secondary, .btn-agendar-shimmer {
-        width: 100% !important; 
-        font-size: 14px !important; 
-        padding: 12px 15px !important;
-    }
-}
-
-/* Evitar scroll horizontal en contenedores principales */
-.hero-content, .container, section {
-    overflow-x: hidden !important; 
-    width: 100%;
-    max-width: 100%;
-}
-
-/* 3. ANIMACIÓN CARRUSEL TESTIMONIOS */
-@keyframes marquee-slow {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-}
-.animate-marquee-slow {
-    animation: marquee-slow 60s linear infinite;
-    -webkit-animation: marquee-slow 60s linear infinite;
-}
 /* /* ============================================
    🚫 SCROLLBAR OCULTA — Estética BellAI
    Sin barras visibles en ninguna página.
@@ -2366,4 +2272,29 @@ body::-webkit-scrollbar {
 /* Scroll suave (lo mantenemos) */
 html {
     scroll-behavior: smooth;
+}
+/* ============================================
+   🔧 CLASSES RESPONSIVE FALTANTES (Tailwind)
+   ============================================ */
+@media (min-width: 768px) {
+    .md\:hidden { display: none !important; }
+    .md\:block { display: block !important; }
+    .md\:flex { display: flex !important; }
+    .md\:inline-flex { display: inline-flex !important; }
+    .md\:inline { display: inline !important; }
+    .md\:grid { display: grid !important; }
+    .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .md\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .md\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+    .md\:text-5xl { font-size: 3rem; line-height: 1; }
+    .md\:text-base { font-size: 1rem; line-height: 1.5rem; }
+    .md\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .md\:p-10 { padding: 2.5rem; }
+}
+
+@media (max-width: 767px) {
+    .md\:hidden { display: block; } /* En móvil, lo que es md:hidden debe verse */
+    .md\:flex { display: none; }    /* En móvil, lo que es md:flex debe ocultarse */
 }

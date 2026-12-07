@@ -8,31 +8,16 @@ window.addEventListener('scroll', () => {
     bar.style.setProperty('--progress', pct + '%');
 });
 
-// Efecto decode del titulo (usa clase CSS en lugar de style inline)
-(function decodeTitle() {
+// Efecto fade-in del título (Reemplaza el scramble buggy)
+(function fadeInTitle() {
     const el = document.getElementById('articleTitle');
     if (!el) return;
-    const final = el.getAttribute('data-text') || el.textContent;
-    const chars = '!<>-_\\/[]{}=+*^?#01';
-    let frame = 0;
-    const queue = final.split('').map((c) => ({
-        from: '', to: c,
-        start: Math.floor(Math.random() * 20),
-        end: Math.floor(Math.random() * 40) + 20,
-        char: ''
-    }));
-    function update() {
-        let out = ''; let done = 0;
-        for (const q of queue) {
-            if (frame >= q.end) { done++; out += q.to; }
-            else if (frame >= q.start) {
-                if (Math.random() < 0.28 || !q.char) q.char = chars[Math.floor(Math.random() * chars.length)];
-                out += '<span class="decode-char">' + q.char + '</span>';
-            } else { out += ''; }
-        }
-        el.innerHTML = out;
-        if (done < queue.length) { frame++; requestAnimationFrame(update); }
-        else { el.textContent = final; }
-    }
-    update();
+    
+    const finalText = el.getAttribute('data-text') || el.textContent;
+    el.textContent = finalText;
+    
+    el.style.opacity = '0';
+    el.style.transition = 'opacity 0.8s ease-in-out';
+    void el.offsetWidth;
+    el.style.opacity = '1';
 })();
