@@ -2367,3 +2367,302 @@ body::-webkit-scrollbar {
 html {
     scroll-behavior: smooth;
 }
+/* ============================================
+   🍔 MENÚ HAMBURGUESA PREMIUM — bellAI
+   Estilo: Glassmorphism + Animación suave
+   Solo visible en móvil (< 768px)
+   z-index: 100000 (por encima del chat widget)
+   ============================================ */
+
+/* Botón hamburguesa — solo en móvil */
+.menu-toggle-btn {
+    display: none;
+    width: 40px;
+    height: 40px;
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.4);
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.menu-toggle-btn:hover {
+    background: rgba(6, 182, 212, 0.2);
+    border-color: #22d3ee;
+    transform: scale(1.05);
+}
+
+.menu-toggle-btn span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: #22d3ee;
+    margin: 4px auto;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 2px;
+}
+
+/* Animación del botón cuando está abierto (X) */
+.menu-toggle-btn.active span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.menu-toggle-btn.active span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+.menu-toggle-btn.active span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Overlay oscuro semitransparente */
+.menu-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 7, 11, 0.85);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 99998;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.menu-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+/* Drawer lateral — panel deslizante */
+.mobile-drawer {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 85%;
+    max-width: 360px;
+    height: 100vh;
+    height: 100dvh;
+    background: linear-gradient(180deg, #0D111A 0%, #05070B 100%);
+    border-left: 2px solid rgba(6, 182, 212, 0.5);
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.9), 0 0 30px rgba(6, 182, 212, 0.15);
+    z-index: 100000;
+    padding: 24px;
+    overflow-y: auto;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-drawer.active {
+    transform: translateX(0);
+}
+
+/* Línea superior brillante del drawer */
+.mobile-drawer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #22d3ee, transparent);
+    opacity: 0.9;
+}
+
+/* Header del drawer con logo y botón cerrar */
+.drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(6, 182, 212, 0.2);
+    margin-bottom: 24px;
+}
+
+.drawer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.drawer-logo img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(6, 182, 212, 0.5);
+    object-fit: cover;
+}
+
+.drawer-logo-text {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.drawer-logo-text .bell {
+    color: #ffffff;
+}
+
+.drawer-logo-text .ai {
+    color: #22d3ee;
+}
+
+.drawer-close-btn {
+    width: 36px;
+    height: 36px;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 10px;
+    color: #ef4444;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.drawer-close-btn:hover {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: #ef4444;
+    transform: scale(1.05);
+}
+
+/* Lista de navegación */
+.drawer-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 24px;
+}
+
+.drawer-nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    color: #cbd5e1;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    min-height: 48px;
+}
+
+.drawer-nav a:hover,
+.drawer-nav a:focus {
+    background: rgba(6, 182, 212, 0.1);
+    color: #22d3ee;
+    transform: translateX(4px);
+}
+
+.drawer-nav a svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    stroke: #22d3ee;
+}
+
+/* Separador */
+.drawer-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(6, 182, 212, 0.3), transparent);
+    margin: 16px 0;
+}
+
+/* CTA grande dentro del drawer */
+.drawer-cta {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #06b6d4, #0891b2);
+    color: #020617;
+    font-weight: 800;
+    font-size: 15px;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(6, 182, 212, 0.4);
+}
+
+.drawer-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(6, 182, 212, 0.6);
+}
+
+/* Contacto en el drawer */
+.drawer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(6, 182, 212, 0.2);
+}
+
+.drawer-contact a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #94a3b8;
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.drawer-contact a:hover {
+    color: #22d3ee;
+}
+
+.drawer-contact a svg {
+    width: 16px;
+    height: 16px;
+    stroke: #22d3ee;
+    flex-shrink: 0;
+}
+
+/* Mostrar solo en móvil */
+@media (max-width: 767px) {
+    .menu-toggle-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .mobile-drawer {
+        display: block;
+    }
+}
+
+/* Ocultar en desktop */
+@media (min-width: 768px) {
+    .menu-toggle-btn,
+    .menu-overlay,
+    .mobile-drawer {
+        display: none !important;
+    }
+}
+
+/* Scrollbar del drawer */
+.mobile-drawer::-webkit-scrollbar {
+    width: 4px;
+}
+
+.mobile-drawer::-webkit-scrollbar-track {
+    background: #05070B;
+}
+
+.mobile-drawer::-webkit-scrollbar-thumb {
+    background: #06b6d4;
+    border-radius: 2px;
+}

@@ -214,3 +214,81 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+
+// =========================================
+// 🍔 MENÚ HAMBURGUESA PREMIUM — bellAI
+// =========================================
+document.addEventListener('DOMContentLoaded', function() {
+    const menuToggle = document.getElementById('menu-toggle-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const menuOverlay = document.getElementById('menu-overlay');
+    const drawerClose = document.getElementById('drawer-close-btn');
+    const drawerLinks = document.querySelectorAll('.drawer-nav a, .drawer-cta');
+    let isMenuOpen = false;
+
+    function openMenu() {
+        isMenuOpen = true;
+        if (menuToggle) menuToggle.classList.add('active');
+        if (mobileDrawer) mobileDrawer.classList.add('active');
+        if (menuOverlay) menuOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden'; // Bloquea scroll del body
+    }
+
+    function closeMenu() {
+        isMenuOpen = false;
+        if (menuToggle) menuToggle.classList.remove('active');
+        if (mobileDrawer) mobileDrawer.classList.remove('active');
+        if (menuOverlay) menuOverlay.classList.remove('active');
+        document.body.style.overflow = ''; // Restaura scroll
+    }
+
+    // Abrir menú
+    if (menuToggle) {
+        menuToggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (isMenuOpen) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
+        });
+    }
+
+    // Cerrar con botón X
+    if (drawerClose) {
+        drawerClose.addEventListener('click', function(e) {
+            e.preventDefault();
+            closeMenu();
+        });
+    }
+
+    // Cerrar al tocar el overlay
+    if (menuOverlay) {
+        menuOverlay.addEventListener('click', function(e) {
+            e.preventDefault();
+            closeMenu();
+        });
+    }
+
+    // Cerrar al hacer clic en cualquier link del drawer
+    drawerLinks.forEach(function(link) {
+        link.addEventListener('click', function() {
+            closeMenu();
+        });
+    });
+
+    // Cerrar con tecla ESC
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && isMenuOpen) {
+            closeMenu();
+        }
+    });
+
+    // Cerrar si el usuario redimensiona la ventana a desktop
+    window.addEventListener('resize', function() {
+        if (window.innerWidth >= 768 && isMenuOpen) {
+            closeMenu();
+        }
+    });
+});
