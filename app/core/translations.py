@@ -2,6 +2,7 @@
 
 TRANSLATIONS = {
     "es": {
+        "nav_home": "Inicio",
         "nav_services": "Servicios",
         "nav_home": "Inicio",
         "nav_cases": "Casos",
