@@ -69,7 +69,7 @@
     <link rel="manifest" href="/static/manifest.json">
 
     <!-- FIX: Cache busting actualizado -->
-    <link rel="stylesheet" href="/static/css/styles.css?v=17">
+    <link rel="stylesheet" href="/static/css/styles.css?v=18">
     <link rel="stylesheet" href="/static/css/aos.css">
     
     {% block extra_css %}{% endblock %}
@@ -159,19 +159,19 @@
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
 
-    <!-- Nav -->
+    <!-- Nav CORREGIDO: limpio en móvil -->
     <nav class="sticky top-0 z-40 bg-[#0D111A]/90 backdrop-blur border-b border-slate-800" aria-label="Navegación principal">
         <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center gap-3">
-            <!-- FIX: Logo dinámico -->
+            <!-- Logo -->
             <a href="{{ home_href }}" class="flex items-center space-x-3 shrink-0" aria-label="BellAI Home">
-                <img src="/static/img/carabellai.png" alt="Logo BellAI" class="h-10 w-10 rounded-full border border-cyan-400 object-cover" fetchpriority="high">
-                <div class="flex items-baseline text-2xl md:text-3xl font-extrabold tracking-tight">
+                <img src="/static/img/carabellai.png" alt="Logo BellAI" class="h-9 w-9 md:h-10 md:w-10 rounded-full border border-cyan-400 object-cover" fetchpriority="high">
+                <div class="flex items-baseline text-xl md:text-3xl font-extrabold tracking-tight">
                     <span class="text-white">bell</span><span class="text-cyan-400">AI</span>
                 </div>
             </a>
             
+            <!-- Nav desktop (oculto en móvil) -->
             <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-300 mx-auto">
-                <!-- FIX: Enlaces del nav dinámicos -->
                 <a href="{{ home_href }}#servicios" class="hover:text-cyan-400 transition-colors duration-300">{{ t.nav_services }}</a>
                 <a href="{{ home_href }}#casos" class="hover:text-cyan-400 transition-colors duration-300">{{ t.nav_cases }}</a>
                 <a href="{{ home_href }}#calculadora" class="hover:text-cyan-400 transition-colors duration-300">{{ t.nav_calc }}</a>
@@ -179,19 +179,22 @@
                 <a href="{{ blog_href }}" class="hover:text-cyan-400 transition-colors duration-300">Blog</a>
             </div>
             
-            <div class="flex items-center gap-3 shrink-0">
-                <!-- FIX: Botones ES/EN dinámicos -->
-                <div class="flex items-center gap-2 shrink-0">
+            <!-- Controles derecha -->
+            <div class="flex items-center gap-2 md:gap-3 shrink-0">
+                <!-- ES/EN: solo desktop -->
+                <div class="hidden md:flex items-center gap-2 shrink-0">
                     <a href="{{ es_href }}" title="Español" class="flag-btn {% if lang == 'es' %}active{% endif %}">ES</a>
                     <a href="{{ en_href }}" title="English" class="flag-btn {% if lang == 'en' %}active{% endif %}">EN</a>
                 </div>
+                
+                <!-- Botón Agendar: solo desktop, texto corto -->
                 <a href="https://api.whatsapp.com/send?phone=573174827958&text=Hola%20BellAI"
                    target="_blank" rel="noopener noreferrer"
-                   class="btn-agendar-shimmer">
-                    <span class="md:hidden">{{ t.nav_cta_mobile }}</span>
-                    <span class="hidden md:inline">{{ t.nav_cta }}</span>
+                   class="hidden md:inline-flex btn-agendar-shimmer text-xs md:text-sm px-3 md:px-5 py-2 md:py-2.5">
+                    {% if lang == 'en' %}Book{% else %}Agendar{% endif %}
                 </a>
-                <!-- 🍔 Botón hamburguesa (solo móvil) -->
+                
+                <!-- Botón hamburguesa: solo móvil -->
                 <button id="menu-toggle-btn" class="menu-toggle-btn" aria-label="Abrir menú" aria-expanded="false">
                     <span></span>
                     <span></span>
@@ -201,12 +204,12 @@
         </div>
     </nav>
 
-    <!-- 🍔 Overlay oscuro (fondo cuando el menú está abierto) -->
+    <!-- 🍔 Overlay oscuro -->
     <div id="menu-overlay" class="menu-overlay" aria-hidden="true"></div>
 
-    <!-- 🍔 Drawer móvil premium (panel deslizante) -->
+    <!-- 🍔 Drawer móvil CORREGIDO con traducciones -->
     <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menú de navegación">
-        <!-- Header del drawer con logo y botón cerrar -->
+        <!-- Header -->
         <div class="drawer-header">
             <div class="drawer-logo">
                 <img src="/static/img/carabellai.png" alt="Logo BellAI">
@@ -217,11 +220,11 @@
             <button id="drawer-close-btn" class="drawer-close-btn" aria-label="Cerrar menú">✕</button>
         </div>
 
-        <!-- Navegación del drawer -->
+        <!-- Navegación con traducciones -->
         <nav class="drawer-nav" aria-label="Navegación móvil">
             <a href="{{ home_href }}">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-                Inicio
+                {% if lang == 'en' %}Home{% else %}Inicio{% endif %}
             </a>
             <a href="{{ home_href }}#servicios">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
@@ -245,15 +248,24 @@
             </a>
         </nav>
 
-        <!-- Separador brillante -->
+        <!-- Selector de idioma en el drawer -->
+        <div class="drawer-language">
+            <p class="text-[10px] uppercase tracking-wider text-slate-500 mb-2">{% if lang == 'en' %}Language{% else %}Idioma{% endif %}</p>
+            <div class="flex gap-2">
+                <a href="{{ es_href }}" class="drawer-lang-btn {% if lang == 'es' %}active{% endif %}">Español</a>
+                <a href="{{ en_href }}" class="drawer-lang-btn {% if lang == 'en' %}active{% endif %}">English</a>
+            </div>
+        </div>
+
+        <!-- Separador -->
         <div class="drawer-divider"></div>
 
-        <!-- CTA grande: Agendar diagnóstico -->
+        <!-- CTA grande traducido -->
         <a href="https://api.whatsapp.com/send?phone=573174827958&text=Hola%20BellAI,%20quiero%20agendar%20mi%20diagnóstico%20gratuito" target="_blank" rel="noopener noreferrer" class="drawer-cta">
-            Agendar diagnóstico gratuito
+            {% if lang == 'en' %}Book free diagnosis{% else %}Agendar diagnóstico gratuito{% endif %}
         </a>
 
-        <!-- Contacto directo -->
+        <!-- Contacto -->
         <div class="drawer-contact">
             <a href="tel:+573174827958">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
