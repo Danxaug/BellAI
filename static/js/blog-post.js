@@ -8,14 +8,14 @@ window.addEventListener('scroll', () => {
     bar.style.setProperty('--progress', pct + '%');
 });
 
-// Efecto fade-in del título (Reemplaza el scramble buggy)
+// Efecto fade-in del título (reemplaza el scramble buggy)
 (function fadeInTitle() {
     const el = document.getElementById('articleTitle');
     if (!el) return;
-    
+
     const finalText = el.getAttribute('data-text') || el.textContent;
     el.textContent = finalText;
-    
+
     el.style.opacity = '0';
     el.style.transition = 'opacity 0.8s ease-in-out';
     void el.offsetWidth;
