@@ -2238,68 +2238,92 @@ body {
     -webkit-animation: marquee-slow 60s linear infinite;
 }
 /* ============================================
-    FIX BELLAI: Limpieza Hero + Responsive
+    FIX ÚNICO BELLAI: Limpieza Hero + Responsive
    Autor: Daniel | Fecha: 26/11/2026
-   Objetivo: Eliminar recuadro cian del bulldog SIN romper el layout
+   Objetivo: Eliminar recuadro cian y asegurar responsive sin duplicados.
    ============================================ */
 
-/* 1. SOLO el bulldog: eliminar recuadro cian (selectores específicos) */
+/* 1. ELIMINAR RECUADRO CIAN DEL BULLDOG (Ataque directo) */
+.md\\:grid-cols-2.gap-12.items-center,
+.hero-content,
+.flex.justify-center.items-center,
 .bulldog-img,
 img[alt*="bulldog"],
-img[src*="bulldog"] {
-    object-position: center center !important;
-    object-fit: contain !important;
-    box-shadow: none !important;
-    filter: none !important;
+img[src*="bulldog"],
+.neural-network-svg,
+.hero-neural-bg {
     background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
     border: none !important;
+    outline: none !important;
+    backdrop-filter: none !important;
+    mix-blend-mode: normal !important;
 }
 
-/* Eliminar pseudo-elementos del bulldog */
+/* Eliminar pseudo-elementos (::before/::after) que crean el cuadro */
+.md\\:grid-cols-2.gap-12.items-center::before,
+.md\\:grid-cols-2.gap-12.items-center::after,
+.hero-content::before,
+.hero-content::after,
 .bulldog-img::before,
 .bulldog-img::after,
 img[alt*="bulldog"]::before,
-img[alt*="bulldog"]::after {
+img[alt*="bulldog"]::after,
+.neural-network-svg::before,
+.neural-network-svg::after {
     content: none !important;
     display: none !important;
+    background: none !important;
+    box-shadow: none !important;
+    border: none !important;
 }
 
-/* 2. Evitar scroll horizontal en contenedores principales */
-.hero-content, section {
-    overflow-x: hidden;
-    width: 100%;
-    max-width: 100%;
+/* 2. PARCHE DE SEGURIDAD RESPONSIVE (Única versión) */
+button, .btn, .btn-primary, .btn-secondary, .btn-agendar-shimmer, a.button, 
+[class*="Solicitar"], [class*="Agendar"], [class*="Request"], [class*="Book"] {
+    white-space: normal !important; 
+    word-wrap: break-word !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    min-height: 44px; 
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
 }
 
-/* 3. Botones: ajuste responsive SUAVE (sin romper el layout) */
-.btn-agendar-shimmer {
-    white-space: nowrap;
-}
-
-/* Ajuste Tablets/Móviles Verticales - SOLO botones CTA grandes */
+/* Ajuste Tablets/Móviles Verticales */
 @media (max-width: 1024px) and (orientation: portrait) {
-    .btn-shimmer,
-    .btn-solucion,
-    .btn-formulario {
-        width: auto;
-        max-width: 100%;
-        font-size: 14px;
-        padding: 12px 20px;
+    button, .btn, .btn-primary, .btn-secondary, .btn-agendar-shimmer, a.button {
+        width: 90% !important; 
+        margin-left: auto !important; 
+        margin-right: auto !important;
+        display: flex !important; 
+        font-size: 16px !important; 
+        padding: 15px 20px !important; 
     }
+    .btn-agendar-shimmer { height: auto !important; line-height: 1.4 !important; }
 }
 
 /* Ajuste iPhones Pequeños */
 @media (max-width: 480px) {
-    .btn-shimmer,
-    .btn-solucion,
-    .btn-formulario {
-        width: 100%;
-        font-size: 13px;
-        padding: 12px 16px;
+    button, .btn, .btn-primary, .btn-secondary, .btn-agendar-shimmer {
+        width: 100% !important; 
+        font-size: 14px !important; 
+        padding: 12px 15px !important;
     }
 }
 
-/* 4. ANIMACIÓN CARRUSEL TESTIMONIOS (única definición) */
+/* Evitar scroll horizontal en contenedores principales */
+.hero-content, .container, section {
+    overflow-x: hidden !important; 
+    width: 100%;
+    max-width: 100%;
+}
+
+/* 3. ANIMACIÓN CARRUSEL TESTIMONIOS */
 @keyframes marquee-slow {
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
@@ -2308,8 +2332,7 @@ img[alt*="bulldog"]::after {
     animation: marquee-slow 60s linear infinite;
     -webkit-animation: marquee-slow 60s linear infinite;
 }
-
-/* ============================================
+/* /* ============================================
    🚫 SCROLLBAR OCULTA — Estética BellAI
    Sin barras visibles en ninguna página.
    El scroll sigue funcionando (rueda/táctil/teclado).
@@ -2343,331 +2366,4 @@ body::-webkit-scrollbar {
 /* Scroll suave (lo mantenemos) */
 html {
     scroll-behavior: smooth;
-}
-
-/* ============================================
-   🍔 MENÚ HAMBURGUESA PREMIUM — bellAI
-   Estilo: Glassmorphism + Animación suave
-   CORREGIDO: Drawer oculto por defecto en TODOS los dispositivos
-   z-index: 100000 (por encima del chat widget)
-   ============================================ */
-
-/* Botón hamburguesa — OCULTO por defecto */
-.menu-toggle-btn {
-    display: none;
-    width: 40px;
-    height: 40px;
-    background: rgba(6, 182, 212, 0.1);
-    border: 1px solid rgba(6, 182, 212, 0.4);
-    border-radius: 10px;
-    cursor: pointer;
-    padding: 0;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    transition: all 0.3s ease;
-    flex-shrink: 0;
-}
-
-.menu-toggle-btn:hover {
-    background: rgba(6, 182, 212, 0.2);
-    border-color: #22d3ee;
-    transform: scale(1.05);
-}
-
-.menu-toggle-btn span {
-    display: block;
-    width: 20px;
-    height: 2px;
-    background: #22d3ee;
-    border-radius: 2px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Animación del botón cuando está abierto (X) */
-.menu-toggle-btn.active span:nth-child(1) {
-    transform: translateY(6px) rotate(45deg);
-}
-
-.menu-toggle-btn.active span:nth-child(2) {
-    opacity: 0;
-    transform: scaleX(0);
-}
-
-.menu-toggle-btn.active span:nth-child(3) {
-    transform: translateY(-6px) rotate(-45deg);
-}
-
-/* Overlay oscuro — OCULTO por defecto */
-.menu-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(5, 7, 11, 0.85);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    z-index: 99998;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-}
-
-.menu-overlay.active {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
-
-/* Drawer lateral — OCULTO por defecto (CORRECCIÓN CRÍTICA) */
-.mobile-drawer {
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: 85%;
-    max-width: 360px;
-    height: 100vh;
-    height: 100dvh;
-    background: linear-gradient(180deg, #0D111A 0%, #05070B 100%);
-    border-left: 2px solid rgba(6, 182, 212, 0.5);
-    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.9), 0 0 30px rgba(6, 182, 212, 0.15);
-    z-index: 100000;
-    padding: 24px;
-    overflow-y: auto;
-    transform: translateX(100%);
-    visibility: hidden;
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.4s;
-}
-
-.mobile-drawer.active {
-    transform: translateX(0);
-    visibility: visible;
-}
-
-/* Línea superior brillante del drawer */
-.mobile-drawer::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(to right, transparent, #22d3ee, transparent);
-    opacity: 0.9;
-}
-
-/* Header del drawer con logo y botón cerrar */
-.drawer-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 20px;
-    border-bottom: 1px solid rgba(6, 182, 212, 0.2);
-    margin-bottom: 24px;
-}
-
-.drawer-logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.drawer-logo img {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 1px solid rgba(6, 182, 212, 0.5);
-    object-fit: cover;
-}
-
-.drawer-logo-text {
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-}
-
-.drawer-logo-text .bell {
-    color: #ffffff;
-}
-
-.drawer-logo-text .ai {
-    color: #22d3ee;
-}
-
-.drawer-close-btn {
-    width: 36px;
-    height: 36px;
-    background: rgba(239, 68, 68, 0.1);
-    border: 1px solid rgba(239, 68, 68, 0.3);
-    border-radius: 10px;
-    color: #ef4444;
-    font-size: 18px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
-}
-
-.drawer-close-btn:hover {
-    background: rgba(239, 68, 68, 0.2);
-    border-color: #ef4444;
-    transform: scale(1.05);
-}
-
-/* Lista de navegación */
-.drawer-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin-bottom: 24px;
-}
-
-.drawer-nav a {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 16px;
-    color: #cbd5e1;
-    font-size: 15px;
-    font-weight: 500;
-    text-decoration: none;
-    border-radius: 12px;
-    transition: all 0.3s ease;
-    min-height: 48px;
-}
-
-.drawer-nav a:hover,
-.drawer-nav a:focus {
-    background: rgba(6, 182, 212, 0.1);
-    color: #22d3ee;
-    transform: translateX(4px);
-}
-
-.drawer-nav a svg {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-    stroke: #22d3ee;
-}
-
-/* Separador */
-.drawer-divider {
-    height: 1px;
-    background: linear-gradient(to right, transparent, rgba(6, 182, 212, 0.3), transparent);
-    margin: 16px 0;
-}
-
-/* CTA grande dentro del drawer */
-.drawer-cta {
-    display: block;
-    width: 100%;
-    padding: 16px;
-    background: linear-gradient(135deg, #06b6d4, #0891b2);
-    color: #020617;
-    font-weight: 800;
-    font-size: 15px;
-    text-align: center;
-    text-decoration: none;
-    border-radius: 12px;
-    margin-bottom: 16px;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 20px rgba(6, 182, 212, 0.4);
-}
-
-.drawer-cta:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(6, 182, 212, 0.6);
-}
-
-/* Contacto en el drawer */
-.drawer-contact {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding-top: 16px;
-    border-top: 1px solid rgba(6, 182, 212, 0.2);
-}
-
-.drawer-contact a {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #94a3b8;
-    font-size: 13px;
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.drawer-contact a:hover {
-    color: #22d3ee;
-}
-
-.drawer-contact a svg {
-    width: 16px;
-    height: 16px;
-    stroke: #22d3ee;
-    flex-shrink: 0;
-}
-
-/* Mostrar botón hamburguesa SOLO en móvil */
-@media (max-width: 767px) {
-    .menu-toggle-btn {
-        display: flex;
-    }
-}
-
-/* Ocultar drawer y overlay en desktop */
-@media (min-width: 768px) {
-    .menu-toggle-btn,
-    .menu-overlay,
-    .mobile-drawer {
-        display: none !important;
-    }
-}
-
-/* Scrollbar del drawer */
-.mobile-drawer::-webkit-scrollbar {
-    width: 4px;
-}
-
-.mobile-drawer::-webkit-scrollbar-track {
-    background: #05070B;
-}
-
-.mobile-drawer::-webkit-scrollbar-thumb {
-    background: #06b6d4;
-    border-radius: 2px;
-}
-
-/* ============================================
-   🌐 SELECTOR DE IDIOMA EN DRAWER (móvil)
-   ============================================ */
-.drawer-language {
-    margin-bottom: 16px;
-}
-
-.drawer-lang-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px 16px;
-    background: rgba(6, 182, 212, 0.1);
-    border: 1px solid rgba(6, 182, 212, 0.3);
-    border-radius: 8px;
-    color: #cbd5e1;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.3s ease;
-}
-
-.drawer-lang-btn:hover,
-.drawer-lang-btn.active {
-    background: rgba(6, 182, 212, 0.2);
-    border-color: #22d3ee;
-    color: #22d3ee;
 }
