@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Términos y Condiciones | bellAI{% endblock %}
+{% block title %}{{ t.terms_title }} | bellAI{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="/static/css/blog.css?v=8">
@@ -11,65 +11,63 @@
 
 <nav class="max-w-5xl mx-auto px-4 pt-8 relative z-10" aria-label="Ruta de navegación">
     <ol class="flex items-center justify-center gap-2 text-xs text-slate-400 flex-wrap">
-        <li><a href="/" class="hover:text-cyan-400 transition-colors">Inicio</a></li>
+        <li><a href="{% if lang == 'en' %}/en{% endif %}/" class="hover:text-cyan-400 transition-colors">{{ t.nav_home }}</a></li>
         <li><span class="text-slate-600">/</span></li>
-        <li class="text-cyan-400 font-semibold">Términos y Condiciones</li>
+        <li class="text-cyan-400 font-semibold">{{ t.terms_title }}</li>
     </ol>
 </nav>
 
 <header class="py-10 px-4 max-w-4xl mx-auto text-center relative z-10" data-aos="fade-up">
     <p class="eyebrow">BELLAI · LEGAL</p>
     <div class="flex flex-wrap justify-center gap-2 mb-6">
-        <span class="text-xs bg-cyan-950 text-cyan-300 px-3 py-1.5 rounded-full font-bold border border-cyan-500/30">Términos</span>
-        <span class="text-xs bg-cyan-950 text-cyan-300 px-3 py-1.5 rounded-full font-bold border border-cyan-500/30">Condiciones</span>
+        <span class="text-xs bg-cyan-950 text-cyan-300 px-3 py-1.5 rounded-full font-bold border border-cyan-500/30">{{ t.terms_title }}</span>
         <span class="text-xs bg-cyan-950 text-cyan-300 px-3 py-1.5 rounded-full font-bold border border-cyan-500/30">Legal</span>
+        <span class="text-xs bg-cyan-950 text-cyan-300 px-3 py-1.5 rounded-full font-bold border border-cyan-500/30">Colombia</span>
     </div>
     <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-4">
-        Términos y <span class="text-cyan-400">Condiciones</span>
+        {{ t.terms_title }}
     </h1>
     <div class="flex items-center justify-center gap-3 text-xs text-slate-400 border-t border-slate-800 pt-5 flex-wrap">
         <span class="text-white font-semibold">bellAI Legal</span>
         <span class="text-slate-600">/</span>
-        <time datetime="2026-12">Diciembre 2026</time>
+        <time datetime="2026-12">{{ t.terms_updated }}</time>
     </div>
 </header>
 
 <article class="px-4 max-w-2xl mx-auto pb-16 relative z-10" data-aos="fade-up">
     <div class="article-shell">
         <div class="prose-bellai text-center">
-            <p class="text-base text-slate-300 leading-relaxed mb-6">
-                Al acceder y utilizar el sitio web <strong class="text-white">bellaico.com</strong> y los servicios de bellAI, usted acepta estar sujeto a los siguientes términos y condiciones de uso.
-            </p>
+            <p class="text-base text-slate-300 leading-relaxed mb-6">{{ t.terms_intro | safe }}</p>
 
-            <h2 class="text-center">01. Descripción del Servicio</h2>
-            <p>bellAI proporciona servicios de consultoría en inteligencia artificial, automatización de procesos, diseño web de alta conversión y sistemas RAG.</p>
+            <h2 class="text-center">{{ t.terms_s1_title }}</h2>
+            <p>{{ t.terms_s1_body }}</p>
 
-            <h2 class="text-center">02. Propiedad Intelectual</h2>
-            <p>Todo el contenido del sitio web es propiedad de bellAI y está protegido por las leyes de propiedad intelectual de Colombia.</p>
+            <h2 class="text-center">{{ t.terms_s2_title }}</h2>
+            <p>{{ t.terms_s2_body }}</p>
 
-            <h2 class="text-center">03. Uso de la Información</h2>
-            <p>La información publicada tiene fines informativos. No constituye asesoría legal, financiera o técnica vinculante.</p>
+            <h2 class="text-center">{{ t.terms_s3_title }}</h2>
+            <p>{{ t.terms_s3_body }}</p>
 
-            <h2 class="text-center">04. Limitación de Responsabilidad</h2>
-            <p>bellAI no será responsable de daños que resulten del uso de nuestro sitio web o servicios.</p>
+            <h2 class="text-center">{{ t.terms_s4_title }}</h2>
+            <p>{{ t.terms_s4_body }}</p>
 
-            <h2 class="text-center">05. Confidencialidad</h2>
-            <p>Toda la información compartida se maneja bajo estrictos acuerdos de confidencialidad.</p>
+            <h2 class="text-center">{{ t.terms_s5_title }}</h2>
+            <p>{{ t.terms_s5_body }}</p>
 
-            <h2 class="text-center">06. Ley Aplicable</h2>
-            <p>Estos términos se rigen por las leyes de la República de Colombia. Cualquier disputa se resolverá en Cali, Valle del Cauca.</p>
+            <h2 class="text-center">{{ t.terms_s6_title }}</h2>
+            <p>{{ t.terms_s6_body }}</p>
 
-            <h2 class="text-center">07. Modificaciones</h2>
-            <p>bellAI se reserva el derecho de modificar estos términos en cualquier momento.</p>
+            <h2 class="text-center">{{ t.terms_s7_title }}</h2>
+            <p>{{ t.terms_s7_body }}</p>
 
             <div class="bg-gradient-to-b from-[#0D111A] to-[#05070B] border-2 border-cyan-500/50 p-8 rounded-3xl text-center relative overflow-hidden shadow-[0_0_35px_rgba(6,182,212,0.15)] mt-12">
                 <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90"></div>
-                <h3 class="text-xl md:text-2xl font-extrabold text-white mb-3">¿Necesitas aclarar algún término?</h3>
-                <p class="text-xs text-slate-300 mb-6 max-w-md mx-auto">Estamos disponibles para resolver tus dudas.</p>
-                <a href="https://api.whatsapp.com/send?phone=573174827958" target="_blank" rel="noopener noreferrer" class="btn-agendar-shimmer text-[#020617]">Contáctanos por WhatsApp</a>
+                <h3 class="text-xl md:text-2xl font-extrabold text-white mb-3">{{ t.terms_cta_title }}</h3>
+                <p class="text-xs text-slate-300 mb-6 max-w-md mx-auto">{{ t.terms_cta_desc }}</p>
+                <a href="https://api.whatsapp.com/send?phone=573174827958" target="_blank" rel="noopener noreferrer" class="btn-agendar-shimmer text-[#020617]">{{ t.terms_cta_btn }}</a>
             </div>
 
-            <p class="text-xs text-slate-500 mt-12 pt-8 border-t border-slate-800">Última actualización: Diciembre 2026</p>
+            <p class="text-xs text-slate-500 mt-12 pt-8 border-t border-slate-800">{{ t.terms_updated }}</p>
         </div>
     </div>
 </article>
