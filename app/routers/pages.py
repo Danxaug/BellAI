@@ -38,9 +38,8 @@ def prepare_post_for_display(post: dict, lang: str) -> dict:
 
 def render_blog_index(request: Request, lang: str = "es"):
     posts = load_posts()
-    # FIX: Usar prepare_post_for_display en lugar de mutar
     posts_display = [prepare_post_for_display(p, lang) for p in posts]
-    
+
     return templates.TemplateResponse(
         "blog/index.html",
         {
@@ -55,16 +54,14 @@ def render_blog_index(request: Request, lang: str = "es"):
 def render_blog_post(request: Request, slug: str, lang: str = "es"):
     posts = load_posts()
     post = next((p for p in posts if p["slug"] == slug), None)
-    
+
     if not post:
         raise HTTPException(status_code=404, detail="Artículo no encontrado")
-    
-    # FIX: Usar prepare_post_for_display
+
     display_post = prepare_post_for_display(post, lang)
-    
-    # Artículos relacionados (también traducidos)
+
     related = [prepare_post_for_display(p, lang) for p in posts if p["slug"] != slug][:2]
-    
+
     return templates.TemplateResponse(
         "blog/post.html",
         {
@@ -128,32 +125,49 @@ async def blog_post_en(request: Request, slug: str):
 # ============================================
 # OTRAS RUTAS
 # ============================================
+# FIX CRÍTICO: Las rutas ES de privacidad y términos ahora pasan 'lang' y 't'
+# (antes solo pasaban 'request', lo que causaba 't' is undefined en base.html)
 @router.get("/privacidad", response_class=HTMLResponse)
 @limiter.limit("30/minute")
 async def privacy(request: Request):
-    return templates.TemplateResponse("privacy.html", {"request": request})
+    return templates.TemplateResponse("privacy.html", {
+        "request": request,
+        "lang": "es",
+        "t": TRANSLATIONS["es"]
+    })
 
 
 @router.get("/terminos", response_class=HTMLResponse)
 @limiter.limit("30/minute")
 async def terms(request: Request):
-    # FIX: Ruta que faltaba (el footer enlaza a /terminos)
-    return templates.TemplateResponse("terms.html", {"request": request})
+    return templates.TemplateResponse("terms.html", {
+        "request": request,
+        "lang": "es",
+        "t": TRANSLATIONS["es"]
+    })
 
 
 @router.get("/en/privacidad", response_class=HTMLResponse)
 @limiter.limit("30/minute")
 async def privacy_en(request: Request):
-    return templates.TemplateResponse("privacy.html", {"request": request, "lang": "en", "t": TRANSLATIONS["en"]})
+    return templates.TemplateResponse("privacy.html", {
+        "request": request,
+        "lang": "en",
+        "t": TRANSLATIONS["en"]
+    })
 
 
 @router.get("/en/terminos", response_class=HTMLResponse)
 @limiter.limit("30/minute")
 async def terms_en(request: Request):
-    return templates.TemplateResponse("terms.html", {"request": request, "lang": "en", "t": TRANSLATIONS["en"]})
+    return templates.TemplateResponse("terms.html", {
+        "request": request,
+        "lang": "en",
+        "t": TRANSLATIONS["en"]
+    })
 
 
-@router.get("/sitemap.xml", response_class=HTMLResponse)
+@router.get("/sitemap.xml")
 async def sitemap(request: Request):
     sitemap_path = Path("static/sitemap.xml")
     if sitemap_path.exists():
@@ -163,7 +177,7 @@ async def sitemap(request: Request):
     raise HTTPException(status_code=404, detail="Sitemap no encontrado")
 
 
-@router.get("/robots.txt", response_class=HTMLResponse)
+@router.get("/robots.txt")
 async def robots(request: Request):
     robots_content = """User-agent: *
 Allow: /
