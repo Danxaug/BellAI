@@ -130,6 +130,7 @@ TRANSLATIONS = {
         "chat_send": "Enviar",
         "chat_placeholder": "Escribe tu mensaje...",
         
+        "blog_eyebrow": "BELLAI · INSIGHTS",
         "blog_title": "Blog bellAI",
         "blog_subtitle": "Artículos sobre inteligencia artificial empresarial, automatización de procesos y diseño web profesional.",
         "blog_read_time": "min de lectura",
@@ -139,22 +140,68 @@ TRANSLATIONS = {
         "blog_cta_btn": "Agendar Diagnóstico Gratuito",
         "blog_related": "Sigue leyendo",
         "blog_no_articles": "Próximamente publicaremos artículos interesantes.",
-        "blog_back_to_list": "← Volver al blog",
+        "blog_back_to_list": "← Volver al Blog",
         "blog_published_on": "Publicado el",
         "blog_updated_on": "Actualizado el",
         "blog_author": "Por",
         "blog_reading_time": "min de lectura",
         "blog_share": "Compartir",
         "blog_related_articles": "Artículos relacionados",
-        "blog_eyebrow": "BELLAI · INSIGHTS",
         
         "footer_desc": "Soluciones de Automatización Cognitiva. Cali, Colombia.",
         "footer_legal": "Legal",
         "footer_privacy": "Política de Privacidad",
         "footer_terms": "Términos",
         "footer_contact": "Contacto",
-        "footer_rights": "© 2026 bellAI — Todos los derechos reservados."
+        "footer_rights": "© 2026 bellAI — Todos los derechos reservados.",
+
+        # ============================================
+        # PÁGINAS LEGALES — Privacidad (ES)
+        # ============================================
+        "privacy_title": "Política de Privacidad",
+        "privacy_intro": "En <strong class='text-white'>bellAI</strong>, nos comprometemos a proteger la privacidad y seguridad de sus datos personales, en estricto cumplimiento con la <strong class='text-cyan-400'>Ley Estatutaria 1581 de 2012</strong> y el Decreto 1377 de 2013 de Colombia.",
+        "privacy_s1_title": "01. Responsable del Tratamiento",
+        "privacy_s1_body": "bellAI, con domicilio en Cali, Colombia, es responsable del tratamiento de los datos personales recolectados a través de bellaico.com.",
+        "privacy_s2_title": "02. Datos Recolectados",
+        "privacy_s2_body": "Recolectamos datos de identificación y contacto únicamente cuando usted los proporciona voluntariamente a través de nuestros formularios.",
+        "privacy_s3_title": "03. Finalidad del Tratamiento",
+        "privacy_s3_body": "Los datos serán utilizados exclusivamente para responder solicitudes, enviar información comercial (previa autorización) y cumplir obligaciones legales.",
+        "privacy_s4_title": "04. Derechos del Titular (Hábeas Data)",
+        "privacy_s4_body": "Usted tiene derecho a conocer, actualizar, rectificar y suprimir sus datos personales. Puede ejercer estos derechos escribiendo a contacto@bellaico.com.",
+        "privacy_s5_title": "05. Seguridad de la Información",
+        "privacy_s5_body": "Implementamos medidas técnicas y administrativas para proteger sus datos. Sus datos nunca se utilizan para entrenar modelos de IA públicos.",
+        "privacy_s6_title": "06. Transferencia Internacional",
+        "privacy_s6_body": "En caso de transferencia fuera de Colombia, garantizamos el cumplimiento de la Ley 1581 de 2012 con contratos de transmisión de datos.",
+        "privacy_cta_title": "¿Tienes dudas sobre tu privacidad?",
+        "privacy_cta_desc": "Nuestro equipo está disponible para responder tus preguntas.",
+        "privacy_cta_btn": "Contáctanos por WhatsApp",
+        "privacy_updated": "Última actualización: Diciembre 2026",
+
+        # ============================================
+        # PÁGINAS LEGALES — Términos (ES)
+        # ============================================
+        "terms_title": "Términos y Condiciones",
+        "terms_intro": "Al acceder y utilizar el sitio web <strong class='text-white'>bellaico.com</strong> y los servicios de bellAI, usted acepta estar sujeto a los siguientes términos y condiciones de uso.",
+        "terms_s1_title": "01. Descripción del Servicio",
+        "terms_s1_body": "bellAI proporciona servicios de consultoría en inteligencia artificial, automatización de procesos, diseño web de alta conversión y sistemas RAG.",
+        "terms_s2_title": "02. Propiedad Intelectual",
+        "terms_s2_body": "Todo el contenido del sitio web es propiedad de bellAI y está protegido por las leyes de propiedad intelectual de Colombia.",
+        "terms_s3_title": "03. Uso de la Información",
+        "terms_s3_body": "La información publicada tiene fines informativos. No constituye asesoría legal, financiera o técnica vinculante.",
+        "terms_s4_title": "04. Limitación de Responsabilidad",
+        "terms_s4_body": "bellAI no será responsable de daños que resulten del uso de nuestro sitio web o servicios.",
+        "terms_s5_title": "05. Confidencialidad",
+        "terms_s5_body": "Toda la información compartida se maneja bajo estrictos acuerdos de confidencialidad.",
+        "terms_s6_title": "06. Ley Aplicable",
+        "terms_s6_body": "Estos términos se rigen por las leyes de la República de Colombia. Cualquier disputa se resolverá en Cali, Valle del Cauca.",
+        "terms_s7_title": "07. Modificaciones",
+        "terms_s7_body": "bellAI se reserva el derecho de modificar estos términos en cualquier momento.",
+        "terms_cta_title": "¿Necesitas aclarar algún término?",
+        "terms_cta_desc": "Estamos disponibles para resolver tus dudas.",
+        "terms_cta_btn": "Contáctanos por WhatsApp",
+        "terms_updated": "Última actualización: Diciembre 2026",
     },
+
     "en": {
         "nav_home": "Home",
         "nav_services": "Services",
@@ -249,7 +296,7 @@ TRANSLATIONS = {
         "calc_ticket": "Average ticket (COP):",
         "calc_result_desc": "Recoverable sales with BellAI Flow (25% industry):",
         "calc_currency": "COP / month",
-        "calc_disclaimer": "* Commercial estimate based on average recovery rates from instant response. We will validate the real metrics of your operation during the free diagnostic.",
+        "calc_disclaimer": "* Commercial estimate based on average recovery rates from instant response. We will validate the real metrics of your operation during the free diagnosis.",
         
         "faq_subtitle": "Frequently Asked Questions",
         "faq_title": "Doubts? We solve them.",
@@ -259,7 +306,7 @@ TRANSLATIONS = {
         "faq_a2": "Absolutely. We work under strict privacy protocols, data isolation, and compliance with Colombia's Law 1581 of 2012. Your information is never used to train public models; it remains in private environments under your control.",
         "faq_q3": "How long does it take to see results and implement a solution?",
         "faq_a3": "Thanks to our modular architecture, a high-conversion web platform or automated commercial funnel is deployed in 2 to 3 weeks. RAG systems and custom analytical engines are structured in fast phases with functional deliverables from the first weeks.",
-        "faq_q4": "What exactly does the Free Diagnostic include?",
+        "faq_q4": "What exactly does the Free Diagnosis include?",
         "faq_a4": "It's a 20-minute executive session where we audit your current web presence, identify where your prospects are leaking or where there are documental bottlenecks, and deliver a clear roadmap with the recommended architecture (no purchase commitment).",
         
         "form_title": "Request Free Diagnostic",
@@ -275,7 +322,7 @@ TRANSLATIONS = {
         "form_opt_1": "BellAI Flow (Sales & AI WhatsApp)",
         "form_opt_2": "BellAI Core (RAG & PDFs)",
         "form_opt_3": "BellAI Guard (Enterprise Data)",
-        "form_consent": "I accept the <a href='/privacidad' class='text-cyan-400 underline'>privacy policy</a> and the processing of my data (Law 1581 of 2012).",
+        "form_consent": "I accept the <a href='/en/privacidad' class='text-cyan-400 underline'>privacy policy</a> and the processing of my data.",
         "form_btn": "Request Diagnostic via WhatsApp",
         
         "chat_title": "AI Advisor — bellAI",
@@ -284,12 +331,13 @@ TRANSLATIONS = {
         "chat_send": "Send",
         "chat_placeholder": "Type your message...",
         
+        "blog_eyebrow": "BELLAI · INSIGHTS",
         "blog_title": "bellAI Blog",
         "blog_subtitle": "Articles about enterprise AI, process automation, and professional web design.",
         "blog_read_time": "min read",
         "blog_empty": "We will be publishing interesting articles soon.",
         "blog_cta_title": "Ready to apply this to your business?",
-        "blog_cta_desc": "Book a free diagnostic with bellAI in Cali and discover how much you can automate.",
+        "blog_cta_desc": "Book a free diagnostic with bellAI and discover how much you can automate.",
         "blog_cta_btn": "Book Free Diagnostic",
         "blog_related": "Keep reading",
         "blog_no_articles": "We will be publishing interesting articles soon.",
@@ -300,13 +348,58 @@ TRANSLATIONS = {
         "blog_reading_time": "min read",
         "blog_share": "Share",
         "blog_related_articles": "Related articles",
-        "blog_eyebrow": "BELLAI · INSIGHTS",
         
         "footer_desc": "Cognitive Automation Solutions. Cali, Colombia.",
         "footer_legal": "Legal",
         "footer_privacy": "Privacy Policy",
         "footer_terms": "Terms",
         "footer_contact": "Contact",
-        "footer_rights": "© 2026 bellAI — All rights reserved."
+        "footer_rights": "© 2026 bellAI — All rights reserved.",
+
+        # ============================================
+        # LEGAL PAGES — Privacy (EN)
+        # ============================================
+        "privacy_title": "Privacy Policy",
+        "privacy_intro": "At <strong class='text-white'>bellAI</strong>, we are committed to protecting the privacy and security of your personal data, in strict compliance with Colombia's <strong class='text-cyan-400'>Statutory Law 1581 of 2012</strong> and Decree 1377 of 2013.",
+        "privacy_s1_title": "01. Data Controller",
+        "privacy_s1_body": "bellAI, based in Cali, Colombia, is responsible for processing personal data collected through bellaico.com.",
+        "privacy_s2_title": "02. Data Collected",
+        "privacy_s2_body": "We collect identification and contact data only when you voluntarily provide it through our forms.",
+        "privacy_s3_title": "03. Purpose of Processing",
+        "privacy_s3_body": "Data will be used exclusively to respond to requests, send commercial information (with prior authorization), and comply with legal obligations.",
+        "privacy_s4_title": "04. Data Subject Rights",
+        "privacy_s4_body": "You have the right to access, update, rectify, and delete your personal data. You can exercise these rights by writing to contacto@bellaico.com.",
+        "privacy_s5_title": "05. Information Security",
+        "privacy_s5_body": "We implement technical and administrative measures to protect your data. Your data is never used to train public AI models.",
+        "privacy_s6_title": "06. International Transfers",
+        "privacy_s6_body": "In the event of transfers outside Colombia, we guarantee compliance with Law 1581 of 2012 through data transmission contracts.",
+        "privacy_cta_title": "Questions about your privacy?",
+        "privacy_cta_desc": "Our team is available to answer your questions.",
+        "privacy_cta_btn": "Contact us on WhatsApp",
+        "privacy_updated": "Last updated: December 2026",
+
+        # ============================================
+        # LEGAL PAGES — Terms (EN)
+        # ============================================
+        "terms_title": "Terms and Conditions",
+        "terms_intro": "By accessing and using <strong class='text-white'>bellaico.com</strong> and bellAI services, you agree to be bound by the following terms and conditions of use.",
+        "terms_s1_title": "01. Service Description",
+        "terms_s1_body": "bellAI provides consulting services in artificial intelligence, process automation, high-conversion web design, and RAG systems.",
+        "terms_s2_title": "02. Intellectual Property",
+        "terms_s2_body": "All website content is the property of bellAI and is protected by Colombian intellectual property laws.",
+        "terms_s3_title": "03. Use of Information",
+        "terms_s3_body": "Published information is for informational purposes only. It does not constitute binding legal, financial, or technical advice.",
+        "terms_s4_title": "04. Limitation of Liability",
+        "terms_s4_body": "bellAI shall not be liable for damages resulting from the use of our website or services.",
+        "terms_s5_title": "05. Confidentiality",
+        "terms_s5_body": "All shared information is handled under strict confidentiality agreements.",
+        "terms_s6_title": "06. Applicable Law",
+        "terms_s6_body": "These terms are governed by the laws of the Republic of Colombia. Any dispute shall be resolved in Cali, Valle del Cauca.",
+        "terms_s7_title": "07. Modifications",
+        "terms_s7_body": "bellAI reserves the right to modify these terms at any time.",
+        "terms_cta_title": "Need to clarify any term?",
+        "terms_cta_desc": "We are available to resolve your doubts.",
+        "terms_cta_btn": "Contact us on WhatsApp",
+        "terms_updated": "Last updated: December 2026",
     }
 }
