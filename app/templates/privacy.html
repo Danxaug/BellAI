@@ -1,38 +1,98 @@
 {% extends "base.html" %}
 
-{% block title %}Política de Privacidad | bellAI{% endblock %}
+{% block title %}Política de Privacidad | bellAI - Cumplimiento Ley 1581 Colombia{% endblock %}
+{% block meta_desc %}Política de privacidad de bellAI. Cumplimiento estricto de la Ley 1581 de 2012 y Decreto 1377 de 2013. Protección de datos personales en Colombia.{% endblock %}
+{% block canonical %}https://bellaico.com/privacidad{% endblock %}
+
+{% block og_title %}Política de Privacidad | bellAI{% endblock %}
+{% block og_desc %}Cumplimiento de la Ley 1581 de 2012. Protección de datos personales en bellAI.{% endblock %}
+{% block og_url %}https://bellaico.com/privacidad{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/blog.css?v=8">
+{% endblock %}
+
+{% block extra_schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "PrivacyPolicy",
+  "name": "Política de Privacidad de bellAI",
+  "url": "https://bellaico.com/privacidad",
+  "dateModified": "2026-12-07",
+  "publisher": {
+    "@type": "Organization",
+    "name": "bellAI",
+    "url": "https://bellaico.com"
+  }
+}
+</script>
+{% endblock %}
 
 {% block content %}
-<section class="py-20 px-4 max-w-4xl mx-auto">
-    <h1 class="text-3xl md:text-4xl font-extrabold text-white mb-8">Política de Privacidad</h1>
-    
-    <div class="text-slate-300 space-y-6 text-sm md:text-base leading-relaxed">
-        <p>En <strong class="text-white">bellAI</strong>, nos comprometemos a proteger la privacidad y seguridad de sus datos personales, en estricto cumplimiento con la <strong class="text-cyan-400">Ley Estatutaria 1581 de 2012</strong> y el Decreto 1377 de 2013 de Colombia.</p>
-        
-        <h2 class="text-xl font-bold text-cyan-400 mt-8">1. Responsable del Tratamiento</h2>
-        <p>bellAI, con domicilio en Cali, Colombia, es responsable del tratamiento de los datos personales recolectados a través de nuestro sitio web bellaico.com.</p>
-        
-        <h2 class="text-xl font-bold text-cyan-400 mt-8">2. Datos Recolectados</h2>
-        <p>Recolectamos datos de identificación y contacto (nombre, correo electrónico, número de WhatsApp, empresa) únicamente cuando usted los proporciona voluntariamente a través de nuestros formularios de contacto, diagnóstico o agendamiento.</p>
-        
-        <h2 class="text-xl font-bold text-cyan-400 mt-8">3. Finalidad del Tratamiento</h2>
-        <p>Los datos serán utilizados exclusivamente para:</p>
-        <ul class="list-disc pl-6 space-y-2">
-            <li>Responder a sus solicitudes y agendar diagnósticos técnicos.</li>
-            <li>Enviar información comercial relevante sobre nuestros servicios de IA y automatización (previa autorización expresa).</li>
-            <li>Cumplir con obligaciones legales y regulatorias vigentes en Colombia.</li>
-        </ul>
-        
-        <h2 class="text-xl font-bold text-cyan-400 mt-8">4. Derechos del Titular (Hábeas Data)</h2>
-        <p>Usted tiene derecho a conocer, actualizar, rectificar y suprimir sus datos personales, así como a revocar la autorización otorgada en cualquier momento. Puede ejercer estos derechos escribiendo a <a href="mailto:contacto@bellaico.com" class="text-cyan-400 underline">contacto@bellaico.com</a>.</p>
-        
-        <h2 class="text-xl font-bold text-cyan-400 mt-8">5. Seguridad de la Información</h2>
-        <p>Implementamos medidas técnicas, humanas y administrativas (incluyendo arquitecturas RAG privadas y cifrado) para proteger sus datos contra acceso no autorizado, pérdida o alteración. Sus datos nunca se utilizan para entrenar modelos de IA públicos.</p>
-        
-        <h2 class="text-xl font-bold text-cyan-400 mt-8">6. Transferencia Internacional de Datos</h2>
-        <p>En caso de que sus datos sean transferidos fuera de Colombia, garantizamos que se cumplirán los requisitos establecidos en la Ley 1581 de 2012, incluyendo la firma de contratos de transmisión de datos personales con los proveedores tecnológicos.</p>
-        
-        <p class="mt-12 text-xs text-slate-500 border-t border-slate-800 pt-4">Última actualización: Diciembre 2026</p>
+<canvas id="constellation-canvas" class="constellation-bg"></canvas>
+
+<nav class="max-w-5xl mx-auto px-4 pt-8 relative z-10" aria-label="Ruta de navegación">
+    <ol class="flex items-center justify-center gap-2 text-xs text-slate-400 flex-wrap">
+        <li><a href="/" class="hover:text-cyan-400 transition-colors">Inicio</a></li>
+        <li><span class="text-slate-600">/</span></li>
+        <li class="text-cyan-400 font-semibold">Política de Privacidad</li>
+    </ol>
+</nav>
+
+<header class="py-10 px-4 max-w-4xl mx-auto text-center relative z-10" data-aos="fade-up">
+    <p class="eyebrow">BELLAI · LEGAL</p>
+    <div class="flex flex-wrap justify-center gap-2 mb-6">
+        <span class="text-xs bg-cyan-950 text-cyan-300 px-3 py-1.5 rounded-full font-bold border border-cyan-500/30">Privacidad</span>
+        <span class="text-xs bg-cyan-950 text-cyan-300 px-3 py-1.5 rounded-full font-bold border border-cyan-500/30">Ley 1581</span>
+        <span class="text-xs bg-cyan-950 text-cyan-300 px-3 py-1.5 rounded-full font-bold border border-cyan-500/30">Hábeas Data</span>
     </div>
-</section>
+    <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-4">
+        Política de <span class="text-cyan-400">Privacidad</span>
+    </h1>
+    <div class="flex items-center justify-center gap-3 text-xs text-slate-400 border-t border-slate-800 pt-5 flex-wrap">
+        <span class="text-white font-semibold">bellAI Legal</span>
+        <span class="text-slate-600">/</span>
+        <time datetime="2026-12">Diciembre 2026</time>
+    </div>
+</header>
+
+<article class="px-4 max-w-3xl mx-auto pb-16 relative z-10" data-aos="fade-up">
+    <div class="article-shell">
+        <div class="prose-bellai text-center">
+            <p class="text-base text-slate-300 leading-relaxed mb-6">
+                En <strong class="text-white">bellAI</strong>, nos comprometemos a proteger la privacidad y seguridad de sus datos personales, en estricto cumplimiento con la <strong class="text-cyan-400">Ley Estatutaria 1581 de 2012</strong> y el Decreto 1377 de 2013 de Colombia.
+            </p>
+
+            <h2 class="text-center">01. Responsable del Tratamiento</h2>
+            <p>bellAI, con domicilio en Cali, Colombia, es responsable del tratamiento de los datos personales recolectados a través de bellaico.com.</p>
+
+            <h2 class="text-center">02. Datos Recolectados</h2>
+            <p>Recolectamos datos de identificación y contacto únicamente cuando usted los proporciona voluntariamente a través de nuestros formularios.</p>
+
+            <h2 class="text-center">03. Finalidad del Tratamiento</h2>
+            <p>Los datos serán utilizados exclusivamente para responder solicitudes, enviar información comercial (previa autorización) y cumplir obligaciones legales.</p>
+
+            <h2 class="text-center">04. Derechos del Titular (Hábeas Data)</h2>
+            <p>Usted tiene derecho a conocer, actualizar, rectificar y suprimir sus datos personales. Puede ejercer estos derechos escribiendo a <a href="mailto:contacto@bellaico.com" class="text-cyan-400 underline">contacto@bellaico.com</a>.</p>
+
+            <h2 class="text-center">05. Seguridad de la Información</h2>
+            <p>Implementamos medidas técnicas y administrativas para proteger sus datos. Sus datos nunca se utilizan para entrenar modelos de IA públicos.</p>
+
+            <h2 class="text-center">06. Transferencia Internacional</h2>
+            <p>En caso de transferencia fuera de Colombia, garantizamos el cumplimiento de la Ley 1581 de 2012 con contratos de transmisión de datos.</p>
+
+            <div class="bg-gradient-to-b from-[#0D111A] to-[#05070B] border-2 border-cyan-500/50 p-8 rounded-3xl text-center relative overflow-hidden shadow-[0_0_35px_rgba(6,182,212,0.15)] mt-12">
+                <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-90"></div>
+                <h3 class="text-xl md:text-2xl font-extrabold text-white mb-3">¿Tienes dudas sobre tu privacidad?</h3>
+                <p class="text-xs text-slate-300 mb-6 max-w-md mx-auto">Nuestro equipo está disponible para responder tus preguntas.</p>
+                <a href="https://api.whatsapp.com/send?phone=573174827958" target="_blank" rel="noopener noreferrer" class="btn-agendar-shimmer">Contáctanos por WhatsApp</a>
+            </div>
+
+            <p class="text-xs text-slate-500 mt-12 pt-8 border-t border-slate-800">Última actualización: Diciembre 2026</p>
+        </div>
+    </div>
+</article>
+
+<script src="/static/js/constellation.js?v=1" defer></script>
 {% endblock %}
