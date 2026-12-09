@@ -161,16 +161,10 @@
         <h1 class="text-3xl md:text-5xl font-extrabold leading-tight text-white mb-6">
             {{ t.hero_title_1 }} <span class="text-cyan-400">{{ t.hero_title_2 }}</span>
         </h1>
-        <!-- ✅ CAMBIO 1: Subtítulo nuevo (sin WhatsApp, con SEO/GEO) -->
         <p class="text-slate-300 text-sm md:text-base mb-8 leading-relaxed">
-            {% if lang == 'en' %}
-            We install sales machines that qualify clients 24/7 with intelligent conversational agents and audit documents with mathematical precision. Leaders in web development, RAG systems, SEO and GEO in Colombia.
-            {% else %}
-            Instalamos máquinas de ventas que califican clientes 24/7 con agentes conversacionales inteligentes y auditan documentos con precisión matemática. Líderes en desarrollo web, sistemas RAG, SEO y GEO en Colombia.
-            {% endif %}
+            {{ t.hero_desc }}
         </p>
         <div class="flex flex-col sm:flex-row gap-4">
-            <!-- ✅ CAMBIO 3: Flecha eliminada del botón CTA 1 -->
             <a href="#contacto" class="btn-shimmer inline-flex items-center justify-center gap-2 bg-cyan-500 text-slate-950 font-bold px-6 py-3.5 rounded-xl text-sm hover:bg-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-300 transition-colors duration-300 whitespace-nowrap">
                 {{ t.hero_cta_1 }}
             </a>
@@ -327,7 +321,6 @@
         
         <div class="text-center mt-12" data-aos="fade-up">
             <p class="text-sm text-slate-300 mb-6">{{ t.pain_cta_text }} <span class="text-cyan-400 font-bold">{{ t.pain_cta_highlight }}</span>{{ t.pain_cta_end }}</p>
-            <!-- ✅ CAMBIO 3: Flecha eliminada del botón de sección dolor -->
             <a href="#servicios" class="btn-solucion bg-cyan-500 text-slate-950 font-bold px-8 py-3 rounded-xl text-sm hover:bg-cyan-400 transition-all duration-300 hover:scale-105">
                 <span>{{ t.pain_cta_btn }}</span>
             </a>
@@ -863,7 +856,6 @@
                     {{ t.form_consent | safe }}
                 </label>
             </div>
-            <!-- ✅ CAMBIO 3: Flecha eliminada del botón del formulario -->
             <button type="submit" id="submitBtn"
                 class="btn-formulario w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold p-3.5 rounded-xl text-sm transition focus-visible:ring-2 focus-visible:ring-cyan-300 disabled:opacity-60 disabled:cursor-not-allowed">
                 <span>{{ t.form_btn }}</span>

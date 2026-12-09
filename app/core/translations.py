@@ -13,11 +13,9 @@ TRANSLATIONS = {
         "banner_text": "AGENDA ABIERTA EN EL VALLE DEL CAUCA: Solo 3 cupos disponibles este mes.",
         
         "hero_badge": "Inteligencia Artificial & Full-Stack Engineering",
-        # ✅ CAMBIO 1: Agregar "solo" al H1
         "hero_title_1": "No solo construimos páginas web. Instalamos",
         "hero_title_2": "Máquinas de Ventas.",
-        # ✅ CAMBIO 3: Subtítulo sin "WhatsApp", con SEO/GEO (consistencia con index.html)
-        "hero_desc": "Instalamos máquinas de ventas que califican clientes 24/7 con agentes conversacionales inteligentes y auditan documentos con precisión matemática. Líderes en desarrollo web, sistemas RAG, SEO y GEO en Colombia.",
+        "hero_desc": "Instalamos máquinas de ventas que califican clientes 24/7 con agentes conversacionales inteligentes y auditan documentos con precisión matemática. Líderes en desarrollo web, sistemas RAG, SEO y GEO en Cali, Colombia.",
         "hero_cta_1": "Solicitar Auditoría Gratuita",
         "hero_cta_2": "Ver Caso 190k Contratos",
         "system_status": "Estado del Sistema",
@@ -36,7 +34,6 @@ TRANSLATIONS = {
         "cases_title": "Nuestros Casos de Éxito",
         "case_1_tag": "Data & Enterprise",
         "case_1_title": "Habla con los Contratos",
-        # ⚠️ MANTENER DuckDB aquí: es la verdad técnica del caso de éxito
         "case_1_desc": "Auditoría pública de más de 190.000 contratos del SECOP II. DuckDB + RAG semántico + cero alucinaciones.",
         "case_1_tech": "Tech: DuckDB + RAG + ChromaDB + Groq",
         "case_2_tag": "Salud & E-Commerce",
@@ -217,11 +214,9 @@ TRANSLATIONS = {
         "banner_text": "OPEN SCHEDULE IN VALLE DEL CAUCA: Only 3 spots available this month.",
         
         "hero_badge": "Artificial Intelligence & Full-Stack Engineering",
-        # ✅ CAMBIO 2: Agregar "just" al H1 en inglés
         "hero_title_1": "We don't just build websites. We install",
         "hero_title_2": "Sales Machines.",
-        # ✅ CAMBIO 3: Subtítulo sin "WhatsApp", con SEO/GEO (consistencia)
-        "hero_desc": "We install sales machines that qualify clients 24/7 with intelligent conversational agents and audit documents with mathematical precision. Leaders in web development, RAG systems, SEO and GEO in Colombia.",
+        "hero_desc": "We install sales machines that qualify clients 24/7 with intelligent conversational agents and audit documents with mathematical precision. Leaders in web development, RAG systems, SEO and GEO in Cali, Colombia.",
         "hero_cta_1": "Request Free Audit",
         "hero_cta_2": "View 190k Contracts Case",
         "system_status": "System Status",
@@ -240,7 +235,6 @@ TRANSLATIONS = {
         "cases_title": "Our Success Stories",
         "case_1_tag": "Data & Enterprise",
         "case_1_title": "Talk to Contracts",
-        # ⚠️ MANTENER DuckDB aquí: es la verdad técnica del caso de éxito
         "case_1_desc": "Public audit of over 190,000 SECOP II contracts. DuckDB + Semantic RAG + zero hallucinations.",
         "case_1_tech": "Tech: DuckDB + RAG + ChromaDB + Groq",
         "case_2_tag": "Health & E-Commerce",
