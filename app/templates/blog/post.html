@@ -61,16 +61,31 @@
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "{{ t.nav_home }}", "item": "https://bellaico.com{% if lang == 'en' %}/en{% endif %}/" },
-    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://bellaico.com{% if lang == 'en' %}/en{% endif %}/blog" },
-    { "@type": "ListItem", "position": 3, "name": "{{ post.title }}" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": {{ t.nav_home | tojson }},
+      "item": "https://bellaico.com{% if lang == 'en' %}/en{% endif %}/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://bellaico.com{% if lang == 'en' %}/en{% endif %}/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": {{ post.title | tojson }},
+      "item": "https://bellaico.com{% if lang == 'en' %}/en{% endif %}/blog/{{ post.slug }}"
+    }
   ]
 }
 </script>
 {% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="/static/css/blog.css?v=7">
+<link rel="stylesheet" href="/static/css/blog.css?v=8">
 {% endblock %}
 
 {% block content %}
@@ -90,8 +105,9 @@
 
 <header class="py-10 px-4 max-w-4xl mx-auto text-center relative z-10" data-aos="fade-up">
     <p class="eyebrow">{{ t.blog_eyebrow }}</p>
+    {% set display_tags = post.tags_en if (lang == 'en' and post.tags_en) else post.tags %}
     <div class="flex flex-wrap justify-center gap-2 mb-6">
-        {% for tag in post.tags %}
+        {% for tag in display_tags %}
         <span class="text-xs bg-cyan-950 text-cyan-300 px-3 py-1.5 rounded-full font-bold border border-cyan-500/30">{{ tag }}</span>
         {% endfor %}
     </div>
