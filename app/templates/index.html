@@ -1,5 +1,56 @@
 {% extends "base.html" %}
 
+{% block title %}BellAI | Diseño Web, IA Empresarial y Automatización en Colombia{% endblock %}
+{% block meta_desc %}BellAI diseña sitios web de alta conversión, implementa IA empresarial y automatización comercial en Cali, Bogotá, Medellín y Barranquilla. Diagnóstico gratuito.{% endblock %}
+{% block canonical %}https://bellaico.com/{% endblock %}
+
+{% block og_title %}BellAI | Diseño Web, IA Empresarial y Automatización en Colombia{% endblock %}
+{% block og_desc %}BellAI diseña sitios web de alta conversión, implementa IA empresarial y automatización comercial en Colombia. Diagnóstico gratuito.{% endblock %}
+{% block og_url %}https://bellaico.com/{% endblock %}
+
+{% block extra_schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": {{ t.faq_q1 | tojson }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ t.faq_a1 | tojson }}
+      }
+    },
+    {
+      "@type": "Question",
+      "name": {{ t.faq_q2 | tojson }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ t.faq_a2 | tojson }}
+      }
+    },
+    {
+      "@type": "Question",
+      "name": {{ t.faq_q3 | tojson }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ t.faq_a3 | tojson }}
+      }
+    },
+    {
+      "@type": "Question",
+      "name": {{ t.faq_q4 | tojson }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ t.faq_a4 | tojson }}
+      }
+    }
+  ]
+}
+</script>
+{% endblock %}
+
 {% block content %}
 
 <!-- Announcement: CARRUSEL INFINITO CON BRILLO -->
@@ -110,16 +161,18 @@
         <h1 class="text-3xl md:text-5xl font-extrabold leading-tight text-white mb-6">
             {{ t.hero_title_1 }} <span class="text-cyan-400">{{ t.hero_title_2 }}</span>
         </h1>
+        <!-- ✅ CAMBIO 1: Subtítulo nuevo (sin WhatsApp, con SEO/GEO) -->
         <p class="text-slate-300 text-sm md:text-base mb-8 leading-relaxed">
-            {{ t.hero_desc }}
+            {% if lang == 'en' %}
+            We install sales machines that qualify clients 24/7 with intelligent conversational agents and audit documents with mathematical precision. Leaders in web development, RAG systems, SEO and GEO in Colombia.
+            {% else %}
+            Instalamos máquinas de ventas que califican clientes 24/7 con agentes conversacionales inteligentes y auditan documentos con precisión matemática. Líderes en desarrollo web, sistemas RAG, SEO y GEO en Colombia.
+            {% endif %}
         </p>
         <div class="flex flex-col sm:flex-row gap-4">
+            <!-- ✅ CAMBIO 3: Flecha eliminada del botón CTA 1 -->
             <a href="#contacto" class="btn-shimmer inline-flex items-center justify-center gap-2 bg-cyan-500 text-slate-950 font-bold px-6 py-3.5 rounded-xl text-sm hover:bg-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-300 transition-colors duration-300 whitespace-nowrap">
                 {{ t.hero_cta_1 }}
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
             </a>
             <a href="#casos" class="border border-slate-700 hover:border-cyan-500 text-slate-300 font-semibold px-6 py-3.5 rounded-xl text-center text-sm transition focus-visible:ring-2 focus-visible:ring-cyan-300 whitespace-nowrap">
                 {{ t.hero_cta_2 }}
@@ -274,12 +327,9 @@
         
         <div class="text-center mt-12" data-aos="fade-up">
             <p class="text-sm text-slate-300 mb-6">{{ t.pain_cta_text }} <span class="text-cyan-400 font-bold">{{ t.pain_cta_highlight }}</span>{{ t.pain_cta_end }}</p>
+            <!-- ✅ CAMBIO 3: Flecha eliminada del botón de sección dolor -->
             <a href="#servicios" class="btn-solucion bg-cyan-500 text-slate-950 font-bold px-8 py-3 rounded-xl text-sm hover:bg-cyan-400 transition-all duration-300 hover:scale-105">
                 <span>{{ t.pain_cta_btn }}</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
             </a>
         </div>
     </div>
@@ -687,6 +737,35 @@
     </div>
 </section>
 
+<!-- Blog Preview (NUEVO: Internal Linking) -->
+<section id="blog-preview" class="py-20 px-4 max-w-6xl mx-auto">
+    <div class="text-center mb-12" data-aos="fade-up">
+        <h2 class="text-xs font-bold text-cyan-400 tracking-wider uppercase mb-2">Blog</h2>
+        <h3 class="text-2xl md:text-4xl font-extrabold text-white">Últimos artículos</h3>
+        <p class="text-sm text-slate-400 mt-2">Guías técnicas sobre IA, SEO y automatización empresarial.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+        <a href="/blog/seo-tecnico-geo-empresa" class="group block p-6 rounded-2xl bg-gradient-to-b from-[#0D111A] to-[#05070B] border-2 border-cyan-500/30 hover:border-cyan-400 transition-all duration-300 hover:-translate-y-1">
+            <span class="text-xs bg-cyan-950 text-cyan-300 px-2 py-1 rounded-full font-bold">SEO + GEO</span>
+            <h4 class="text-sm font-bold text-white mt-3 mb-2 group-hover:text-cyan-400 transition-colors">Por Qué Tu Empresa Necesita SEO Técnico Hoy</h4>
+            <p class="text-xs text-slate-400 line-clamp-2">El SEO Técnico es la ingeniería invisible que sostiene la visibilidad de tu sitio web.</p>
+        </a>
+        <a href="/blog/que-es-sistema-rag-inteligencia-artificial" class="group block p-6 rounded-2xl bg-gradient-to-b from-[#0D111A] to-[#05070B] border-2 border-cyan-500/30 hover:border-cyan-400 transition-all duration-300 hover:-translate-y-1">
+            <span class="text-xs bg-cyan-950 text-cyan-300 px-2 py-1 rounded-full font-bold">RAG</span>
+            <h4 class="text-sm font-bold text-white mt-3 mb-2 group-hover:text-cyan-400 transition-colors">Qué es un Sistema RAG en IA</h4>
+            <p class="text-xs text-slate-400 line-clamp-2">Un sistema RAG obliga a la IA a consultar los documentos privados de tu empresa.</p>
+        </a>
+        <a href="/blog/inteligencia-artificial-habeas-data-ley-1581-colombia" class="group block p-6 rounded-2xl bg-gradient-to-b from-[#0D111A] to-[#05070B] border-2 border-cyan-500/30 hover:border-cyan-400 transition-all duration-300 hover:-translate-y-1">
+            <span class="text-xs bg-cyan-950 text-cyan-300 px-2 py-1 rounded-full font-bold">Ley 1581</span>
+            <h4 class="text-sm font-bold text-white mt-3 mb-2 group-hover:text-cyan-400 transition-colors">IA y Hábeas Data en Colombia</h4>
+            <p class="text-xs text-slate-400 line-clamp-2">Cómo automatizar tu empresa cumpliendo la Ley 1581 de 2012.</p>
+        </a>
+    </div>
+    <div class="text-center mt-8">
+        <a href="/blog" class="text-xs text-cyan-400 font-semibold hover:text-cyan-300 transition-colors">Ver todos los artículos →</a>
+    </div>
+</section>
+
 <!-- FAQ -->
 <section id="faq" class="py-20 px-4 max-w-4xl mx-auto" data-aos="fade-up">
     <div class="text-center mb-12">
@@ -784,13 +863,10 @@
                     {{ t.form_consent | safe }}
                 </label>
             </div>
+            <!-- ✅ CAMBIO 3: Flecha eliminada del botón del formulario -->
             <button type="submit" id="submitBtn"
                 class="btn-formulario w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold p-3.5 rounded-xl text-sm transition focus-visible:ring-2 focus-visible:ring-cyan-300 disabled:opacity-60 disabled:cursor-not-allowed">
                 <span>{{ t.form_btn }}</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="22" y1="2" x2="11" y2="13"></line>
-                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                </svg>
             </button>
             <p id="formStatus" role="status" aria-live="polite" class="text-xs text-center min-h-[1rem]"></p>
         </form>

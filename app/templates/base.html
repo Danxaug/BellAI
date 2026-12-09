@@ -194,7 +194,8 @@
                 <a href="https://api.whatsapp.com/send?phone=573174827958&text=Hola%20BellAI"
                    target="_blank" rel="noopener noreferrer"
                    class="hidden md:inline-flex btn-agendar-shimmer">
-                    <span>{{ t.nav_cta }}</span>
+                    <!-- ✅ CAMBIO: de {{ t.nav_cta }} a texto corto bilingüe -->
+                    <span>{% if lang == 'en' %}Book{% else %}Agendar{% endif %}</span>
                 </a>
             </div>
         </div>
