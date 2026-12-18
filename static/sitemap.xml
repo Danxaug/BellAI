@@ -5,7 +5,7 @@
    <!-- HOME ESPAÑOL -->
    <url>
       <loc>https://bellaico.com/</loc>
-      <lastmod>2026-12-07</lastmod>
+      <lastmod>2026-12-19</lastmod>
       <changefreq>weekly</changefreq>
       <priority>1.0</priority>
       <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/" />
@@ -16,7 +16,7 @@
    <!-- HOME INGLÉS -->
    <url>
       <loc>https://bellaico.com/en</loc>
-      <lastmod>2026-12-07</lastmod>
+      <lastmod>2026-12-19</lastmod>
       <changefreq>weekly</changefreq>
       <priority>1.0</priority>
       <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/" />
@@ -27,7 +27,7 @@
    <!-- BLOG INDEX ESPAÑOL -->
    <url>
       <loc>https://bellaico.com/blog</loc>
-      <lastmod>2026-12-07</lastmod>
+      <lastmod>2026-12-19</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.9</priority>
       <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/blog" />
@@ -37,7 +37,7 @@
    <!-- BLOG INDEX INGLÉS -->
    <url>
       <loc>https://bellaico.com/en/blog</loc>
-      <lastmod>2026-12-07</lastmod>
+      <lastmod>2026-12-19</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.9</priority>
       <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/blog" />
@@ -132,6 +132,24 @@
       <priority>0.8</priority>
       <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/blog/diseno-web-seo-geo-chatbots-whatsapp-colombia" />
       <xhtml:link rel="alternate" hreflang="en" href="https://bellaico.com/en/blog/diseno-web-seo-geo-chatbots-whatsapp-colombia" />
+   </url>
+
+   <!-- ARTÍCULO 6: SEO Local + GEO + Caso Lua Design (NUEVO) -->
+   <url>
+      <loc>https://bellaico.com/blog/seo-local-geo-caso-real-lua-design-cali</loc>
+      <lastmod>2026-12-19</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/blog/seo-local-geo-caso-real-lua-design-cali" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://bellaico.com/en/blog/seo-local-geo-caso-real-lua-design-cali" />
+   </url>
+   <url>
+      <loc>https://bellaico.com/en/blog/seo-local-geo-caso-real-lua-design-cali</loc>
+      <lastmod>2026-12-19</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+      <xhtml:link rel="alternate" hreflang="es" href="https://bellaico.com/blog/seo-local-geo-caso-real-lua-design-cali" />
+      <xhtml:link rel="alternate" hreflang="en" href="https://bellaico.com/en/blog/seo-local-geo-caso-real-lua-design-cali" />
    </url>
 
    <!-- PÁGINAS LEGALES ESPAÑOL -->
